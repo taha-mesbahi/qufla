@@ -1,0 +1,260 @@
+{
+ "h2": "Guides",
+ "home": "Qufla",
+ "more": "À lire ensuite",
+ "download": "Télécharger Qufla",
+ "guides": [
+  {
+   "id": "open",
+   "slug": "ouvrir-fichier-age",
+   "shot": "",
+   "tool": true,
+   "title": "Ouvrir un fichier .age en ligne, gratuitement | Qufla",
+   "description": "Dépose un fichier .age, tape son mot de passe, et il s’ouvre dans ton navigateur. Rien à installer, rien n’est envoyé. Que faire s’il demande une clé.",
+   "h1": "Ouvrir un fichier .age",
+   "teaser": "Tu en as reçu un ? Ouvre-le ici, sans rien installer.",
+   "lead": "Dépose le fichier sur l’étoile et tape son mot de passe. Il s’ouvre dans ton navigateur, et rien n’est envoyé.",
+   "sections": [
+    {
+     "h2": "Qu’est-ce qu’un fichier .age ?",
+     "blocks": [
+      "Un fichier dont le nom finit par .age a été chiffré avec [age](https://age-encryption.org), un format moderne et ouvert. Son contenu est brouillé tant qu’on ne donne pas le bon mot de passe ou la bonne clé. Plusieurs programmes savent l’ouvrir, et cette page en fait partie."
+     ]
+    },
+    {
+     "h2": "Mot de passe ou clé ?",
+     "blocks": [
+      "Le fichier le dit lui-même, et cette page te l’indique dès que tu le déposes.",
+      {
+       "ul": [
+        "**Un mot de passe :** tape-le ici. Ceux que créent age et Qufla sont faits de dix mots reliés par des tirets.",
+        "**Une clé :** le fichier a été verrouillé pour une seule personne. Elle l’ouvre dans l’application Qufla, si on a utilisé son lien de cadenas, ou avec le programme age et son fichier de clé. Cette page ne demande jamais de clé secrète, car une clé secrète doit rester à un seul endroit."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "L’ouvrir avec une commande",
+     "blocks": [
+      "Sur un ordinateur, le programme age le fait aussi. Installe-le d’abord :",
+      {
+       "code": "brew install age                      # Mac\nwinget install --id FiloSottile.age   # Windows\napt install age                       # Debian 12, Ubuntu 22.04 et suivants"
+      },
+      "Puis ouvre le fichier, avec son mot de passe ou avec ta clé :",
+      {
+       "code": "age -d -o rapport.pdf rapport.pdf.age\nage -d -i cle.txt -o rapport.pdf rapport.pdf.age"
+      }
+     ]
+    },
+    {
+     "h2": "S’il ne s’ouvre pas",
+     "blocks": [
+      {
+       "ul": [
+        "**Mauvais mot de passe :** cherche un tiret oublié, une majuscule ou une espace à la fin.",
+        "**Fichier abîmé :** certains services de mail ou de messagerie coupent ou modifient les fichiers. Redemande-le par un autre moyen.",
+        "**Mot de passe oublié :** personne ne peut le retrouver. L’expéditeur doit verrouiller à nouveau l’original."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Est-ce sûr de l’ouvrir ici ?",
+     "blocks": [
+      "Ton navigateur lit le fichier sur ton propre appareil. Aucun serveur derrière cette page ne pourrait le recevoir, et le [code est public](https://github.com/taha-mesbahi/qufla). Au-delà de 1 Go, ou pour ce qui compte le plus, utilise l’[application](https://github.com/taha-mesbahi/qufla/releases/latest)."
+     ]
+    }
+   ],
+   "drop": "Dépose ton fichier .age sur l’étoile.",
+   "stays": "Il s’ouvre sur ton appareil et n’est jamais envoyé."
+  },
+  {
+   "id": "password",
+   "slug": "proteger-fichier-mot-de-passe",
+   "shot": "",
+   "tool": true,
+   "title": "Protéger un fichier par mot de passe avant l’envoi | Qufla",
+   "description": "Dépose un PDF, une photo ou un autre fichier : tu obtiens une copie verrouillée et un mot de passe solide, dans ton navigateur. Avec les autres méthodes gratuites.",
+   "h1": "Protéger un fichier par mot de passe avant de l’envoyer",
+   "teaser": "N’importe quel fichier, en trois étapes, et les méthodes déjà sur ton ordinateur.",
+   "lead": "Dépose n’importe quel fichier sur l’étoile : un PDF, une photo, un tableur. Tu obtiens une copie verrouillée et un mot de passe solide.",
+   "sections": [
+    {
+     "h2": "En trois étapes",
+     "blocks": [
+      {
+       "ol": [
+        "Dépose le fichier sur l’étoile. Il est verrouillé sur ton appareil, et rien n’est envoyé.",
+        "Enregistre la copie verrouillée et joins-la à ton mail.",
+        "Transmets le mot de passe autrement : dis-le au téléphone, ou envoie-le dans une autre application. Un mail qui contient le fichier et son mot de passe ne protège rien."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Comment l’autre personne l’ouvre",
+     "blocks": [
+      "Elle ouvre ce site, dépose le fichier sur l’étoile et tape le mot de passe. Cela marche aussi sur un téléphone. L’application Qufla l’ouvre aussi, comme tout programme qui lit le [format age]({open})."
+     ]
+    },
+    {
+     "h2": "Les autres méthodes, et quand elles sont meilleures",
+     "blocks": [
+      {
+       "ul": [
+        "**Un PDF, sur Mac :** dans Aperçu, choisis Fichier, Exporter au format PDF, Afficher les détails, puis Chiffrer. L’autre personne l’ouvre avec un lecteur PDF ordinaire. Cela ne marche que pour les PDF.",
+        "**Word, Excel ou PowerPoint, sur Windows :** choisis Fichier, Informations, Protéger le document, Chiffrer avec mot de passe. L’autre personne a besoin d’Office ou d’un programme compatible.",
+        "**7-Zip, sur Windows :** ajoute le fichier à une archive .7z, tape un mot de passe et coche « Chiffrer les noms de fichiers ». Sans cette case, tout le monde peut lire le nom de tes fichiers.",
+        "**Un zip avec mot de passe :** il s’ouvre presque partout, mais les noms, les tailles et les dates des fichiers restent visibles."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Choisir un mot de passe qui tient",
+     "blocks": [
+      "Les mots de passe courts tombent vite. Un voleur qui en essaie 10 000 par seconde trouve marseille13 en 90 secondes environ. Dix mots tirés au hasard tiennent plus longtemps que l’âge de l’univers. C’est pour ça que l’étoile en crée un pour toi."
+     ]
+    },
+    {
+     "h2": "Ce qui reste visible",
+     "blocks": [
+      "Le nom du fichier verrouillé, sa taille et la date d’envoi. Si le nom en dit trop, change-le avant de verrouiller le fichier."
+     ]
+    }
+   ],
+   "drop": "Dépose un fichier sur l’étoile.",
+   "stays": ""
+  },
+  {
+   "id": "folder",
+   "slug": "proteger-dossier-mac-mot-de-passe",
+   "shot": "password-and-hint",
+   "tool": false,
+   "title": "Protéger un dossier par mot de passe sur Mac | Qufla",
+   "description": "macOS n’a pas de bouton pour verrouiller un dossier. Utilitaire de disque et Qufla le font gratuitement. Les étapes, laquelle choisir, et ce qui ne marche pas.",
+   "h1": "Protéger un dossier par mot de passe sur Mac",
+   "teaser": "Deux méthodes gratuites, et comment choisir.",
+   "lead": "macOS n’a pas de bouton pour ça, mais deux méthodes gratuites marchent : Utilitaire de disque, déjà sur ton Mac, et Qufla, qui verrouille le dossier dans un fichier que tu peux aussi envoyer.",
+   "sections": [
+    {
+     "h2": "Avec Qufla",
+     "blocks": [
+      {
+       "ol": [
+        "[Télécharge Qufla](https://github.com/taha-mesbahi/qufla/releases/latest) et ouvre-le. La première fois, macOS dit qu’il ne peut pas vérifier l’application : ouvre Réglages Système, Confidentialité et sécurité, et choisis Ouvrir quand même.",
+        "Dépose le dossier sur l’étoile.",
+        "Choisis qui peut l’ouvrir : toute personne qui a le mot de passe, une seule personne, ou toi seul.",
+        "Garde ou envoie le fichier qui finit par .age. Il contient tout le dossier, et cache le nom des fichiers à l’intérieur."
+       ]
+      },
+      "Le dossier d’origine est toujours là. Supprime-le toi-même, après avoir vérifié que le fichier verrouillé s’ouvre."
+     ]
+    },
+    {
+     "h2": "Avec Utilitaire de disque",
+     "blocks": [
+      {
+       "ol": [
+        "Ouvre Utilitaire de disque, dans Applications, Utilitaires.",
+        "Choisis Fichier, Nouvelle image, Image d’un dossier, puis le dossier.",
+        "Dans Chiffrement, choisis AES 256 bits et tape un mot de passe.",
+        "Choisis « lecture/écriture » si tu veux modifier les fichiers plus tard, puis enregistre."
+       ]
+      },
+      "Tu obtiens un fichier .dmg. Double-clique dessus et tape le mot de passe pour voir le dossier. N’enregistre pas le mot de passe dans le trousseau si d’autres personnes utilisent ta session."
+     ]
+    },
+    {
+     "h2": "Laquelle choisir",
+     "blocks": [
+      {
+       "ul": [
+        "**Le dossier reste sur ce Mac et change souvent :** Utilitaire de disque. Tu travailles dans l’image comme dans un dossier normal, alors que Qufla crée une copie verrouillée qu’il faut rouvrir.",
+        "**Tu envoies le dossier à quelqu’un :** Qufla. Un .dmg est fait pour les Mac, alors qu’un fichier .age s’ouvre aussi sur Windows et Linux, ou [dans un navigateur]({open}).",
+        "**Quelqu’un doit t’envoyer des fichiers :** Qufla. La personne utilise ton lien de cadenas, et tu ne partages aucun mot de passe."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Ce qui ne marche pas",
+     "blocks": [
+      "Cacher un dossier, ou changer ses autorisations dans Lire les informations, ne chiffre rien. Une personne qui copie le disque pourra peut-être lire les fichiers.",
+      "Pour protéger tout le Mac quand il est éteint, utilise FileVault, dans Réglages Système, Confidentialité et sécurité. Il ne protège pas un dossier que tu envoies."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
+  },
+  {
+   "id": "encrypto",
+   "slug": "alternative-encrypto",
+   "shot": "encrypting-files",
+   "tool": false,
+   "title": "Alternative à Encrypto, gratuite et open source | Qufla",
+   "description": "Ce que Qufla fait autrement qu’Encrypto de MacPaw : format ouvert, fichiers qui s’ouvrent dans un navigateur, Linux. Et quand Encrypto reste meilleur.",
+   "h1": "Une alternative open source à Encrypto",
+   "teaser": "Ce qui change, et quand Encrypto reste le meilleur choix.",
+   "lead": "Encrypto, de MacPaw, a rendu simple le chiffrement d’un fichier avant de l’envoyer. Voici ce que Qufla fait autrement, et quand Encrypto reste le meilleur choix.",
+   "sections": [
+    {
+     "h2": "Ce qui change",
+     "blocks": [
+      {
+       "ul": [
+        "**Ouvrir le fichier.** Seul Encrypto ouvre ses fichiers .crypto. Qufla utilise le format ouvert age : l’autre personne peut ouvrir le fichier [dans un navigateur]({open}), dans Qufla ou dans tout programme age.",
+        "**Linux et téléphones.** Encrypto fonctionne sur Mac et Windows. Qufla fonctionne aussi sur Linux, et ce site ouvre les fichiers sur un téléphone.",
+        "**Aucun mot de passe à envoyer.** Encrypto verrouille avec un mot de passe. Qufla peut aussi verrouiller pour une seule personne, avec son lien de cadenas.",
+        "**L’indice.** Dans Encrypto, l’indice voyage avec le fichier. Dans Qufla, il reste sur ton ordinateur.",
+        "**Le code.** Tout le code de Qufla est public. Pour Encrypto, nous n’avons trouvé qu’une version de 2016."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Quand Encrypto est le meilleur choix",
+     "blocks": [
+      {
+       "ul": [
+        "**Tu veux une application éprouvée.** Encrypto existe depuis 2015. Qufla date de 2026, et aucun expert extérieur ne l’a encore examiné.",
+        "**Tu veux une application qui s’installe sans avertissement.** Encrypto est sur le Mac App Store. Qufla n’y est pas.",
+        "**L’autre personne utilise déjà Encrypto.**"
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "D’autres logiciels gratuits à regarder",
+     "blocks": [
+      {
+       "ul": [
+        "**Cryptomator**, pour des dossiers rangés dans un cloud.",
+        "**VeraCrypt**, pour un disque entier ou un grand conteneur.",
+        "**7-Zip**, si tu veux aussi réduire la taille des fichiers."
+       ]
+      },
+      "Ils répondent à d’autres besoins que l’envoi d’un fichier."
+     ]
+    },
+    {
+     "h2": "Passer d’Encrypto à Qufla",
+     "blocks": [
+      "Qufla ne sait pas ouvrir les fichiers .crypto. Ouvre-les dans Encrypto, enregistre leur contenu, puis dépose-le sur Qufla."
+     ]
+    },
+    {
+     "h2": "Comment nous avons vérifié",
+     "blocks": [
+      "En décembre 2026, d’après les pages de MacPaw et nos propres tests. Qufla n’est pas lié à MacPaw, et Encrypto est leur nom. Si quelque chose est faux ici, [dis-le-moi](https://github.com/taha-mesbahi/qufla/issues)."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
+  }
+ ],
+ "updated": "Mis à jour le {date}",
+ "not": "Ce n’est pas un fichier .age."
+}

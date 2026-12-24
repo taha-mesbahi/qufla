@@ -1,7 +1,7 @@
 {
  "name": "Français",
- "title": "Qufla : verrouille tes fichiers. Chiffrement gratuit pour Mac, Windows et Linux",
- "description": "Dépose un fichier, choisis qui peut l’ouvrir, envoie-le comme tu veux. Qufla est une application gratuite et ouverte qui chiffre tes fichiers avec un mot de passe ou pour une seule personne. Rapide, post-quantique, sans compte.",
+ "title": "Chiffrer un fichier gratuitement : Mac, Windows, Linux | Qufla",
+ "description": "Chiffre un fichier ou un dossier avec un mot de passe, ou pour une seule personne, avant de l’envoyer. Gratuit, open source, sans compte.",
  "skip": "Aller au contenu",
  "language": "Langue",
  "nav": {
@@ -13,8 +13,8 @@
   "code": "Code"
  },
  "hero": {
-  "h1": "Verrouille tes fichiers",
-  "lead": "Les mails et les messageries gardent une copie de tout ce que tu envoies. Verrouille le fichier d’abord : ces copies ne servent plus à personne.",
+  "h1": "Chiffre tes fichiers",
+  "lead": "Chiffrer, c’est verrouiller. Les mails et les messageries gardent une copie de tout ce que tu envoies : verrouille le fichier d’abord, et ces copies ne servent plus à personne.",
   "cta": "Télécharger Qufla",
   "ctaFor": "Télécharger pour {os}",
   "note": "Gratuit et ouvert, pour Mac, Windows et Linux. Sans compte.",
@@ -59,8 +59,8 @@
   ]
  },
  "see": {
-  "h2": "Ce que voit un voleur",
-  "p": "Écris quelques mots. Ce n’est pas un dessin : ton navigateur les verrouille vraiment, ici et maintenant.",
+  "h2": "À quoi ressemble un fichier chiffré",
+  "p": "Écris quelques mots. Un voleur ne verrait rien d’autre, et ce n’est pas un dessin : ton navigateur les chiffre vraiment, ici et maintenant.",
   "label": "Tes mots",
   "out": "La version verrouillée",
   "sample": "La clé de secours est sous le pot de fleurs bleu.",
@@ -84,7 +84,7 @@
   ]
  },
  "how": {
-  "h2": "De ton bureau au sien",
+  "h2": "Comment chiffrer un fichier et l’envoyer",
   "steps": [
    {
     "h3": "Dépose un fichier ou un dossier",
@@ -114,7 +114,7 @@
   ]
  },
  "link": {
-  "h2": "Ou ne partage aucun mot de passe",
+  "h2": "Chiffrer un fichier sans partager de mot de passe",
   "p1": "Envoie une fois ton lien de cadenas. La personne l’ouvre, dépose un fichier, et son navigateur le verrouille pour toi. Seule ta clé l’ouvre.",
   "p2": "C’est comme donner un cadenas ouvert : tout le monde peut le fermer, toi seul as la clé. Le lien ne contient ni ta clé ni tes fichiers. Six mots de contrôle prouvent que personne ne l’a échangé en route.",
   "a": "Tu envoies ton cadenas ouvert",
@@ -166,8 +166,8 @@
   ]
  },
  "compare": {
-  "h2": "Là où Qufla est meilleur, et là où il ne l’est pas",
-  "p": "Tous ces logiciels protègent un fichier. Ils ne font pas la même chose.",
+  "h2": "Qufla face à Encrypto, 7-Zip, zip et GnuPG",
+  "p": "Là où Qufla est meilleur, et là où il ne l’est pas. Tous ces logiciels protègent un fichier, mais ils ne font pas la même chose.",
   "zip": "Zip avec mot de passe",
   "yes": "Oui",
   "no": "Non",
@@ -293,8 +293,16 @@
     "a": "Oui. L’application, le code et cette page sont gratuits, sous licences MIT et Apache 2.0. Il n’y a ni compte ni version payante."
    },
    {
+    "q": "Que veut dire chiffrer un fichier ?",
+    "a": "Cela brouille son contenu, pour que seule une personne qui a le mot de passe ou la clé puisse le lire. C’est comme une lettre dans une boîte fermée à clé : tout le monde peut porter la boîte, personne ne peut lire la lettre."
+   },
+   {
     "q": "Peut-on ouvrir mon fichier sans installer Qufla ?",
     "a": "Oui. Avec le mot de passe, on peut l’ouvrir sur cette page, depuis un téléphone ou un ordinateur. Tout logiciel qui lit le format age l’ouvre aussi."
+   },
+   {
+    "q": "Comment ouvrir un fichier .age ?",
+    "a": "Dépose-le sur l’étoile en haut de cette page et tape son mot de passe. S’il a été verrouillé pour une seule personne, elle l’ouvre dans Qufla, ou avec le programme age et sa clé."
    },
    {
     "q": "Et si j’oublie le mot de passe ?",
@@ -323,7 +331,7 @@
   ]
  },
  "get": {
-  "h2": "Verrouille ton premier fichier",
+  "h2": "Télécharge Qufla et verrouille ton premier fichier",
   "mac": "macOS 14 ou plus récent, Apple et Intel",
   "windows": "Installateur, 64 bits",
   "linux": "Paquet Debian et AppImage",

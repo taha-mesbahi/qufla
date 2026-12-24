@@ -1,7 +1,7 @@
 {
  "name": "Deutsch",
- "title": "Qufla: Dateien abschließen. Kostenlose Verschlüsselung für Mac, Windows und Linux",
- "description": "Datei ablegen, auswählen, wer sie öffnen darf, beliebig verschicken. Qufla ist eine kostenlose, quelloffene App, die Dateien mit einem Passwort oder für eine einzelne Person verschlüsselt. Schnell, post-quantensicher, ohne Konto.",
+ "title": "Dateien verschlüsseln, kostenlos: Mac, Windows, Linux | Qufla",
+ "description": "Verschlüssle eine Datei oder einen Ordner mit Passwort oder für eine einzelne Person, bevor du sie verschickst. Kostenlos, Open Source, ohne Konto.",
  "skip": "Zum Inhalt",
  "language": "Sprache",
  "nav": {
@@ -13,8 +13,8 @@
   "code": "Code"
  },
  "hero": {
-  "h1": "Schließ deine Dateien ab",
-  "lead": "E-Mail und Chat-Apps behalten Kopien von allem, was du verschickst. Schließ die Datei vorher ab, und diese Kopien nützen niemandem.",
+  "h1": "Verschlüssle deine Dateien",
+  "lead": "Verschlüsseln heißt abschließen. Mail- und Chat-Apps behalten Kopien von allem, was du verschickst: Schließ die Datei vorher ab, und diese Kopien nützen niemandem.",
   "cta": "Qufla herunterladen",
   "ctaFor": "Für {os} herunterladen",
   "note": "Kostenlos und quelloffen, für Mac, Windows und Linux. Ohne Konto.",
@@ -59,8 +59,8 @@
   ]
  },
  "see": {
-  "h2": "Was ein Dieb sieht",
-  "p": "Schreib ein paar Wörter. Das ist keine Zeichnung: Dein Browser schließt sie wirklich ab, hier und jetzt.",
+  "h2": "So sieht eine verschlüsselte Datei aus",
+  "p": "Schreib ein paar Wörter. Mehr sähe ein Dieb nicht, und das ist keine Zeichnung: Dein Browser verschlüsselt sie wirklich, hier und jetzt.",
   "label": "Deine Wörter",
   "out": "Die abgeschlossene Fassung",
   "sample": "Der Ersatzschlüssel liegt unter dem blauen Blumentopf.",
@@ -84,7 +84,7 @@
   ]
  },
  "how": {
-  "h2": "Von deinem Schreibtisch zum anderen",
+  "h2": "So verschlüsselst du eine Datei und verschickst sie",
   "steps": [
    {
     "h3": "Leg eine Datei oder einen Ordner ab",
@@ -114,7 +114,7 @@
   ]
  },
  "link": {
-  "h2": "Oder teile gar kein Passwort",
+  "h2": "Dateien verschlüsseln, ohne ein Passwort zu teilen",
   "p1": "Schick deinen Schloss-Link einmal. Die andere Person öffnet ihn, legt eine Datei ab, und ihr Browser schließt sie für dich ab. Nur dein Schlüssel öffnet sie.",
   "p2": "Als würdest du ein offenes Vorhängeschloss verschenken: Alle können es schließen, nur du hast den Schlüssel. Der Link enthält weder deinen Schlüssel noch deine Dateien. Sechs Prüfwörter zeigen, dass ihn niemand unterwegs vertauscht hat.",
   "a": "Du schickst dein offenes Schloss",
@@ -166,8 +166,8 @@
   ]
  },
  "compare": {
-  "h2": "Wo Qufla besser ist, und wo nicht",
-  "p": "Alle diese Programme schützen eine Datei. Sie tun nicht dasselbe.",
+  "h2": "Qufla im Vergleich mit Encrypto, 7-Zip, Zip und GnuPG",
+  "p": "Wo Qufla besser ist, und wo nicht. Alle diese Programme schützen eine Datei, aber sie tun nicht dasselbe.",
   "zip": "Zip mit Passwort",
   "yes": "Ja",
   "no": "Nein",
@@ -293,8 +293,16 @@
     "a": "Ja. App, Code und diese Seite sind kostenlos, unter den Lizenzen MIT und Apache 2.0. Es gibt kein Konto und keine Bezahlversion."
    },
    {
+    "q": "Was heißt es, eine Datei zu verschlüsseln?",
+    "a": "Der Inhalt wird so vermischt, dass ihn nur lesen kann, wer das Passwort oder den Schlüssel hat. Wie ein Brief in einer abgeschlossenen Kiste: Tragen kann die Kiste jeder, den Brief lesen niemand."
+   },
+   {
     "q": "Kann jemand meine Datei ohne Qufla öffnen?",
     "a": "Ja. Mit dem Passwort geht es auf dieser Seite, am Telefon oder Computer. Auch jedes Programm, das das age-Format liest, öffnet sie."
+   },
+   {
+    "q": "Wie öffne ich eine .age-Datei?",
+    "a": "Leg sie oben auf dieser Seite auf den Stern und gib das Passwort ein. Wurde sie für eine einzelne Person abgeschlossen, öffnet diese sie in Qufla oder mit dem Programm age und ihrem Schlüssel."
    },
    {
     "q": "Was, wenn ich das Passwort vergesse?",
@@ -323,7 +331,7 @@
   ]
  },
  "get": {
-  "h2": "Schließ deine erste Datei ab",
+  "h2": "Lade Qufla und schließ deine erste Datei ab",
   "mac": "macOS 14 oder neuer, Apple und Intel",
   "windows": "Installer, 64 Bit",
   "linux": "Debian-Paket und AppImage",

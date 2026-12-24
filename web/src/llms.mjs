@@ -1,7 +1,7 @@
 // llms.txt: the facts of the page as plain text, for language models. https://llmstxt.org
 const CODE = "https://github.com/taha-mesbahi/qufla", RAW = "https://raw.githubusercontent.com/taha-mesbahi/qufla/main";
 
-export default function llms(t, { version, bench, all, date }) {
+export default function llms(t, { version, bench, all, date, books, where }) {
   const words = (cell) => (cell.startsWith(":") ? cell.slice(1) : `${cell[0] === "y" ? t.compare.yes : t.compare.no}${cell.length > 1 ? ` (${cell.slice(2)})` : ""}`);
   return `# Qufla
 
@@ -50,6 +50,12 @@ ${t.compare.note}
 ## Questions
 
 ${t.faq.items.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+
+## Guides
+
+${books.en.guides.map((g) => `- [${g.h1}](https://taha-mesbahi.github.io/qufla/${where("en", g)}): ${g.description}`).join("\n")}
+
+The same guides exist in French and Arabic.
 
 ## Links
 

@@ -1,7 +1,7 @@
 {
  "name": "Português",
- "title": "Qufla: tranque seus arquivos. Criptografia grátis para Mac, Windows e Linux",
- "description": "Solte um arquivo, escolha quem pode abri-lo e envie como quiser. O Qufla é um aplicativo gratuito e de código aberto que criptografa arquivos com uma senha ou para uma única pessoa. Rápido, pós-quântico e sem conta.",
+ "title": "Criptografar arquivos grátis: Mac, Windows e Linux | Qufla",
+ "description": "Criptografe um arquivo ou uma pasta com senha, ou para uma única pessoa, antes de enviar. Grátis, de código aberto e sem conta. Abre no navegador.",
  "skip": "Ir para o conteúdo",
  "language": "Idioma",
  "nav": {
@@ -13,8 +13,8 @@
   "code": "Código"
  },
  "hero": {
-  "h1": "Tranque seus arquivos",
-  "lead": "E-mails e aplicativos de conversa guardam cópias de tudo o que você envia. Tranque o arquivo antes, e essas cópias não servem para ninguém.",
+  "h1": "Criptografe seus arquivos",
+  "lead": "Criptografar é trancar. E-mails e aplicativos de conversa guardam cópias de tudo o que você envia: tranque o arquivo antes, e essas cópias não servem para ninguém.",
   "cta": "Baixar o Qufla",
   "ctaFor": "Baixar para {os}",
   "note": "Grátis e de código aberto, para Mac, Windows e Linux. Sem conta.",
@@ -59,8 +59,8 @@
   ]
  },
  "see": {
-  "h2": "O que um ladrão vê",
-  "p": "Digite algumas palavras. Isto não é um desenho: seu navegador as tranca de verdade, aqui e agora.",
+  "h2": "Como é um arquivo criptografado",
+  "p": "Digite algumas palavras. Isto é tudo o que um ladrão veria, e não é um desenho: seu navegador as criptografa de verdade, aqui e agora.",
   "label": "Suas palavras",
   "out": "A versão trancada",
   "sample": "A chave reserva está embaixo do vaso azul.",
@@ -84,7 +84,7 @@
   ]
  },
  "how": {
-  "h2": "Da sua mesa para a dela",
+  "h2": "Como criptografar um arquivo e enviar",
   "steps": [
    {
     "h3": "Solte um arquivo ou uma pasta",
@@ -114,7 +114,7 @@
   ]
  },
  "link": {
-  "h2": "Ou não compartilhe senha nenhuma",
+  "h2": "Criptografar um arquivo sem compartilhar senha",
   "p1": "Envie uma vez seu link de cadeado. A pessoa abre, solta um arquivo, e o navegador dela o tranca para você. Só a sua chave abre.",
   "p2": "É como dar um cadeado aberto: qualquer um pode fechar, só você tem a chave. O link não contém sua chave nem seus arquivos. Seis palavras de conferência provam que ninguém o trocou no caminho.",
   "a": "Você envia seu cadeado aberto",
@@ -166,8 +166,8 @@
   ]
  },
  "compare": {
-  "h2": "Onde o Qufla é melhor, e onde não é",
-  "p": "Todos estes programas protegem um arquivo. Eles não fazem a mesma coisa.",
+  "h2": "Qufla comparado com Encrypto, 7-Zip, zip e GnuPG",
+  "p": "Onde o Qufla é melhor, e onde não é. Todos estes programas protegem um arquivo, mas não fazem a mesma coisa.",
   "zip": "Zip com senha",
   "yes": "Sim",
   "no": "Não",
@@ -293,8 +293,16 @@
     "a": "Sim. O aplicativo, o código e esta página são gratuitos, sob as licenças MIT e Apache 2.0. Não há conta nem versão paga."
    },
    {
+    "q": "O que significa criptografar um arquivo?",
+    "a": "É embaralhar o conteúdo para que só quem tem a senha ou a chave consiga ler. É como colocar uma carta em uma caixa trancada: qualquer um pode carregar a caixa, ninguém pode ler a carta."
+   },
+   {
     "q": "Alguém pode abrir meu arquivo sem instalar o Qufla?",
     "a": "Sim. Com a senha, dá para abrir nesta página, no telefone ou no computador. Qualquer programa que leia o formato age também abre."
+   },
+   {
+    "q": "Como abrir um arquivo .age?",
+    "a": "Solte-o na estrela no início desta página e digite a senha. Se ele foi trancado para uma única pessoa, ela o abre no Qufla, ou com o programa age e a chave dela."
    },
    {
     "q": "E se eu esquecer a senha?",
@@ -323,7 +331,7 @@
   ]
  },
  "get": {
-  "h2": "Tranque seu primeiro arquivo",
+  "h2": "Baixe o Qufla e tranque seu primeiro arquivo",
   "mac": "macOS 14 ou mais recente, Apple e Intel",
   "windows": "Instalador, 64 bits",
   "linux": "Pacote Debian e AppImage",

@@ -1,7 +1,7 @@
 {
  "name": "English",
- "title": "Qufla: lock files for anyone. Free encryption for Mac, Windows and Linux",
- "description": "Drop a file, choose who can open it, send it any way you like. Qufla is a free, open-source app that encrypts files with a password or for one person. Fast, post-quantum, no account.",
+ "title": "Encrypt files free on Mac, Windows, Linux or online | Qufla",
+ "description": "Encrypt a file or folder with a password, or for one person, before you send it. Free, open source, no account. The other person can open it in a browser.",
  "skip": "Go to the content",
  "language": "Language",
  "nav": {
@@ -13,8 +13,8 @@
   "code": "Code"
  },
  "hero": {
-  "h1": "Lock files for anyone",
-  "lead": "Email and chat apps keep copies of everything you send. Lock the file first, and those copies are useless to anyone else.",
+  "h1": "Encrypt files for anyone",
+  "lead": "Encrypting is locking. Email and chat apps keep copies of everything you send: lock the file first, and those copies are useless to anyone else.",
   "cta": "Download Qufla",
   "ctaFor": "Download for {os}",
   "note": "Free and open source, for Mac, Windows and Linux. No account.",
@@ -44,7 +44,7 @@
   "folder": "This is a folder. The app locks folders. Here, zip it first."
  },
  "how": {
-  "h2": "From your desk to theirs",
+  "h2": "How to encrypt a file and send it",
   "steps": [
    {
     "h3": "Drop a file or a folder",
@@ -74,7 +74,7 @@
   ]
  },
  "link": {
-  "h2": "Or share no password at all",
+  "h2": "Encrypt a file without sharing a password",
   "p1": "Send someone your lock link once. They open it, drop a file on the page, and their browser locks it for you. Only your key opens it.",
   "p2": "The link holds an open padlock. It does not hold your key or your files. Six check words tell you both that nobody swapped it on the way.",
   "a": "You send your open lock",
@@ -126,8 +126,16 @@
     "a": "Yes. The app, the code and this page are free, under the MIT and Apache 2.0 licences. There is no account and no paid version."
    },
    {
+    "q": "What does encrypting a file mean?",
+    "a": "It scrambles the contents, so that only someone with the password or the key can read them. It is like putting a letter in a locked box: anyone can carry the box, but nobody can read the letter."
+   },
+   {
     "q": "Can someone open my file without installing Qufla?",
     "a": "Yes. With the password, they can open it on this page, on a phone or a computer. Any program that reads the age format opens it too."
+   },
+   {
+    "q": "How do I open a .age file?",
+    "a": "Drop it on the star at the top of this page and type its password. If it was locked for one person, that person opens it in Qufla, or with the age program and their key."
    },
    {
     "q": "What if I forget the password?",
@@ -156,7 +164,7 @@
   ]
  },
  "get": {
-  "h2": "Lock your first file",
+  "h2": "Download Qufla and lock your first file",
   "mac": "macOS 14 or later, Apple and Intel",
   "windows": "Installer, 64-bit",
   "linux": "Debian package and AppImage",
@@ -191,8 +199,8 @@
   ]
  },
  "see": {
-  "h2": "What a thief sees",
-  "p": "Type a few words. This is not a drawing: your browser really locks them, here and now.",
+  "h2": "What an encrypted file looks like",
+  "p": "Type a few words. This is all a thief would see, and it is not a drawing: your browser really encrypts them, here and now.",
   "label": "Your words",
   "out": "The locked version",
   "sample": "The spare key is under the blue flower pot.",
@@ -243,8 +251,8 @@
   ]
  },
  "compare": {
-  "h2": "Where Qufla is better, and where it is not",
-  "p": "Every program here protects a file. They do not do the same things.",
+  "h2": "Qufla compared with Encrypto, 7-Zip, zip and GnuPG",
+  "p": "Where Qufla is better, and where it is not. Every program here protects a file, but they do not do the same things.",
   "zip": "Zip with a password",
   "yes": "Yes",
   "no": "No",

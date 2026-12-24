@@ -1,7 +1,7 @@
 {
  "name": "Español",
- "title": "Qufla: bloquea tus archivos. Cifrado gratis para Mac, Windows y Linux",
- "description": "Suelta un archivo, elige quién puede abrirlo y envíalo como quieras. Qufla es una aplicación gratuita y de código abierto que cifra archivos con una contraseña o para una sola persona. Rápida, poscuántica y sin cuenta.",
+ "title": "Cifrar archivos gratis en Mac, Windows y Linux | Qufla",
+ "description": "Cifra (encripta) un archivo o una carpeta con contraseña, o para una sola persona, antes de enviarlo. Gratis, de código abierto y sin cuenta.",
  "skip": "Ir al contenido",
  "language": "Idioma",
  "nav": {
@@ -13,8 +13,8 @@
   "code": "Código"
  },
  "hero": {
-  "h1": "Bloquea tus archivos",
-  "lead": "El correo y los chats guardan copias de todo lo que envías. Bloquea antes el archivo y esas copias no le servirán a nadie.",
+  "h1": "Cifra tus archivos",
+  "lead": "Cifrar es poner un candado. El correo y los chats guardan copias de todo lo que envías: bloquea antes el archivo y esas copias no le servirán a nadie.",
   "cta": "Descargar Qufla",
   "ctaFor": "Descargar para {os}",
   "note": "Gratis y de código abierto, para Mac, Windows y Linux. Sin cuenta.",
@@ -59,8 +59,8 @@
   ]
  },
  "see": {
-  "h2": "Lo que ve un ladrón",
-  "p": "Escribe unas palabras. No es un dibujo: tu navegador las bloquea de verdad, aquí y ahora.",
+  "h2": "Qué aspecto tiene un archivo cifrado",
+  "p": "Escribe unas palabras. Esto es todo lo que vería un ladrón, y no es un dibujo: tu navegador las cifra de verdad, aquí y ahora.",
   "label": "Tus palabras",
   "out": "La versión bloqueada",
   "sample": "La llave de repuesto está bajo la maceta azul.",
@@ -84,7 +84,7 @@
   ]
  },
  "how": {
-  "h2": "De tu mesa a la suya",
+  "h2": "Cómo cifrar un archivo y enviarlo",
   "steps": [
    {
     "h3": "Suelta un archivo o una carpeta",
@@ -114,7 +114,7 @@
   ]
  },
  "link": {
-  "h2": "O no compartas ninguna contraseña",
+  "h2": "Cifrar un archivo sin compartir contraseña",
   "p1": "Envía una vez tu enlace de candado. La persona lo abre, suelta un archivo y su navegador lo bloquea para ti. Solo tu llave lo abre.",
   "p2": "Es como dar un candado abierto: cualquiera puede cerrarlo, solo tú tienes la llave. El enlace no contiene ni tu llave ni tus archivos. Seis palabras de control demuestran que nadie lo cambió por el camino.",
   "a": "Envías tu candado abierto",
@@ -166,8 +166,8 @@
   ]
  },
  "compare": {
-  "h2": "Dónde Qufla es mejor, y dónde no",
-  "p": "Todos estos programas protegen un archivo. No hacen lo mismo.",
+  "h2": "Qufla frente a Encrypto, 7-Zip, zip y GnuPG",
+  "p": "Dónde Qufla es mejor, y dónde no. Todos estos programas protegen un archivo, pero no hacen lo mismo.",
   "zip": "Zip con contraseña",
   "yes": "Sí",
   "no": "No",
@@ -293,8 +293,16 @@
     "a": "Sí. La aplicación, el código y esta página son gratis, con licencias MIT y Apache 2.0. No hay cuenta ni versión de pago."
    },
    {
+    "q": "¿Qué significa cifrar o encriptar un archivo?",
+    "a": "Mezcla su contenido para que solo pueda leerlo quien tenga la contraseña o la llave. Es como meter una carta en una caja con candado: cualquiera puede llevar la caja, nadie puede leer la carta."
+   },
+   {
     "q": "¿Pueden abrir mi archivo sin instalar Qufla?",
     "a": "Sí. Con la contraseña se puede abrir en esta página, desde un teléfono o un ordenador. También lo abre cualquier programa que lea el formato age."
+   },
+   {
+    "q": "¿Cómo abro un archivo .age?",
+    "a": "Suéltalo sobre la estrella al principio de esta página y escribe su contraseña. Si se bloqueó para una sola persona, ella lo abre en Qufla, o con el programa age y su llave."
    },
    {
     "q": "¿Y si olvido la contraseña?",
@@ -323,7 +331,7 @@
   ]
  },
  "get": {
-  "h2": "Bloquea tu primer archivo",
+  "h2": "Descarga Qufla y bloquea tu primer archivo",
   "mac": "macOS 14 o posterior, Apple e Intel",
   "windows": "Instalador, 64 bits",
   "linux": "Paquete Debian y AppImage",

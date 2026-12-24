@@ -1,0 +1,260 @@
+{
+ "h2": "Guides",
+ "home": "Qufla",
+ "more": "Read next",
+ "download": "Download Qufla",
+ "guides": [
+  {
+   "id": "open",
+   "slug": "open-age-file",
+   "shot": "",
+   "tool": true,
+   "title": "Open a .age file online, free, in your browser | Qufla",
+   "description": "Drop a .age file, type its password, and it opens in your browser. Nothing to install and nothing is uploaded. What to do when it needs a key instead.",
+   "h1": "Open a .age file",
+   "teaser": "Someone sent you one? Open it here, with nothing to install.",
+   "lead": "Drop the file on the star and type its password. It opens in your browser, and nothing is uploaded.",
+   "sections": [
+    {
+     "h2": "What a .age file is",
+     "blocks": [
+      "A file whose name ends in .age was encrypted with [age](https://age-encryption.org), a modern and open format. Its contents are scrambled until someone gives the right password or the right key. Several programs can open it, and this page is one of them."
+     ]
+    },
+    {
+     "h2": "Does it need a password or a key?",
+     "blocks": [
+      "The file itself says it, and this page tells you as soon as you drop it.",
+      {
+       "ul": [
+        "**A password:** type it here. The passwords that age and Qufla make are ten words joined by dashes.",
+        "**A key:** the file was locked for one person. That person opens it in the Qufla app, if their lock link was used, or with the age program and their key file. This page never asks for a secret key, because a secret key should stay in one place."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Open it with a command",
+     "blocks": [
+      "On a computer, the age program does it too. First install it:",
+      {
+       "code": "brew install age                      # Mac\nwinget install --id FiloSottile.age   # Windows\napt install age                       # Debian 12, Ubuntu 22.04 and later"
+      },
+      "Then open the file, with its password or with your key:",
+      {
+       "code": "age -d -o report.pdf report.pdf.age\nage -d -i key.txt -o report.pdf report.pdf.age"
+      }
+     ]
+    },
+    {
+     "h2": "If it does not open",
+     "blocks": [
+      {
+       "ul": [
+        "**Wrong password:** look for a missing dash, a capital letter, or a space at the end.",
+        "**Damaged file:** some mail and chat services cut or change files. Ask for it again, sent another way.",
+        "**Forgotten password:** nobody can recover it. The sender has to lock the original again."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Is it safe to open it here?",
+     "blocks": [
+      "Your browser reads the file on your own device. There is no server behind this page that could receive it, and the [code is public](https://github.com/taha-mesbahi/qufla). For files over 1 GB, or for what matters most, use the [app](https://github.com/taha-mesbahi/qufla/releases/latest)."
+     ]
+    }
+   ],
+   "drop": "Drop your .age file on the star.",
+   "stays": "It opens on your device and is never uploaded."
+  },
+  {
+   "id": "password",
+   "slug": "password-protect-a-file",
+   "shot": "",
+   "tool": true,
+   "title": "Password protect a file before you email it, free | Qufla",
+   "description": "Drop a PDF, a photo or any other file and get a locked copy with a strong password, in your browser. Plus the ways built into Mac, Office and 7-Zip.",
+   "h1": "Password protect a file before you email it",
+   "teaser": "Any file, in three steps, and the ways already on your computer.",
+   "lead": "Drop any file on the star: a PDF, a photo, a spreadsheet. You get a locked copy and a strong password.",
+   "sections": [
+    {
+     "h2": "In three steps",
+     "blocks": [
+      {
+       "ol": [
+        "Drop the file on the star. It is locked on your device, and nothing is uploaded.",
+        "Save the locked copy and attach it to your email.",
+        "Give the password another way: say it on the phone, or send it in a different app. An email that holds both the file and its password protects nothing."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "How the other person opens it",
+     "blocks": [
+      "They open this site, drop the file on the star and type the password. It works on a phone too. The Qufla app opens it as well, and so does any program that reads the [age format]({open})."
+     ]
+    },
+    {
+     "h2": "Other ways, and when they are better",
+     "blocks": [
+      {
+       "ul": [
+        "**A PDF, on a Mac:** in Preview, choose File, Export as PDF, Show Details, then Encrypt. The other person can open it with an ordinary PDF reader. It only works for PDFs.",
+        "**Word, Excel or PowerPoint, on Windows:** choose File, Info, Protect Document, Encrypt with Password. The other person needs Office or a compatible program.",
+        "**7-Zip, on Windows:** add the file to a .7z archive, type a password, and tick “Encrypt file names”. Without that box, anyone can read the names of your files.",
+        "**A zip with a password:** it opens almost anywhere, but the names, sizes and dates of the files inside stay visible."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Choose a password that holds",
+     "blocks": [
+      "Short passwords fall fast. A thief who tries 10,000 passwords per second finds marseille13 in about 90 seconds. Ten random words hold for longer than the universe has existed. That is why the star makes one for you."
+     ]
+    },
+    {
+     "h2": "What stays visible",
+     "blocks": [
+      "The name of the locked file, its size, and the date you sent it. If the name says too much, change it before you lock the file."
+     ]
+    }
+   ],
+   "drop": "Drop any file on the star.",
+   "stays": ""
+  },
+  {
+   "id": "folder",
+   "slug": "password-protect-a-folder-on-mac",
+   "shot": "password-and-hint",
+   "tool": false,
+   "title": "Password protect a folder on a Mac: 2 free ways | Qufla",
+   "description": "macOS has no button to lock a folder. Disk Utility and Qufla both do it for free. The steps for each, which one to choose, and what does not work.",
+   "h1": "Password protect a folder on a Mac",
+   "teaser": "Two free ways, and how to choose.",
+   "lead": "macOS has no button for it, but two free ways work: Disk Utility, already on your Mac, and Qufla, which locks the folder in a file you can also send.",
+   "sections": [
+    {
+     "h2": "With Qufla",
+     "blocks": [
+      {
+       "ol": [
+        "[Download Qufla](https://github.com/taha-mesbahi/qufla/releases/latest) and open it. The first time, macOS says that it cannot check the app: open System Settings, Privacy & Security, and choose Open Anyway.",
+        "Drop the folder on the star.",
+        "Choose who can open it: anyone with a password, one person, or only you.",
+        "Keep or send the file that ends in .age. It holds the whole folder, and hides the names of the files inside."
+       ]
+      },
+      "The original folder is still there. Delete it yourself, once you have checked that the locked file opens."
+     ]
+    },
+    {
+     "h2": "With Disk Utility",
+     "blocks": [
+      {
+       "ol": [
+        "Open Disk Utility, in Applications, Utilities.",
+        "Choose File, New Image, Image from Folder, and pick the folder.",
+        "Under Encryption, choose 256-bit AES and type a password.",
+        "Choose “read/write” if you want to change the files later, then Save."
+       ]
+      },
+      "You get a .dmg file. Double-click it and type the password to see the folder. Do not store the password in the keychain if other people use your account."
+     ]
+    },
+    {
+     "h2": "Which one to choose",
+     "blocks": [
+      {
+       "ul": [
+        "**You keep the folder on this Mac and change it often:** Disk Utility. You work inside the image as in any folder, while Qufla makes a locked copy that you have to open again.",
+        "**You send the folder to someone:** Qufla. A .dmg is made for Macs, while a .age file opens on Windows and Linux too, or [in a browser]({open}).",
+        "**Someone has to send you files:** Qufla. They use your lock link, and you share no password."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What does not work",
+     "blocks": [
+      "Hiding a folder, or changing its permissions in the Get Info window, does not encrypt anything. Someone who copies the disk may still read the files.",
+      "To protect the whole Mac when it is turned off, use FileVault, in System Settings, Privacy & Security. It does not protect a folder that you send."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
+  },
+  {
+   "id": "encrypto",
+   "slug": "encrypto-alternative",
+   "shot": "encrypting-files",
+   "tool": false,
+   "title": "Encrypto alternative: free, open source, Linux too | Qufla",
+   "description": "What Qufla does differently from Encrypto by MacPaw: open format, files that open in a browser, Linux, locks for one person. And when Encrypto is better.",
+   "h1": "An open source alternative to Encrypto",
+   "teaser": "What is different, and when Encrypto is the better choice.",
+   "lead": "Encrypto, by MacPaw, made it simple to encrypt a file before sending it. Here is what Qufla does differently, and when Encrypto is still the better choice.",
+   "sections": [
+    {
+     "h2": "What is different",
+     "blocks": [
+      {
+       "ul": [
+        "**Opening the file.** Only Encrypto opens its .crypto files. Qufla uses the open age format, so the other person can open the file [in a browser]({open}), in Qufla, or in any age program.",
+        "**Linux and phones.** Encrypto runs on Mac and Windows. Qufla runs on Linux too, and this site opens files on a phone.",
+        "**No password to send.** Encrypto locks with a password. Qufla can also lock for one person, with their lock link.",
+        "**The hint.** In Encrypto, the hint travels with the file. In Qufla, it stays on your computer.",
+        "**The code.** All the code of Qufla is public. For Encrypto, we only found a version from 2016."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "When Encrypto is the better choice",
+     "blocks": [
+      {
+       "ul": [
+        "**You want years of use behind an app.** Encrypto has existed since 2015. Qufla is from 2026, and no outside expert has reviewed it yet.",
+        "**You want an app that installs without a warning.** Encrypto is on the Mac App Store. Qufla is not.",
+        "**The other person already uses Encrypto.**"
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Other free programs to look at",
+     "blocks": [
+      {
+       "ul": [
+        "**Cryptomator**, for folders that live in a cloud drive.",
+        "**VeraCrypt**, for a whole drive or one large container.",
+        "**7-Zip**, if you also want smaller files."
+       ]
+      },
+      "They are made for other needs than sending one file."
+     ]
+    },
+    {
+     "h2": "How to move from Encrypto",
+     "blocks": [
+      "Qufla cannot open .crypto files. Open them in Encrypto, save what is inside, then drop it on Qufla."
+     ]
+    },
+    {
+     "h2": "How this was checked",
+     "blocks": [
+      "In December 2026, from MacPaw’s own pages and from our tests. Qufla is not connected with MacPaw, and Encrypto is their name. If something is wrong here, [tell me](https://github.com/taha-mesbahi/qufla/issues)."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
+  }
+ ],
+ "updated": "Updated on {date}",
+ "not": "This is not a .age file."
+}

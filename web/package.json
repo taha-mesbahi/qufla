@@ -1,0 +1,16 @@
+{
+  "name": "qufla-web",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "age-encryption": "0.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

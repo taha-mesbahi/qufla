@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "The interface may only hear about dropped files and move the window. Everything else goes through the few commands in src/main.rs.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:window:allow-start-dragging"]
+}

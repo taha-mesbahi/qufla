@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Lock files for anyone. A free app for your computer: fast, post-quantum, in an open format.">
+<meta property="og:title" content="Qufla">
+<meta property="og:description" content="Lock files for anyone. Free, fast, post-quantum, in an open format.">
+<meta property="og:image" content="https://taha-mesbahi.github.io/qufla/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Qufla</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<body>
+  <header><a href="./">Qufla</a><nav><a href="https://github.com/taha-mesbahi/qufla">Code</a><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Download</a></nav></header>
+  <main>
+    <div id="seal" aria-hidden="true">
+      <canvas></canvas>
+      <output id="percent"></output>
+    </div>
+
+    <section id="home">
+      <p id="broken" hidden>This lock link is not complete. Ask for it again, and copy all of it.</p>
+      <h1>Lock files for anyone</h1>
+      <p>Drop a file, pick who can open it, send it any way you like. Free and open, for Mac, Windows and Linux.</p>
+      <p class="row"><a class="main" href="https://github.com/taha-mesbahi/qufla/releases/latest">Download Qufla</a><a class="soft" href="https://github.com/taha-mesbahi/qufla">Read the code</a></p>
+    </section>
+
+    <section id="lock">
+      <h1>Someone gave you their lock</h1>
+      <p>Files you lock here open only with their key. Your browser does the work and uploads nothing. Then send them the locked file by email, chat or any other way.</p>
+      <p class="row idle"><button class="main" id="choose">Choose a file</button></p>
+      <p class="row done"><a class="main" id="save">Save the locked file</a><button class="soft" id="more">Lock another</button></p>
+      <p id="state" role="status"></p>
+      <input type="file" id="file" hidden>
+      <div class="check">
+        <h2>Is it really their lock?</h2>
+        <p>Call the person and ask for their check words. They must be these six:</p>
+        <ol class="words" id="words"></ol>
+      </div>
+    </section>
+  </main>
+  <footer>Made by <a href="https://github.com/taha-mesbahi">Taha Mesbahi</a></footer>
+  <script src="seal.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

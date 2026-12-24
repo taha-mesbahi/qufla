@@ -1,0 +1,10 @@
+target/
+web/dist/
+node_modules/
+build-mac.log
+bench-results*.json
+.DS_Store
+__pycache__/
+Qufla.app/
+assets/social.svg
+app/gen/

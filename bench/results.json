@@ -1,0 +1,42 @@
+{
+ "mib": 1024,
+ "cores": 2,
+ "results": [
+  {
+   "tool": "qufla, with a lock",
+   "lock_s": 0.563,
+   "open_s": 0.565,
+   "memory_mb": 7
+  },
+  {
+   "tool": "age, with a lock",
+   "lock_s": 1.086,
+   "open_s": 1.092,
+   "memory_mb": 5
+  },
+  {
+   "tool": "rage, with a lock",
+   "lock_s": 1.758,
+   "open_s": 2.03,
+   "memory_mb": 5
+  },
+  {
+   "tool": "qufla, with a password",
+   "lock_s": 1.398,
+   "open_s": 1.317,
+   "memory_mb": 268
+  },
+  {
+   "tool": "gpg, with a password",
+   "lock_s": 2.629,
+   "open_s": 1.436,
+   "memory_mb": 5
+  },
+  {
+   "tool": "7-Zip, with a password",
+   "lock_s": 2.541,
+   "open_s": 1.35,
+   "memory_mb": 8
+  }
+ ]
+}

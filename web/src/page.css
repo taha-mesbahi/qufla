@@ -1,0 +1,27 @@
+
+/* The page around it */
+html, body { height: auto; min-height: 100%; overflow: visible; }
+
+body { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); min-height: 100vh; font-size: 17px; background-attachment: fixed; user-select: text; -webkit-user-select: text; cursor: auto; }
+a { color: inherit; }
+header { position: static; height: auto; padding: 20px clamp(20px, 5vw, 56px); }
+header > a { font-weight: 600; font-size: 20px; text-decoration: none; }
+nav { gap: 22px; }
+nav a, footer a { text-underline-offset: 4px; }
+main { overflow-x: clip; position: static; max-width: 620px; width: 100%; margin: 0 auto; padding: 0 24px 48px; text-align: center; }
+#seal { position: relative; left: auto; top: auto; margin: 0 auto; }
+section { position: static; padding: 0; overflow: visible; }
+[data-mode=home] #home, [data-mode=lock] #lock { display: block; }
+h1 { font-size: clamp(30px, 6vw, 44px); margin-bottom: 12px; text-wrap: balance; }
+.row { justify-content: center; }
+.row > * { flex: 0 1 auto; }
+.main, .soft { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; text-decoration: none; cursor: pointer; }
+#broken { color: var(--bad); margin-bottom: 14px; }
+#state { min-height: 26px; margin-top: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.done, [data-state=work] .idle, [data-state=done] .idle { display: none; }
+[data-state=done] .done { display: flex; }
+.check { display: block; margin-top: 34px; padding-top: 28px; border-top: 1.5px solid var(--line); }
+.check h2 { font-size: 20px; margin-bottom: 4px; }
+.words { margin-top: 16px; }
+.words li { font-size: 18px; padding: 12px 4px; }
+footer { padding: 22px; text-align: center; color: var(--soft); font-size: 15px; }

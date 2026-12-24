@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Qufla</title>
+<link rel="stylesheet" href="style.css">
+<body data-screen="home">
+  <header data-tauri-drag-region>
+    <button class="quiet" id="back" hidden>Back</button>
+    <nav>
+      <button class="quiet" data-go="key">My key</button>
+      <button class="quiet" data-go="about">About</button>
+    </nav>
+  </header>
+
+  <div id="seal" aria-hidden="true">
+    <canvas></canvas>
+    <output id="percent"></output>
+  </div>
+
+  <main>
+    <section id="home" class="center">
+      <h1>Drop files to lock</h1>
+      <p>Or drop a locked file to open it.</p>
+      <div class="row">
+        <button class="main" id="files">Choose files</button>
+        <button class="soft" id="folder">Choose a folder</button>
+      </div>
+      <p class="foot">Your files never leave this <span data-computer></span>.</p>
+    </section>
+
+    <section id="lock">
+      <h2 class="center" data-name></h2>
+      <p class="center" data-size></p>
+      <form>
+        <div class="tabs" role="radiogroup" aria-label="Who can open it">
+          <label><input type="radio" name="who" value="password" checked><span>Password</span></label>
+          <label><input type="radio" name="who" value="someone"><span>Someone’s lock</span></label>
+          <label><input type="radio" name="who" value="me"><span>Only me</span></label>
+        </div>
+
+        <div data-who="password">
+          <div class="label"><label for="password">Password</label><span><button type="button" class="link" id="suggest">Make a strong one</button><button type="button" class="link" data-show="password">Show</button></span></div>
+          <textarea id="password" class="secret" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <div id="strength" data-level=""><i></i><i></i><i></i><span></span></div>
+          <div class="label"><label for="hint">Hint</label></div>
+          <input id="hint" maxlength="200" placeholder="Where we met, then the year" autocomplete="off" autocorrect="off" spellcheck="false">
+          <p class="note" id="hint-note"></p>
+          <label class="check" id="factor-row" hidden><input type="checkbox" id="factor-on"><span>Also require Touch ID<small>For files you keep. Nobody else can open them, even with the password.</small></span></label>
+          <label class="check" id="remember-row"><input type="checkbox" id="remember"><span>Remember the password on this <span data-computer></span></span></label>
+        </div>
+
+        <div data-who="someone" hidden>
+          <div class="label"><label for="link">Their lock link</label></div>
+          <textarea id="link" rows="3" placeholder="Paste the link they sent you" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <p class="note" id="link-note">Only the owner of this lock can open the file. You will not be able to open it either.</p>
+          <ol class="words" id="link-words" hidden></ol>
+        </div>
+
+        <div data-who="me" hidden>
+          <p class="plain">No password to remember. The file opens with your key, which is saved in the <span data-vault></span>.</p>
+          <p class="note">Save a backup of your key first, under My key. Without it, a lost <span data-computer></span> means lost files.</p>
+        </div>
+
+        <p class="trouble" role="alert"></p>
+        <button class="main wide">Lock</button>
+      </form>
+    </section>
+
+    <section id="factor">
+      <h2 class="center">Your ten recovery words</h2>
+      <p class="center">Files locked with Touch ID open only on this Mac. If it breaks, your password and these words open them anywhere.</p>
+      <ol class="words two" id="factor-words"></ol>
+      <p class="note"><b>Write them on paper now.</b> Qufla shows them once. Without them, a lost Mac means lost files.</p>
+      <p class="trouble" role="alert"></p>
+      <button class="main wide" id="factor-done">I wrote them down</button>
+      <form id="factor-old">
+        <button type="button" class="link" id="factor-have">I already have ten words</button>
+        <div hidden>
+          <div class="label"><label for="factor-typed">Your ten words</label></div>
+          <textarea id="factor-typed" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          <button class="soft wide">Use these words</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="open">
+      <h2 class="center" data-name></h2>
+      <p class="center" data-size></p>
+      <form>
+        <div id="ask">
+          <p id="the-hint" hidden><b>Hint</b><span></span></p>
+          <div class="label"><label for="secret">Password</label><button type="button" class="link" data-show="secret">Show</button></div>
+          <textarea id="secret" class="secret" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        </div>
+        <p class="plain" id="ready"></p>
+        <p class="trouble" role="alert"></p>
+        <button class="main wide">Open</button>
+      </form>
+    </section>
+
+    <section id="work" class="center">
+      <h1></h1>
+      <p id="speed"></p>
+      <button class="soft" id="stop">Stop</button>
+    </section>
+
+    <section id="done" class="center">
+      <h1></h1>
+      <p><b data-made></b></p>
+      <p id="measure"></p>
+      <p class="note" id="done-note"></p>
+      <div class="stack">
+        <button class="main wide" id="reveal"></button>
+        <div class="row" id="send">
+          <button class="soft" id="copy-password">Copy the password</button>
+          <button class="soft" id="copy-message">Copy a message</button>
+        </div>
+        <button class="link" id="again">Lock or open something else</button>
+      </div>
+    </section>
+
+    <section id="key">
+      <h2 class="center">Your lock link</h2>
+      <p class="center">People open it to lock a file that only you can open. Then they send you the file by email, chat or any other way.</p>
+      <div class="copy"><span id="my-link"></span><button class="main" id="copy-link">Copy</button></div>
+      <div class="label"><b>Check words</b></div>
+      <ol class="words" id="my-words"></ol>
+      <p class="note">Say them on the phone. If the other person sees the same words, nobody swapped your link.</p>
+      <div class="label"><b>Backup</b></div>
+      <p class="note" id="backup-note">Your key is in the <span data-vault></span>. If this <span data-computer></span> is lost and you have no backup, so are the files locked for you.</p>
+      <div class="copy" id="backup-password" hidden><span></span><button class="main">Copy</button></div>
+      <div class="row">
+        <button class="soft" id="backup">Save a backup</button>
+        <button class="soft" id="restore">Restore a key</button>
+      </div>
+      <form id="restore-form" hidden>
+        <div class="label"><label for="backup-secret">Password of the backup</label></div>
+        <textarea id="backup-secret" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button class="main wide">Choose the backup file</button>
+      </form>
+      <p class="trouble" role="alert"></p>
+    </section>
+
+    <section id="about">
+      <div class="who">
+        <img src="icon.png" width="104" height="104" alt="">
+        <div><h1>Qufla <span lang="ar" dir="rtl">قُفل</span></h1><p>Version <span id="version"></span></p></div>
+      </div>
+      <button class="card" data-visit="author">
+        <img src="github.svg" width="26" height="26" alt="">
+        <span>by <b>Taha Mesbahi</b><small>github.com/taha-mesbahi</small></span>
+        <em>Open</em>
+      </button>
+      <dl>
+        <dt>The name</dt><dd><i>Qufl</i> is Arabic for lock. The star is the <i>khatam</i>, the seal.</dd>
+        <dt>The format</dt><dd>Locked files use the open age format, so they also open without Qufla. <button class="link" data-visit="format">age-encryption.org</button></dd>
+        <dt>The code</dt><dd>Free and open, under the MIT and Apache 2.0 licences. No outside expert has reviewed it yet. <button class="link" data-visit="code">Read the code</button></dd>
+        <dt>Privacy</dt><dd>No account, no tracking, no internet connection. Passwords, hints and your key stay in the <span data-vault></span>.</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="seal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

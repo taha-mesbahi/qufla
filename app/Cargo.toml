@@ -1,0 +1,32 @@
+[package]
+name = "qufla-app"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The Qufla app for macOS, Windows and Linux"
+repository = "https://github.com/taha-mesbahi/qufla"
+publish = false
+
+[[bin]]
+name = "Qufla"
+path = "src/main.rs"
+
+[features]
+# Lets the interface of the second factor be tested without the chip. It protects nothing and does not compile on macOS.
+fake-enclave = []
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+arboard = { version = "3", default-features = false }
+keyring = "4"
+qufla = { path = ".." }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+zeroize = "1"
+
+[target.'cfg(unix)'.dependencies]
+rlimit = "0.10"

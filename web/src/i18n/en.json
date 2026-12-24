@@ -1,0 +1,345 @@
+{
+ "name": "English",
+ "title": "Qufla: lock files for anyone. Free encryption for Mac, Windows and Linux",
+ "description": "Drop a file, choose who can open it, send it any way you like. Qufla is a free, open-source app that encrypts files with a password or for one person. Fast, post-quantum, no account.",
+ "skip": "Go to the content",
+ "language": "Language",
+ "nav": {
+  "how": "How it works",
+  "compare": "Compare",
+  "speed": "Speed",
+  "faq": "Questions",
+  "download": "Download",
+  "code": "Code"
+ },
+ "hero": {
+  "h1": "Lock files for anyone",
+  "lead": "Email and chat apps keep copies of everything you send. Lock the file first, and those copies are useless to anyone else.",
+  "cta": "Download Qufla",
+  "ctaFor": "Download for {os}",
+  "note": "Free and open source, for Mac, Windows and Linux. No account.",
+  "drop": "Or try it here: drop a file on the star.",
+  "choose": "Choose a file",
+  "stays": "It is locked in your browser and never uploaded."
+ },
+ "tool": {
+  "preparing": "Making a key from the password",
+  "locking": "Locking {name}",
+  "locked": "{name} is locked",
+  "password": "Password",
+  "copy": "Copy",
+  "copied": "Copied",
+  "save": "Save the locked file",
+  "again": "Start again",
+  "keep": "Send the password another way than the file. Nobody can recover it.",
+  "ask": "{name} is locked. What is the password?",
+  "open": "Open",
+  "opening": "Opening {name}",
+  "opened": "{name} is open",
+  "saveOpened": "Save the file",
+  "wrong": "Wrong password.",
+  "needsKey": "This file was locked for one person. Their key is in their app, so open it there.",
+  "damaged": "This file is damaged, or was changed after it was locked.",
+  "big": "This file is over 1 GB. The app handles any size, and is much faster.",
+  "folder": "This is a folder. The app locks folders. Here, zip it first."
+ },
+ "how": {
+  "h2": "From your desk to theirs",
+  "steps": [
+   {
+    "h3": "Drop a file or a folder",
+    "p": "Several at once work too. A folder becomes one file.",
+    "alt": "The Qufla window: an open green star and the words Drop files to lock"
+   },
+   {
+    "h3": "Choose who can open it",
+    "p": "Anyone with a password, one person, or only you. Qufla can make a strong password from plain words, and asks for a hint to help you remember it.",
+    "alt": "The Qufla window with a password made of ten words and a hint"
+   },
+   {
+    "h3": "Watch it close",
+    "p": "Each eighth of the work snaps one piece of the star shut. You see the real speed, and you can stop at any moment.",
+    "alt": "The Qufla window at 57 percent: 5.22 of 9.66 GB locked, 996 MB per second"
+   },
+   {
+    "h3": "Send it any way you like",
+    "p": "Email, chat, a shared drive, a USB stick. Whoever carries the file sees its name and its size, and nothing else.",
+    "alt": "The Qufla window: the star is black and closed, the file is locked"
+   },
+   {
+    "h3": "They open it",
+    "p": "They drop the file on Qufla, or on this page, and type the password. Your hint shows only on your own computer.",
+    "alt": "The Qufla window asks for the password and shows the hint"
+   }
+  ]
+ },
+ "link": {
+  "h2": "Or share no password at all",
+  "p1": "Send someone your lock link once. They open it, drop a file on the page, and their browser locks it for you. Only your key opens it.",
+  "p2": "The link holds an open padlock. It does not hold your key or your files. Six check words tell you both that nobody swapped it on the way.",
+  "a": "You send your open lock",
+  "b": "They close it around a file",
+  "c": "Only you can open it",
+  "alt": "The Qufla window with a lock link and its six check words"
+ },
+ "touch": {
+  "h2": "Your password, and your finger",
+  "p1": "It is like a safe with two keys. On a Mac, the files you keep can need both. The chip behind Touch ID holds the second key and never gives it out.",
+  "p2": "Ten recovery words on paper replace a lost Mac.",
+  "note": "New in this version and still being tested. Keep a copy of what you lock with it.",
+  "know": "What you know",
+  "are": "Who you are"
+ },
+ "speed": {
+  "h2": "Every core works on your file",
+  "p": "Qufla cuts the file into pieces and locks them all at the same time. Each bar takes the time that was really measured for 1 GB.",
+  "person": "Locked for one person",
+  "password": "Locked with a password",
+  "again": "Run it again",
+  "note": "Best of five runs on two cores of an Intel Xeon at 2.3 GHz, in memory. Opening a file with a password takes about as long as with GnuPG or 7-Zip."
+ },
+ "security": {
+  "h2": "No homemade encryption",
+  "p": "Locked files use age, an open format with a public specification. It is like a standard screw: if Qufla disappears tomorrow, other tools still open your files.",
+  "facts": [
+   {
+    "h3": "147 official tests",
+    "p": "The whole age test suite passes, and it runs again on every change."
+   },
+   {
+    "h3": "3,900 damaged files",
+    "p": "We changed one bit in each. All were refused, and nothing was written to the disk."
+   },
+   {
+    "h3": "No server to break into",
+    "p": "No account, no tracking, no upload. Your files never leave your computer."
+   }
+  ],
+  "honest": "No outside expert has reviewed Qufla yet. The code is public: read it, and tell me what you find.",
+  "link": "Read the security notes"
+ },
+ "faq": {
+  "h2": "Questions",
+  "items": [
+   {
+    "q": "Is Qufla free?",
+    "a": "Yes. The app, the code and this page are free, under the MIT and Apache 2.0 licences. There is no account and no paid version."
+   },
+   {
+    "q": "Can someone open my file without installing Qufla?",
+    "a": "Yes. With the password, they can open it on this page, on a phone or a computer. Any program that reads the age format opens it too."
+   },
+   {
+    "q": "What if I forget the password?",
+    "a": "Nobody can recover it, and that is what makes the lock worth something. The hint you saved stays on your computer, in the system’s own password store."
+   },
+   {
+    "q": "Does a lock link contain my files?",
+    "a": "No. It contains your lock, which can only close. The other person locks the file on their own device, then sends it to you by email, chat or any other way."
+   },
+   {
+    "q": "Is it safe against quantum computers?",
+    "a": "Files locked for a person use ML-KEM-768, a post-quantum method, together with X25519. Files locked with a password rest on scrypt and ChaCha20-Poly1305, which no known quantum method breaks."
+   },
+   {
+    "q": "Has Qufla been audited?",
+    "a": "Not yet. Version 0.1 passes the 147 official tests of the age format, but no outside expert has reviewed the code. Take that into account for anything that could hurt you."
+   },
+   {
+    "q": "How is it different from Encrypto or a zip with a password?",
+    "a": "Encrypto makes .crypto files, which only Encrypto opens. A zip with a password still shows the names of the files inside. Qufla uses an open format, hides what is inside, and can lock a file for one person without sharing a password."
+   },
+   {
+    "q": "Why does my Mac say it cannot check the app?",
+    "a": "Apple charges for that check, and this free project has not paid for it. Open System Settings, then Privacy & Security, and choose Open Anyway."
+   }
+  ]
+ },
+ "get": {
+  "h2": "Lock your first file",
+  "mac": "macOS 14 or later, Apple and Intel",
+  "windows": "Installer, 64-bit",
+  "linux": "Debian package and AppImage",
+  "cli": "Or in a terminal, with Rust:"
+ },
+ "lock": {
+  "title": "Someone gave you their lock",
+  "p": "Files you lock here open only with their key. Your browser does the work and uploads nothing. Then send them the locked file by email, chat or any other way.",
+  "choose": "Choose a file",
+  "ready": "{name} is ready. Only the owner of this lock can open it.",
+  "check": "Is it really their lock?",
+  "call": "Call the person and ask for their check words. They must be these six:",
+  "broken": "This lock link is not complete. Ask for it again, and copy all of it."
+ },
+ "footer": {
+  "by": "Made by",
+  "name": "Qufl is Arabic for lock. The star is the khatam, the seal."
+ },
+ "copies": {
+  "h2": "What happens to a file you send",
+  "caps": [
+   "You send one file.",
+   "Five places keep a copy of it.",
+   "Lock it first, and they keep a box they cannot open."
+  ],
+  "places": [
+   "Your sent folder",
+   "Your mail provider",
+   "Their mail provider",
+   "Their phone",
+   "Their backup"
+  ]
+ },
+ "see": {
+  "h2": "What a thief sees",
+  "p": "Type a few words. This is not a drawing: your browser really locks them, here and now.",
+  "label": "Your words",
+  "out": "The locked version",
+  "sample": "The spare key is under the blue flower pot.",
+  "after": "Type the same words again and everything changes. Without the key, the only thing it tells is how long your text is."
+ },
+ "ways": {
+  "h2": "Three everyday examples",
+  "items": [
+   {
+    "h3": "Your ID card, for a landlord",
+    "p": "Use a password. Email the file, and say the password on the phone. The landlord opens it on this page, with nothing to install."
+   },
+   {
+    "h3": "Your payslips, for your accountant",
+    "p": "Use the accountant’s lock link. No password travels, this month or any other month."
+   },
+   {
+    "h3": "The family passports, for yourself",
+    "p": "Choose Only me. On a Mac, add Touch ID: a stolen password alone is then not enough."
+   }
+  ]
+ },
+ "guess": {
+  "h2": "How long to guess your password?",
+  "p": "Picture a thief who tries 10,000 passwords per second. Qufla makes every try cost 256 MB of memory, so that already takes a rack of servers.",
+  "rows": [
+   {
+    "time": "About 90 seconds",
+    "verdict": "Qufla refuses it"
+   },
+   {
+    "time": "About 17 minutes",
+    "verdict": "Qufla refuses it"
+   },
+   {
+    "time": "Longer than the universe has existed",
+    "verdict": "Qufla makes it for you"
+   }
+  ],
+  "image": "Even a machine that had tried a billion passwords per second since the Big Bang would have covered about one in three million."
+ },
+ "wall": {
+  "h2": "Nobody can change it on the way",
+  "caps": [
+   "Your file is cut into pieces, and each one is sealed and numbered.",
+   "Someone changes a single character on the way. In your contract, 100 becomes 900.",
+   "Qufla refuses the whole file. You never sign the wrong contract."
+  ]
+ },
+ "compare": {
+  "h2": "Where Qufla is better, and where it is not",
+  "p": "Every program here protects a file. They do not do the same things.",
+  "zip": "Zip with a password",
+  "yes": "Yes",
+  "no": "No",
+  "rows": [
+   [
+    "Locks for one person, with no password to share",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:after exchanging keys"
+    ]
+   ],
+   [
+    "Opens without that program",
+    [
+     "y:on this page, or in any age app",
+     "n:only Encrypto opens it",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Hides the names of the files inside",
+    [
+     "y",
+     ":not stated",
+     "n:unless you tick an option",
+     "n",
+     "y"
+    ]
+   ],
+   [
+    "Post-quantum lock for a person",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:since version 2.5"
+    ]
+   ],
+   [
+    "Drop a file on a window, on a Mac",
+    [
+     "y",
+     "y",
+     "n:command line only",
+     "n:Terminal only",
+     "n:needs another app"
+    ]
+   ],
+   [
+    "All its code is public",
+    [
+     "y",
+     "n:only a version from 2016",
+     "y",
+     ":depends on the app",
+     "y"
+    ]
+   ],
+   [
+    "Time to lock 1 GB with a password",
+    [
+     ":1.40 s",
+     ":not measured",
+     ":2.54 s",
+     ":not measured",
+     ":2.63 s"
+    ]
+   ],
+   [
+    "Makes files smaller",
+    [
+     "n",
+     ":not stated",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Track record",
+    [
+     ":new in 2026, not reviewed yet",
+     ":since 2015",
+     ":since 1999",
+     ":since 1989",
+     ":since 1999"
+    ]
+   ]
+  ],
+  "note": "Checked in December 2026, from each project’s own documents and from our tests. Qufla is not connected with any of them. If something is wrong here, tell me."
+ }
+}

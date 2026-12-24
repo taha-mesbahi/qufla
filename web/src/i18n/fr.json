@@ -1,0 +1,345 @@
+{
+ "name": "Français",
+ "title": "Qufla : verrouille tes fichiers. Chiffrement gratuit pour Mac, Windows et Linux",
+ "description": "Dépose un fichier, choisis qui peut l’ouvrir, envoie-le comme tu veux. Qufla est une application gratuite et ouverte qui chiffre tes fichiers avec un mot de passe ou pour une seule personne. Rapide, post-quantique, sans compte.",
+ "skip": "Aller au contenu",
+ "language": "Langue",
+ "nav": {
+  "how": "Comment ça marche",
+  "compare": "Comparer",
+  "speed": "Vitesse",
+  "faq": "Questions",
+  "download": "Télécharger",
+  "code": "Code"
+ },
+ "hero": {
+  "h1": "Verrouille tes fichiers",
+  "lead": "Les mails et les messageries gardent une copie de tout ce que tu envoies. Verrouille le fichier d’abord : ces copies ne servent plus à personne.",
+  "cta": "Télécharger Qufla",
+  "ctaFor": "Télécharger pour {os}",
+  "note": "Gratuit et ouvert, pour Mac, Windows et Linux. Sans compte.",
+  "drop": "Ou essaie ici : dépose un fichier sur l’étoile.",
+  "choose": "Choisir un fichier",
+  "stays": "Il est verrouillé dans ton navigateur et n’est jamais envoyé."
+ },
+ "tool": {
+  "preparing": "Le mot de passe devient une clé",
+  "locking": "Verrouillage de {name}",
+  "locked": "{name} est verrouillé",
+  "password": "Mot de passe",
+  "copy": "Copier",
+  "copied": "Copié",
+  "save": "Enregistrer le fichier verrouillé",
+  "again": "Recommencer",
+  "keep": "Transmets le mot de passe autrement que le fichier. Personne ne peut le retrouver.",
+  "ask": "{name} est verrouillé. Quel est le mot de passe ?",
+  "open": "Ouvrir",
+  "opening": "Ouverture de {name}",
+  "opened": "{name} est ouvert",
+  "saveOpened": "Enregistrer le fichier",
+  "wrong": "Mauvais mot de passe.",
+  "needsKey": "Ce fichier est verrouillé pour une seule personne. Sa clé est dans son application : ouvre-le là-bas.",
+  "damaged": "Ce fichier est abîmé, ou il a été modifié après avoir été verrouillé.",
+  "big": "Ce fichier dépasse 1 Go. L’application accepte toutes les tailles, et elle est bien plus rapide.",
+  "folder": "C’est un dossier. L’application sait les verrouiller. Ici, compresse-le d’abord."
+ },
+ "copies": {
+  "h2": "Ce que devient un fichier envoyé",
+  "caps": [
+   "Tu envoies un fichier.",
+   "Cinq endroits en gardent une copie.",
+   "Verrouille-le d’abord : ils gardent une boîte qu’ils ne peuvent pas ouvrir."
+  ],
+  "places": [
+   "Tes messages envoyés",
+   "Ton fournisseur de mail",
+   "Son fournisseur de mail",
+   "Son téléphone",
+   "Sa sauvegarde"
+  ]
+ },
+ "see": {
+  "h2": "Ce que voit un voleur",
+  "p": "Écris quelques mots. Ce n’est pas un dessin : ton navigateur les verrouille vraiment, ici et maintenant.",
+  "label": "Tes mots",
+  "out": "La version verrouillée",
+  "sample": "La clé de secours est sous le pot de fleurs bleu.",
+  "after": "Réécris les mêmes mots et tout change. Sans la clé, elle ne révèle qu’une chose : la longueur de ton texte."
+ },
+ "ways": {
+  "h2": "Trois exemples de tous les jours",
+  "items": [
+   {
+    "h3": "Ta carte d’identité, pour une agence",
+    "p": "Choisis un mot de passe. Envoie le fichier par mail et dis le mot de passe au téléphone. L’agence l’ouvre sur cette page, sans rien installer."
+   },
+   {
+    "h3": "Tes bulletins de paie, pour ton comptable",
+    "p": "Utilise le lien de cadenas de ton comptable. Aucun mot de passe ne circule, ni ce mois-ci ni les suivants."
+   },
+   {
+    "h3": "Les passeports de la famille, pour toi",
+    "p": "Choisis « Only me ». Sur Mac, ajoute Touch ID : un mot de passe volé ne suffit alors plus."
+   }
+  ]
+ },
+ "how": {
+  "h2": "De ton bureau au sien",
+  "steps": [
+   {
+    "h3": "Dépose un fichier ou un dossier",
+    "p": "Plusieurs à la fois aussi. Un dossier devient un seul fichier.",
+    "alt": "La fenêtre de Qufla : une étoile verte ouverte et l’invitation à déposer des fichiers"
+   },
+   {
+    "h3": "Choisis qui peut l’ouvrir",
+    "p": "Toute personne qui a le mot de passe, une seule personne, ou toi seul. Qufla peut créer un mot de passe solide avec des mots simples, et te demande un indice pour t’en souvenir.",
+    "alt": "La fenêtre de Qufla avec un mot de passe de dix mots et un indice"
+   },
+   {
+    "h3": "Regarde-la se fermer",
+    "p": "À chaque huitième du travail, une branche de l’étoile se referme. Tu vois la vraie vitesse, et tu peux arrêter à tout moment.",
+    "alt": "La fenêtre de Qufla à 57 % : 5,22 Go sur 9,66 Go verrouillés, 996 Mo par seconde"
+   },
+   {
+    "h3": "Envoie-le comme tu veux",
+    "p": "Mail, messagerie, disque partagé, clé USB. Celui qui transporte le fichier voit son nom et sa taille, rien d’autre.",
+    "alt": "La fenêtre de Qufla : l’étoile est noire et fermée, le fichier est verrouillé"
+   },
+   {
+    "h3": "La personne l’ouvre",
+    "p": "Elle dépose le fichier sur Qufla, ou sur cette page, et tape le mot de passe. Ton indice ne s’affiche que sur ton ordinateur.",
+    "alt": "La fenêtre de Qufla demande le mot de passe et affiche l’indice"
+   }
+  ]
+ },
+ "link": {
+  "h2": "Ou ne partage aucun mot de passe",
+  "p1": "Envoie une fois ton lien de cadenas. La personne l’ouvre, dépose un fichier, et son navigateur le verrouille pour toi. Seule ta clé l’ouvre.",
+  "p2": "C’est comme donner un cadenas ouvert : tout le monde peut le fermer, toi seul as la clé. Le lien ne contient ni ta clé ni tes fichiers. Six mots de contrôle prouvent que personne ne l’a échangé en route.",
+  "a": "Tu envoies ton cadenas ouvert",
+  "b": "L’autre le ferme sur un fichier",
+  "c": "Toi seul peux l’ouvrir",
+  "alt": "La fenêtre de Qufla avec un lien de cadenas et ses six mots de contrôle"
+ },
+ "guess": {
+  "h2": "Combien de temps pour deviner ton mot de passe ?",
+  "p": "Imagine un voleur qui essaie 10 000 mots de passe par seconde. Avec Qufla, chaque essai coûte 256 Mo de mémoire : il lui faut déjà une baie de serveurs.",
+  "rows": [
+   {
+    "time": "Environ 90 secondes",
+    "verdict": "Qufla le refuse"
+   },
+   {
+    "time": "Environ 17 minutes",
+    "verdict": "Qufla le refuse"
+   },
+   {
+    "time": "Plus que l’âge de l’univers",
+    "verdict": "Qufla le crée pour toi"
+   }
+  ],
+  "image": "Une machine qui essaierait un milliard de mots de passe par seconde depuis le Big Bang en aurait testé environ un sur trois millions."
+ },
+ "touch": {
+  "h2": "Ton mot de passe, et ton doigt",
+  "p1": "Comme un coffre à deux clés. Sur Mac, les fichiers que tu gardes peuvent demander les deux. La puce de Touch ID garde la seconde clé et ne la donne jamais.",
+  "p2": "Dix mots de secours, sur papier, remplacent un Mac perdu.",
+  "note": "Nouveau dans cette version, encore en test. Garde une copie de ce que tu verrouilles ainsi.",
+  "know": "Ce que tu sais",
+  "are": "Ce que tu es"
+ },
+ "speed": {
+  "h2": "Tous les cœurs travaillent pour toi",
+  "p": "Qufla découpe le fichier et verrouille tous les morceaux en même temps. Chaque barre dure le temps vraiment mesuré pour 1 Go.",
+  "person": "Verrouillé pour une personne",
+  "password": "Verrouillé avec un mot de passe",
+  "again": "Relancer",
+  "note": "Meilleur de cinq essais, sur deux cœurs d’un Intel Xeon à 2,3 GHz, en mémoire. Ouvrir un fichier avec un mot de passe prend à peu près autant de temps qu’avec GnuPG ou 7-Zip."
+ },
+ "wall": {
+  "h2": "Personne ne peut le modifier en route",
+  "caps": [
+   "Ton fichier est découpé. Chaque morceau est scellé et numéroté.",
+   "Quelqu’un change un seul caractère en route. Dans ton contrat, 100 devient 900.",
+   "Qufla refuse tout le fichier. Tu ne signes jamais le mauvais contrat."
+  ]
+ },
+ "compare": {
+  "h2": "Là où Qufla est meilleur, et là où il ne l’est pas",
+  "p": "Tous ces logiciels protègent un fichier. Ils ne font pas la même chose.",
+  "zip": "Zip avec mot de passe",
+  "yes": "Oui",
+  "no": "Non",
+  "rows": [
+   [
+    "Verrouille pour une personne, sans mot de passe à partager",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:après échange de clés"
+    ]
+   ],
+   [
+    "S’ouvre sans ce logiciel",
+    [
+     "y:sur cette page ou avec une app age",
+     "n:seul Encrypto l’ouvre",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Cache les noms des fichiers à l’intérieur",
+    [
+     "y",
+     ":non précisé",
+     "n:sauf si tu coches l’option",
+     "n",
+     "y"
+    ]
+   ],
+   [
+    "Cadenas post-quantique pour une personne",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:depuis la version 2.5"
+    ]
+   ],
+   [
+    "Déposer un fichier dans une fenêtre, sur Mac",
+    [
+     "y",
+     "y",
+     "n:ligne de commande",
+     "n:Terminal seulement",
+     "n:demande une autre app"
+    ]
+   ],
+   [
+    "Tout son code est public",
+    [
+     "y",
+     "n:seulement une version de 2016",
+     "y",
+     ":selon l’application",
+     "y"
+    ]
+   ],
+   [
+    "Temps pour verrouiller 1 Go avec un mot de passe",
+    [
+     ":1,40 s",
+     ":non mesuré",
+     ":2,54 s",
+     ":non mesuré",
+     ":2,63 s"
+    ]
+   ],
+   [
+    "Réduit la taille des fichiers",
+    [
+     "n",
+     ":non précisé",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Ancienneté",
+    [
+     ":nouveau en 2026, pas encore audité",
+     ":depuis 2015",
+     ":depuis 1999",
+     ":depuis 1989",
+     ":depuis 1999"
+    ]
+   ]
+  ],
+  "note": "Vérifié en décembre 2026, d’après les documents de chaque projet et nos propres tests. Qufla n’est lié à aucun d’eux. Si quelque chose est faux ici, dis-le-moi."
+ },
+ "security": {
+  "h2": "Pas de chiffrement fait maison",
+  "p": "Les fichiers verrouillés utilisent age, un format ouvert et documenté. C’est comme une vis standard : si Qufla disparaît demain, d’autres outils ouvrent encore tes fichiers.",
+  "facts": [
+   {
+    "h3": "147 tests officiels",
+    "p": "Toute la suite de tests d’age passe, et elle est relancée à chaque modification."
+   },
+   {
+    "h3": "3 900 fichiers abîmés",
+    "p": "Un seul bit changé dans chacun. Tous refusés, et rien n’a été écrit sur le disque."
+   },
+   {
+    "h3": "Aucun serveur à pirater",
+    "p": "Pas de compte, pas de suivi, pas d’envoi. Tes fichiers ne quittent jamais ton ordinateur."
+   }
+  ],
+  "honest": "Aucun expert extérieur n’a encore examiné Qufla. Le code est public : lis-le, et dis-moi ce que tu trouves.",
+  "link": "Lire les notes de sécurité"
+ },
+ "faq": {
+  "h2": "Questions",
+  "items": [
+   {
+    "q": "Qufla est-il gratuit ?",
+    "a": "Oui. L’application, le code et cette page sont gratuits, sous licences MIT et Apache 2.0. Il n’y a ni compte ni version payante."
+   },
+   {
+    "q": "Peut-on ouvrir mon fichier sans installer Qufla ?",
+    "a": "Oui. Avec le mot de passe, on peut l’ouvrir sur cette page, depuis un téléphone ou un ordinateur. Tout logiciel qui lit le format age l’ouvre aussi."
+   },
+   {
+    "q": "Et si j’oublie le mot de passe ?",
+    "a": "Personne ne peut le retrouver, et c’est ce qui donne sa valeur au verrou. L’indice que tu as enregistré reste sur ton ordinateur, dans le trousseau du système."
+   },
+   {
+    "q": "Le lien de cadenas contient-il mes fichiers ?",
+    "a": "Non. Il contient ton cadenas, qui ne sait que se fermer. L’autre personne verrouille le fichier sur son appareil, puis te l’envoie par mail, messagerie ou autrement."
+   },
+   {
+    "q": "Est-ce sûr face aux ordinateurs quantiques ?",
+    "a": "Les fichiers verrouillés pour une personne utilisent ML-KEM-768, une méthode post-quantique, avec X25519. Les fichiers à mot de passe reposent sur scrypt et ChaCha20-Poly1305, qu’aucune méthode quantique connue ne casse."
+   },
+   {
+    "q": "Qufla a-t-il été audité ?",
+    "a": "Pas encore. La version 0.1 passe les 147 tests officiels du format age, mais aucun expert extérieur n’a examiné le code. Tiens-en compte pour ce qui pourrait te nuire."
+   },
+   {
+    "q": "Quelle différence avec Encrypto ou un zip à mot de passe ?",
+    "a": "Encrypto crée des fichiers .crypto, que seul Encrypto ouvre. Un zip à mot de passe montre encore les noms des fichiers. Qufla utilise un format ouvert, cache ce qu’il y a dedans, et peut verrouiller pour une personne sans partager de mot de passe."
+   },
+   {
+    "q": "Pourquoi mon Mac dit-il qu’il ne peut pas vérifier l’application ?",
+    "a": "Apple fait payer cette vérification, et ce projet gratuit ne l’a pas achetée. Ouvre Réglages Système, puis Confidentialité et sécurité, et choisis Ouvrir quand même."
+   }
+  ]
+ },
+ "get": {
+  "h2": "Verrouille ton premier fichier",
+  "mac": "macOS 14 ou plus récent, Apple et Intel",
+  "windows": "Installateur, 64 bits",
+  "linux": "Paquet Debian et AppImage",
+  "cli": "Ou dans un terminal, avec Rust :"
+ },
+ "lock": {
+  "title": "Quelqu’un t’a donné son cadenas",
+  "p": "Les fichiers verrouillés ici ne s’ouvrent qu’avec sa clé. Ton navigateur fait le travail et n’envoie rien. Transmets ensuite le fichier par mail, messagerie ou autrement.",
+  "choose": "Choisir un fichier",
+  "ready": "{name} est prêt. Seul le propriétaire de ce cadenas peut l’ouvrir.",
+  "check": "Est-ce vraiment son cadenas ?",
+  "call": "Appelle la personne et demande-lui ses mots de contrôle. Ce doit être ces six mots :",
+  "broken": "Ce lien de cadenas est incomplet. Redemande-le, et copie-le en entier."
+ },
+ "footer": {
+  "by": "Créé par",
+  "name": "Qufl veut dire cadenas en arabe. L’étoile est le khatam, le sceau."
+ }
+}

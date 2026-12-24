@@ -1,7 +1,9 @@
-import { Encrypter } from "age-encryption";
+import { Decrypter, Encrypter, armor, generateIdentity, identityToRecipient } from "age-encryption";
 import list from "../../src/words.txt";
 
 const words = list.trim().split("\n");
+/** The scrypt cost of the app and of age itself: 2^18. */
+const WORK = 18;
 
 /** Reads a lock from a link or from the lock itself. Returns nothing if there is none. */
 export function parse(text) {
@@ -22,17 +24,58 @@ export async function checkWords(lock) {
   return [5n, 4n, 3n, 2n, 1n, 0n].map((i) => words[Number((bits >> (11n * i)) & 2047n)]);
 }
 
-/** Locks a file piece by piece and calls `tell` with the part that is done, from 0 to 1. */
-export async function lock(file, recipient, tell = () => {}) {
-  const encrypter = new Encrypter();
-  encrypter.addRecipient(recipient);
+/** Ten random words, 110 bits, as in the app. 2,048 divides 65,536, so every word is equally likely. */
+export function makePassword() {
+  return [...crypto.getRandomValues(new Uint16Array(10))].map((n) => words[n % 2048]).join("-");
+}
+
+const counted = (stream, size, tell) => {
   let done = 0;
-  const count = new TransformStream({
+  return stream.pipeThrough(new TransformStream({
     transform(chunk, out) {
       done += chunk.length;
-      tell(file.size ? done / file.size : 1);
+      tell(size ? done / size : 1);
       out.enqueue(chunk);
     },
-  });
-  return new Response(await encrypter.encrypt(file.stream().pipeThrough(count)), { headers: { "Content-Type": "application/x-age-encryption" } }).blob();
+  }));
+};
+const blob = (stream, type) => new Response(stream, { headers: { "Content-Type": type } }).blob();
+
+/** Locks a file for `{ lock }` or with `{ password }`, and calls `tell` with the part that is done, from 0 to 1. */
+export async function lock(file, whom, tell = () => {}) {
+  const encrypter = new Encrypter();
+  if (whom.lock) encrypter.addRecipient(whom.lock);
+  else {
+    encrypter.setPassphrase(whom.password);
+    encrypter.setScryptWorkFactor(WORK);
+  }
+  return blob(await encrypter.encrypt(counted(file.stream(), file.size, tell)), "application/x-age-encryption");
+}
+
+/** "password" or "key" for a locked file, nothing for any other file. */
+export async function asks(file) {
+  const start = await file.slice(0, 80).text();
+  if (start.startsWith("-----BEGIN AGE")) {
+    const text = await file.slice(0, 400).text();
+    return atob(text.split("\n")[1] ?? "").includes("-> scrypt ") ? "password" : "key";
+  }
+  if (!start.startsWith("age-encryption.org/v1\n")) return;
+  return start.includes("\n-> scrypt ") ? "password" : "key";
+}
+
+/** Opens a file locked with a password. Nothing is returned unless the whole file is right. */
+export async function open(file, password, tell = () => {}) {
+  if ((await file.slice(0, 14).text()) === "-----BEGIN AGE") file = new Blob([armor.decode(await file.text())]);
+  const decrypter = new Decrypter();
+  decrypter.addPassphrase(password);
+  return blob(await decrypter.decrypt(counted(file.stream(), file.size, tell)), "application/octet-stream");
+}
+
+let sample;
+/** Really locks a short text, for a key that is forgotten at once, and returns it as text. */
+export async function lockText(text) {
+  sample ??= await identityToRecipient(await generateIdentity());
+  const encrypter = new Encrypter();
+  encrypter.addRecipient(sample);
+  return armor.encode(await encrypter.encrypt(text));
 }

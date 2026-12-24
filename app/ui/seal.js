@@ -167,7 +167,11 @@ const seal = (() => {
     if (arrived && closed === target) { const tell = arrived; arrived = null; tell(); moving = true; }
     frame = moving ? requestAnimationFrame(step) : 0;
   }
+  // Nothing is drawn while the star is out of sight.
+  let seen = true;
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wake(); }).observe(canvas);
   function wake() {
+    if (!seen && !working) return;
     if (calm.matches) {
       for (const name in all) { all[name].now = all[name].goal; all[name].speed = 0; }
       all.alarm.now = 0; closed = target; bits = []; rings = [];
@@ -186,7 +190,7 @@ const seal = (() => {
     pieces.forEach((piece) => { if (!piece.shut) piece.away.goal = spread; });
     wake();
   }
-  function fit() { canvas.width = canvas.height = Math.round(SIZE * Math.min(3, devicePixelRatio || 1)); wake(); }
+  function fit() { const wide = Math.round((canvas.clientWidth || SIZE) * Math.min(2.5, devicePixelRatio || 1)); if (canvas.width !== wide) canvas.width = canvas.height = wide; wake(); }
   addEventListener("resize", fit);
 
   // The star leans toward the pointer, and rests again when the pointer leaves.

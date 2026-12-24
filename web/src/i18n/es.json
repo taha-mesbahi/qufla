@@ -1,0 +1,345 @@
+{
+ "name": "Español",
+ "title": "Qufla: bloquea tus archivos. Cifrado gratis para Mac, Windows y Linux",
+ "description": "Suelta un archivo, elige quién puede abrirlo y envíalo como quieras. Qufla es una aplicación gratuita y de código abierto que cifra archivos con una contraseña o para una sola persona. Rápida, poscuántica y sin cuenta.",
+ "skip": "Ir al contenido",
+ "language": "Idioma",
+ "nav": {
+  "how": "Cómo funciona",
+  "compare": "Comparar",
+  "speed": "Velocidad",
+  "faq": "Preguntas",
+  "download": "Descargar",
+  "code": "Código"
+ },
+ "hero": {
+  "h1": "Bloquea tus archivos",
+  "lead": "El correo y los chats guardan copias de todo lo que envías. Bloquea antes el archivo y esas copias no le servirán a nadie.",
+  "cta": "Descargar Qufla",
+  "ctaFor": "Descargar para {os}",
+  "note": "Gratis y de código abierto, para Mac, Windows y Linux. Sin cuenta.",
+  "drop": "O pruébalo aquí: suelta un archivo sobre la estrella.",
+  "choose": "Elegir un archivo",
+  "stays": "Se bloquea en tu navegador y nunca se sube."
+ },
+ "tool": {
+  "preparing": "Convirtiendo la contraseña en una llave",
+  "locking": "Bloqueando {name}",
+  "locked": "{name} está bloqueado",
+  "password": "Contraseña",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "save": "Guardar el archivo bloqueado",
+  "again": "Empezar de nuevo",
+  "keep": "Envía la contraseña por otra vía. Nadie puede recuperarla.",
+  "ask": "{name} está bloqueado. ¿Cuál es la contraseña?",
+  "open": "Abrir",
+  "opening": "Abriendo {name}",
+  "opened": "{name} está abierto",
+  "saveOpened": "Guardar el archivo",
+  "wrong": "Contraseña incorrecta.",
+  "needsKey": "Este archivo se bloqueó para una sola persona. Su llave está en su aplicación: ábrelo allí.",
+  "damaged": "Este archivo está dañado o se modificó después de bloquearlo.",
+  "big": "Este archivo supera 1 GB. La aplicación admite cualquier tamaño y es mucho más rápida.",
+  "folder": "Esto es una carpeta. La aplicación sabe bloquearlas. Aquí, comprímela antes en un zip."
+ },
+ "copies": {
+  "h2": "Qué pasa con un archivo que envías",
+  "caps": [
+   "Envías un archivo.",
+   "Cinco lugares guardan una copia.",
+   "Bloquéalo antes y guardarán una caja que no pueden abrir."
+  ],
+  "places": [
+   "Tus enviados",
+   "Tu proveedor de correo",
+   "Su proveedor de correo",
+   "Su teléfono",
+   "Su copia de seguridad"
+  ]
+ },
+ "see": {
+  "h2": "Lo que ve un ladrón",
+  "p": "Escribe unas palabras. No es un dibujo: tu navegador las bloquea de verdad, aquí y ahora.",
+  "label": "Tus palabras",
+  "out": "La versión bloqueada",
+  "sample": "La llave de repuesto está bajo la maceta azul.",
+  "after": "Escribe lo mismo otra vez y todo cambia. Sin la llave, solo revela lo largo que es tu texto."
+ },
+ "ways": {
+  "h2": "Tres ejemplos de cada día",
+  "items": [
+   {
+    "h3": "Tu documento de identidad, para el casero",
+    "p": "Usa una contraseña. Envía el archivo por correo y di la contraseña por teléfono. El casero lo abre en esta página, sin instalar nada."
+   },
+   {
+    "h3": "Tus nóminas, para tu gestor",
+    "p": "Usa el enlace de candado de tu gestor. No viaja ninguna contraseña, ni este mes ni los siguientes."
+   },
+   {
+    "h3": "Los pasaportes de la familia, para ti",
+    "p": "Elige Only me. En un Mac, añade Touch ID: así no basta con robar la contraseña."
+   }
+  ]
+ },
+ "how": {
+  "h2": "De tu mesa a la suya",
+  "steps": [
+   {
+    "h3": "Suelta un archivo o una carpeta",
+    "p": "También varios a la vez. Una carpeta se convierte en un solo archivo.",
+    "alt": "La ventana de Qufla: una estrella verde abierta que invita a soltar archivos"
+   },
+   {
+    "h3": "Elige quién puede abrirlo",
+    "p": "Quien tenga la contraseña, una sola persona o solo tú. Qufla puede crear una contraseña fuerte con palabras sencillas y te pide una pista para recordarla.",
+    "alt": "La ventana de Qufla con una contraseña de diez palabras y una pista"
+   },
+   {
+    "h3": "Mira cómo se cierra",
+    "p": "Cada octava parte del trabajo cierra una punta de la estrella. Ves la velocidad real y puedes parar cuando quieras.",
+    "alt": "La ventana de Qufla al 57 %: 5,22 de 9,66 GB bloqueados, 996 MB por segundo"
+   },
+   {
+    "h3": "Envíalo como quieras",
+    "p": "Correo, chat, disco compartido, memoria USB. Quien lo transporta ve su nombre y su tamaño, y nada más.",
+    "alt": "La ventana de Qufla: la estrella está negra y cerrada, el archivo está bloqueado"
+   },
+   {
+    "h3": "La otra persona lo abre",
+    "p": "Suelta el archivo en Qufla, o en esta página, y escribe la contraseña. Tu pista solo aparece en tu ordenador.",
+    "alt": "La ventana de Qufla pide la contraseña y muestra la pista"
+   }
+  ]
+ },
+ "link": {
+  "h2": "O no compartas ninguna contraseña",
+  "p1": "Envía una vez tu enlace de candado. La persona lo abre, suelta un archivo y su navegador lo bloquea para ti. Solo tu llave lo abre.",
+  "p2": "Es como dar un candado abierto: cualquiera puede cerrarlo, solo tú tienes la llave. El enlace no contiene ni tu llave ni tus archivos. Seis palabras de control demuestran que nadie lo cambió por el camino.",
+  "a": "Envías tu candado abierto",
+  "b": "Lo cierran sobre un archivo",
+  "c": "Solo tú puedes abrirlo",
+  "alt": "La ventana de Qufla con un enlace de candado y sus seis palabras de control"
+ },
+ "guess": {
+  "h2": "¿Cuánto se tarda en adivinar tu contraseña?",
+  "p": "Imagina a un ladrón que prueba 10 000 contraseñas por segundo. Con Qufla, cada intento cuesta 256 MB de memoria: ya necesita un armario de servidores.",
+  "rows": [
+   {
+    "time": "Unos 90 segundos",
+    "verdict": "Qufla la rechaza"
+   },
+   {
+    "time": "Unos 17 minutos",
+    "verdict": "Qufla la rechaza"
+   },
+   {
+    "time": "Más que la edad del universo",
+    "verdict": "Qufla la crea por ti"
+   }
+  ],
+  "image": "Una máquina que probara mil millones de contraseñas por segundo desde el Big Bang habría probado más o menos una de cada tres millones."
+ },
+ "touch": {
+  "h2": "Tu contraseña y tu dedo",
+  "p1": "Como una caja fuerte con dos llaves. En un Mac, los archivos que guardas pueden pedir las dos. El chip de Touch ID guarda la segunda llave y nunca la entrega.",
+  "p2": "Diez palabras de recuperación en papel sustituyen a un Mac perdido.",
+  "note": "Es nuevo en esta versión y sigue en pruebas. Guarda una copia de lo que bloquees así.",
+  "know": "Lo que sabes",
+  "are": "Quién eres"
+ },
+ "speed": {
+  "h2": "Todos los núcleos trabajan en tu archivo",
+  "p": "Qufla corta el archivo en trozos y los bloquea todos a la vez. Cada barra dura el tiempo que medimos de verdad para 1 GB.",
+  "person": "Bloqueado para una persona",
+  "password": "Bloqueado con contraseña",
+  "again": "Repetir",
+  "note": "Mejor de cinco intentos en dos núcleos de un Intel Xeon a 2,3 GHz, en memoria. Abrir un archivo con contraseña tarda más o menos lo mismo que con GnuPG o 7-Zip."
+ },
+ "wall": {
+  "h2": "Nadie puede cambiarlo por el camino",
+  "caps": [
+   "Tu archivo se corta en trozos, y cada uno va sellado y numerado.",
+   "Alguien cambia un solo carácter por el camino. En tu contrato, 100 pasa a ser 900.",
+   "Qufla rechaza el archivo entero. Nunca firmas el contrato equivocado."
+  ]
+ },
+ "compare": {
+  "h2": "Dónde Qufla es mejor, y dónde no",
+  "p": "Todos estos programas protegen un archivo. No hacen lo mismo.",
+  "zip": "Zip con contraseña",
+  "yes": "Sí",
+  "no": "No",
+  "rows": [
+   [
+    "Bloquea para una persona, sin compartir contraseña",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:tras intercambiar claves"
+    ]
+   ],
+   [
+    "Se abre sin ese programa",
+    [
+     "y:en esta página o en cualquier app age",
+     "n:solo lo abre Encrypto",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Oculta los nombres de los archivos",
+    [
+     "y",
+     ":no se indica",
+     "n:salvo si marcas la opción",
+     "n",
+     "y"
+    ]
+   ],
+   [
+    "Candado poscuántico para una persona",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:desde la versión 2.5"
+    ]
+   ],
+   [
+    "Soltar un archivo en una ventana, en Mac",
+    [
+     "y",
+     "y",
+     "n:solo línea de comandos",
+     "n:solo Terminal",
+     "n:necesita otra app"
+    ]
+   ],
+   [
+    "Todo su código es público",
+    [
+     "y",
+     "n:solo una versión de 2016",
+     "y",
+     ":según la aplicación",
+     "y"
+    ]
+   ],
+   [
+    "Tiempo para bloquear 1 GB con contraseña",
+    [
+     ":1,40 s",
+     ":no medido",
+     ":2,54 s",
+     ":no medido",
+     ":2,63 s"
+    ]
+   ],
+   [
+    "Reduce el tamaño de los archivos",
+    [
+     "n",
+     ":no se indica",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Trayectoria",
+    [
+     ":nuevo en 2026, aún sin auditar",
+     ":desde 2015",
+     ":desde 1999",
+     ":desde 1989",
+     ":desde 1999"
+    ]
+   ]
+  ],
+  "note": "Comprobado en diciembre de 2026 con los documentos de cada proyecto y nuestras pruebas. Qufla no tiene relación con ninguno. Si algo está mal, dímelo."
+ },
+ "security": {
+  "h2": "Nada de cifrado casero",
+  "p": "Los archivos bloqueados usan age, un formato abierto y documentado. Es como un tornillo estándar: si Qufla desaparece mañana, otras herramientas seguirán abriendo tus archivos.",
+  "facts": [
+   {
+    "h3": "147 pruebas oficiales",
+    "p": "Pasa todas las pruebas de age, y se repiten con cada cambio."
+   },
+   {
+    "h3": "3900 archivos dañados",
+    "p": "Cambiamos un bit en cada uno. Todos fueron rechazados y no se escribió nada en el disco."
+   },
+   {
+    "h3": "Ningún servidor que atacar",
+    "p": "Sin cuenta, sin seguimiento, sin subidas. Tus archivos nunca salen de tu ordenador."
+   }
+  ],
+  "honest": "Ningún experto externo ha revisado Qufla todavía. El código es público: léelo y dime qué encuentras.",
+  "link": "Leer las notas de seguridad"
+ },
+ "faq": {
+  "h2": "Preguntas",
+  "items": [
+   {
+    "q": "¿Qufla es gratis?",
+    "a": "Sí. La aplicación, el código y esta página son gratis, con licencias MIT y Apache 2.0. No hay cuenta ni versión de pago."
+   },
+   {
+    "q": "¿Pueden abrir mi archivo sin instalar Qufla?",
+    "a": "Sí. Con la contraseña se puede abrir en esta página, desde un teléfono o un ordenador. También lo abre cualquier programa que lea el formato age."
+   },
+   {
+    "q": "¿Y si olvido la contraseña?",
+    "a": "Nadie puede recuperarla, y eso es lo que da valor al candado. La pista que guardaste sigue en tu ordenador, en el almacén de contraseñas del sistema."
+   },
+   {
+    "q": "¿El enlace de candado contiene mis archivos?",
+    "a": "No. Contiene tu candado, que solo sabe cerrarse. La otra persona bloquea el archivo en su dispositivo y te lo envía por correo, chat o como prefiera."
+   },
+   {
+    "q": "¿Es seguro frente a los ordenadores cuánticos?",
+    "a": "Los archivos bloqueados para una persona usan ML-KEM-768, un método poscuántico, junto con X25519. Los archivos con contraseña se apoyan en scrypt y ChaCha20-Poly1305, que ningún método cuántico conocido rompe."
+   },
+   {
+    "q": "¿Se ha auditado Qufla?",
+    "a": "Todavía no. La versión 0.1 pasa las 147 pruebas oficiales del formato age, pero ningún experto externo ha revisado el código. Tenlo en cuenta para lo que pueda perjudicarte."
+   },
+   {
+    "q": "¿En qué se diferencia de Encrypto o de un zip con contraseña?",
+    "a": "Encrypto crea archivos .crypto que solo abre Encrypto. Un zip con contraseña sigue mostrando los nombres de los archivos. Qufla usa un formato abierto, oculta el contenido y puede bloquear para una persona sin compartir contraseña."
+   },
+   {
+    "q": "¿Por qué mi Mac dice que no puede comprobar la aplicación?",
+    "a": "Apple cobra por esa comprobación y este proyecto gratuito no la ha pagado. Abre Ajustes del Sistema, luego Privacidad y seguridad, y elige Abrir igualmente."
+   }
+  ]
+ },
+ "get": {
+  "h2": "Bloquea tu primer archivo",
+  "mac": "macOS 14 o posterior, Apple e Intel",
+  "windows": "Instalador, 64 bits",
+  "linux": "Paquete Debian y AppImage",
+  "cli": "O en una terminal, con Rust:"
+ },
+ "lock": {
+  "title": "Alguien te ha dado su candado",
+  "p": "Los archivos que bloquees aquí solo se abren con su llave. Tu navegador hace el trabajo y no sube nada. Después envíale el archivo por correo, chat o como prefieras.",
+  "choose": "Elegir un archivo",
+  "ready": "{name} está listo. Solo el dueño de este candado puede abrirlo.",
+  "check": "¿Es de verdad su candado?",
+  "call": "Llama a la persona y pídele sus palabras de control. Deben ser estas seis:",
+  "broken": "Este enlace de candado está incompleto. Pídelo otra vez y cópialo entero."
+ },
+ "footer": {
+  "by": "Creado por",
+  "name": "Qufl significa candado en árabe. La estrella es el jatam, el sello."
+ }
+}

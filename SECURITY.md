@@ -26,7 +26,7 @@ Your own key is sealed the same way.
 - **Names, sizes and dates** of locked files. The header also shows whether a password or a lock was used, and how many locks.
 - **Who locked the file.** A lock says who can open, not who closed. Anyone who has your lock can send you a file.
 - **A lock that was swapped on the way.** That is what the six check words are for (66 bits). Compare them by voice.
-- **The web page.** Your browser runs what GitHub serves. If GitHub or this account were taken over, the page could be changed. The app does not have this weakness.
+- **The website.** It locks and opens files, and makes and receives passwords, inside your browser. Nothing is uploaded, and its rules forbid it to contact another site. But your browser runs what GitHub serves: if GitHub or this account were taken over, the page could be changed. The app does not have this weakness, so prefer it for what matters most.
 - **Traces in memory.** Keys and passwords are erased from memory where the libraries allow it. The interface is a web view and `ring` does not erase its keys, so some copies may stay until the app closes. Memory dumps after a crash are turned off.
 - **Deleted temporary files.** On failure, what was already decrypted is deleted, not overwritten. On an SSD, overwriting would prove nothing. Encrypt your disk.
 

@@ -4,6 +4,7 @@
 
 <p align="center">
   <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Download</a></b> &nbsp;&nbsp;
+  <b><a href="https://taha-mesbahi.github.io/qufla/">Website</a></b> &nbsp;&nbsp;
   <a href="#speed">Speed</a> &nbsp;&nbsp;
   <a href="#security">Security</a> &nbsp;&nbsp;
   <a href="#command-line">Command line</a> &nbsp;&nbsp;
@@ -26,7 +27,9 @@ Drop it, choose who can open it, send it any way you like.
 
 **On a Mac, add your finger.** Turn on *Also require Touch ID* and a file needs two things: the password you know, and a secret that the Secure Enclave of your Mac gives up only after Touch ID. Neither opens the file alone. Ten recovery words, shown once, replace a lost Mac.
 
-**Get files from people who do not have Qufla.** Send them your lock link. They open it, drop a file on the page, and their browser locks it. Nothing is uploaded: the link holds only your lock, and they send you the locked file themselves.
+**Send to people who do not have Qufla.** They drop your file on [the website](https://taha-mesbahi.github.io/qufla/), type the password, and it opens in their browser, on a phone too. The page speaks English, French, Arabic, Spanish, Portuguese, German, Chinese and Japanese.
+
+**Get files from them.** Send them your lock link. They open it, drop a file on the page, and their browser locks it. Nothing is uploaded: the link holds only your lock, and they send you the locked file themselves.
 
 <p align="center"><img src="assets/screens.png" width="100%" alt="Four screens of Qufla: the drop zone, a locked file with its hint, the lock link with its check words, and the About page."></p>
 
@@ -55,7 +58,7 @@ An 8 GB file uses no more memory than a small one. After 2,000 files locked, ope
 
 ## Security
 
-Nothing here is invented. Locked files use [age](https://age-encryption.org), an open format with a public specification and several independent programs. If Qufla disappears tomorrow, your files still open.
+There is no homemade encryption here. Locked files use [age](https://age-encryption.org), an open format with a public specification and several independent programs. If Qufla disappears tomorrow, your files still open.
 
 - **Contents:** ChaCha20-Poly1305. One changed bit anywhere, and the file is refused before you get to see it.
 - **Locks:** X25519 and ML-KEM-768 together. Someone who records your files today cannot open them later with a quantum computer.

@@ -1,0 +1,345 @@
+{
+ "name": "Deutsch",
+ "title": "Qufla: Dateien abschließen. Kostenlose Verschlüsselung für Mac, Windows und Linux",
+ "description": "Datei ablegen, auswählen, wer sie öffnen darf, beliebig verschicken. Qufla ist eine kostenlose, quelloffene App, die Dateien mit einem Passwort oder für eine einzelne Person verschlüsselt. Schnell, post-quantensicher, ohne Konto.",
+ "skip": "Zum Inhalt",
+ "language": "Sprache",
+ "nav": {
+  "how": "So geht es",
+  "compare": "Vergleich",
+  "speed": "Tempo",
+  "faq": "Fragen",
+  "download": "Herunterladen",
+  "code": "Code"
+ },
+ "hero": {
+  "h1": "Schließ deine Dateien ab",
+  "lead": "E-Mail und Chat-Apps behalten Kopien von allem, was du verschickst. Schließ die Datei vorher ab, und diese Kopien nützen niemandem.",
+  "cta": "Qufla herunterladen",
+  "ctaFor": "Für {os} herunterladen",
+  "note": "Kostenlos und quelloffen, für Mac, Windows und Linux. Ohne Konto.",
+  "drop": "Oder probier es hier: Leg eine Datei auf den Stern.",
+  "choose": "Datei auswählen",
+  "stays": "Sie wird in deinem Browser abgeschlossen und nie hochgeladen."
+ },
+ "tool": {
+  "preparing": "Aus dem Passwort wird ein Schlüssel",
+  "locking": "{name} wird abgeschlossen",
+  "locked": "{name} ist abgeschlossen",
+  "password": "Passwort",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "save": "Abgeschlossene Datei sichern",
+  "again": "Von vorn",
+  "keep": "Schick das Passwort auf einem anderen Weg. Niemand kann es wiederherstellen.",
+  "ask": "{name} ist abgeschlossen. Wie lautet das Passwort?",
+  "open": "Öffnen",
+  "opening": "{name} wird geöffnet",
+  "opened": "{name} ist offen",
+  "saveOpened": "Datei sichern",
+  "wrong": "Falsches Passwort.",
+  "needsKey": "Diese Datei ist für eine einzelne Person abgeschlossen. Ihr Schlüssel liegt in ihrer App, öffne sie dort.",
+  "damaged": "Diese Datei ist beschädigt oder wurde nach dem Abschließen verändert.",
+  "big": "Diese Datei ist größer als 1 GB. Die App schafft jede Größe und ist viel schneller.",
+  "folder": "Das ist ein Ordner. Die App kann Ordner abschließen. Hier bitte vorher als Zip packen."
+ },
+ "copies": {
+  "h2": "Was mit einer verschickten Datei passiert",
+  "caps": [
+   "Du verschickst eine Datei.",
+   "Fünf Orte behalten eine Kopie.",
+   "Schließ sie vorher ab, und sie behalten eine Kiste, die sie nicht öffnen können."
+  ],
+  "places": [
+   "Deine gesendeten Mails",
+   "Dein Mail-Anbieter",
+   "Der andere Mail-Anbieter",
+   "Das andere Telefon",
+   "Die Datensicherung"
+  ]
+ },
+ "see": {
+  "h2": "Was ein Dieb sieht",
+  "p": "Schreib ein paar Wörter. Das ist keine Zeichnung: Dein Browser schließt sie wirklich ab, hier und jetzt.",
+  "label": "Deine Wörter",
+  "out": "Die abgeschlossene Fassung",
+  "sample": "Der Ersatzschlüssel liegt unter dem blauen Blumentopf.",
+  "after": "Schreib dasselbe noch einmal, und alles ändert sich. Ohne Schlüssel verrät sie nur, wie lang dein Text ist."
+ },
+ "ways": {
+  "h2": "Drei Beispiele aus dem Alltag",
+  "items": [
+   {
+    "h3": "Dein Ausweis, für die Vermieterin",
+    "p": "Nimm ein Passwort. Schick die Datei per Mail und sag das Passwort am Telefon. Sie öffnet die Datei auf dieser Seite, ohne etwas zu installieren."
+   },
+   {
+    "h3": "Deine Gehaltszettel, fürs Steuerbüro",
+    "p": "Nimm den Schloss-Link des Büros. Es reist kein Passwort mit, weder diesen Monat noch später."
+   },
+   {
+    "h3": "Die Pässe der Familie, für dich",
+    "p": "Wähle Only me. Auf dem Mac kommt Touch ID dazu: Ein gestohlenes Passwort reicht dann nicht mehr."
+   }
+  ]
+ },
+ "how": {
+  "h2": "Von deinem Schreibtisch zum anderen",
+  "steps": [
+   {
+    "h3": "Leg eine Datei oder einen Ordner ab",
+    "p": "Auch mehrere auf einmal. Aus einem Ordner wird eine Datei.",
+    "alt": "Das Fenster von Qufla: ein offener grüner Stern, der zum Ablegen einlädt"
+   },
+   {
+    "h3": "Wähl aus, wer sie öffnen darf",
+    "p": "Alle mit dem Passwort, eine einzelne Person oder nur du. Qufla erzeugt ein starkes Passwort aus einfachen Wörtern und fragt nach einem Hinweis, der dir beim Erinnern hilft.",
+    "alt": "Das Fenster von Qufla mit einem Passwort aus zehn Wörtern und einem Hinweis"
+   },
+   {
+    "h3": "Sieh zu, wie er sich schließt",
+    "p": "Mit jedem Achtel der Arbeit schnappt ein Teil des Sterns zu. Du siehst das echte Tempo und kannst jederzeit anhalten.",
+    "alt": "Das Fenster von Qufla bei 57 %: 5,22 von 9,66 GB abgeschlossen, 996 MB pro Sekunde"
+   },
+   {
+    "h3": "Verschick sie, wie du willst",
+    "p": "Mail, Chat, Netzlaufwerk, USB-Stick. Wer die Datei transportiert, sieht Name und Größe, sonst nichts.",
+    "alt": "Das Fenster von Qufla: Der Stern ist schwarz und geschlossen, die Datei ist abgeschlossen"
+   },
+   {
+    "h3": "Die andere Person öffnet sie",
+    "p": "Sie legt die Datei in Qufla oder auf dieser Seite ab und gibt das Passwort ein. Dein Hinweis erscheint nur auf deinem Computer.",
+    "alt": "Das Fenster von Qufla fragt nach dem Passwort und zeigt den Hinweis"
+   }
+  ]
+ },
+ "link": {
+  "h2": "Oder teile gar kein Passwort",
+  "p1": "Schick deinen Schloss-Link einmal. Die andere Person öffnet ihn, legt eine Datei ab, und ihr Browser schließt sie für dich ab. Nur dein Schlüssel öffnet sie.",
+  "p2": "Als würdest du ein offenes Vorhängeschloss verschenken: Alle können es schließen, nur du hast den Schlüssel. Der Link enthält weder deinen Schlüssel noch deine Dateien. Sechs Prüfwörter zeigen, dass ihn niemand unterwegs vertauscht hat.",
+  "a": "Du schickst dein offenes Schloss",
+  "b": "Es wird um eine Datei geschlossen",
+  "c": "Nur du kannst es öffnen",
+  "alt": "Das Fenster von Qufla mit einem Schloss-Link und seinen sechs Prüfwörtern"
+ },
+ "guess": {
+  "h2": "Wie lange dauert es, dein Passwort zu erraten?",
+  "p": "Stell dir einen Dieb vor, der 10.000 Passwörter pro Sekunde probiert. Bei Qufla kostet jeder Versuch 256 MB Speicher, dafür braucht er schon einen Schrank voller Server.",
+  "rows": [
+   {
+    "time": "Etwa 90 Sekunden",
+    "verdict": "Qufla lehnt es ab"
+   },
+   {
+    "time": "Etwa 17 Minuten",
+    "verdict": "Qufla lehnt es ab"
+   },
+   {
+    "time": "Länger, als es das Universum gibt",
+    "verdict": "Qufla erzeugt es für dich"
+   }
+  ],
+  "image": "Selbst eine Maschine, die seit dem Urknall eine Milliarde Passwörter pro Sekunde probiert, hätte erst etwa eines von drei Millionen geschafft."
+ },
+ "touch": {
+  "h2": "Dein Passwort und dein Finger",
+  "p1": "Wie ein Tresor mit zwei Schlüsseln. Auf dem Mac können Dateien, die du behältst, beides verlangen. Der Chip hinter Touch ID bewahrt den zweiten Schlüssel auf und gibt ihn nie heraus.",
+  "p2": "Zehn Wiederherstellungswörter auf Papier ersetzen einen verlorenen Mac.",
+  "note": "Neu in dieser Version und noch im Test. Behalte eine Kopie von allem, was du so abschließt.",
+  "know": "Was du weißt",
+  "are": "Wer du bist"
+ },
+ "speed": {
+  "h2": "Alle Kerne arbeiten an deiner Datei",
+  "p": "Qufla zerlegt die Datei und schließt alle Teile gleichzeitig ab. Jeder Balken dauert so lange, wie wir es für 1 GB wirklich gemessen haben.",
+  "person": "Für eine Person abgeschlossen",
+  "password": "Mit Passwort abgeschlossen",
+  "again": "Noch einmal",
+  "note": "Bester von fünf Durchläufen auf zwei Kernen eines Intel Xeon mit 2,3 GHz, im Arbeitsspeicher. Das Öffnen mit Passwort dauert etwa so lange wie mit GnuPG oder 7-Zip."
+ },
+ "wall": {
+  "h2": "Niemand kann sie unterwegs ändern",
+  "caps": [
+   "Deine Datei wird zerlegt, jedes Teil versiegelt und nummeriert.",
+   "Jemand ändert unterwegs ein einziges Zeichen. In deinem Vertrag wird aus 100 eine 900.",
+   "Qufla lehnt die ganze Datei ab. Du unterschreibst nie den falschen Vertrag."
+  ]
+ },
+ "compare": {
+  "h2": "Wo Qufla besser ist, und wo nicht",
+  "p": "Alle diese Programme schützen eine Datei. Sie tun nicht dasselbe.",
+  "zip": "Zip mit Passwort",
+  "yes": "Ja",
+  "no": "Nein",
+  "rows": [
+   [
+    "Schließt für eine Person ab, ohne geteiltes Passwort",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:nach Schlüsseltausch"
+    ]
+   ],
+   [
+    "Lässt sich ohne dieses Programm öffnen",
+    [
+     "y:auf dieser Seite oder in jeder age-App",
+     "n:nur Encrypto öffnet sie",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Verbirgt die Namen der enthaltenen Dateien",
+    [
+     "y",
+     ":keine Angabe",
+     "n:außer mit gesetzter Option",
+     "n",
+     "y"
+    ]
+   ],
+   [
+    "Post-Quanten-Schloss für eine Person",
+    [
+     "y",
+     "n",
+     "n",
+     "n",
+     "y:ab Version 2.5"
+    ]
+   ],
+   [
+    "Datei in ein Fenster ziehen, am Mac",
+    [
+     "y",
+     "y",
+     "n:nur Kommandozeile",
+     "n:nur Terminal",
+     "n:braucht eine weitere App"
+    ]
+   ],
+   [
+    "Der ganze Code ist öffentlich",
+    [
+     "y",
+     "n:nur eine Version von 2016",
+     "y",
+     ":je nach App",
+     "y"
+    ]
+   ],
+   [
+    "Zeit für 1 GB mit Passwort",
+    [
+     ":1,40 s",
+     ":nicht gemessen",
+     ":2,54 s",
+     ":nicht gemessen",
+     ":2,63 s"
+    ]
+   ],
+   [
+    "Macht Dateien kleiner",
+    [
+     "n",
+     ":keine Angabe",
+     "y",
+     "y",
+     "y"
+    ]
+   ],
+   [
+    "Erfahrung",
+    [
+     ":neu seit 2026, noch ungeprüft",
+     ":seit 2015",
+     ":seit 1999",
+     ":seit 1989",
+     ":seit 1999"
+    ]
+   ]
+  ],
+  "note": "Geprüft im Dezember 2026, anhand der Dokumente jedes Projekts und eigener Tests. Qufla ist mit keinem davon verbunden. Wenn hier etwas falsch ist, sag es mir."
+ },
+ "security": {
+  "h2": "Keine selbst gebastelte Verschlüsselung",
+  "p": "Abgeschlossene Dateien nutzen age, ein offenes, dokumentiertes Format. Wie eine Normschraube: Verschwindet Qufla morgen, öffnen andere Werkzeuge deine Dateien weiterhin.",
+  "facts": [
+   {
+    "h3": "147 offizielle Tests",
+    "p": "Die ganze Testreihe von age wird bestanden und läuft bei jeder Änderung erneut."
+   },
+   {
+    "h3": "3.900 beschädigte Dateien",
+    "p": "In jeder haben wir ein Bit geändert. Alle wurden abgelehnt, nichts landete auf der Festplatte."
+   },
+   {
+    "h3": "Kein Server, den man knacken könnte",
+    "p": "Kein Konto, kein Tracking, kein Hochladen. Deine Dateien verlassen deinen Computer nie."
+   }
+  ],
+  "honest": "Noch hat keine externe Fachperson Qufla geprüft. Der Code ist öffentlich: Lies ihn und sag mir, was du findest.",
+  "link": "Hinweise zur Sicherheit lesen"
+ },
+ "faq": {
+  "h2": "Fragen",
+  "items": [
+   {
+    "q": "Ist Qufla kostenlos?",
+    "a": "Ja. App, Code und diese Seite sind kostenlos, unter den Lizenzen MIT und Apache 2.0. Es gibt kein Konto und keine Bezahlversion."
+   },
+   {
+    "q": "Kann jemand meine Datei ohne Qufla öffnen?",
+    "a": "Ja. Mit dem Passwort geht es auf dieser Seite, am Telefon oder Computer. Auch jedes Programm, das das age-Format liest, öffnet sie."
+   },
+   {
+    "q": "Was, wenn ich das Passwort vergesse?",
+    "a": "Niemand kann es wiederherstellen, und genau das macht das Schloss etwas wert. Dein gespeicherter Hinweis bleibt auf deinem Computer, im Passwortspeicher des Systems."
+   },
+   {
+    "q": "Enthält ein Schloss-Link meine Dateien?",
+    "a": "Nein. Er enthält dein Schloss, das sich nur schließen lässt. Die andere Person schließt die Datei auf ihrem Gerät ab und schickt sie dir dann per Mail, Chat oder anders."
+   },
+   {
+    "q": "Ist es sicher gegen Quantencomputer?",
+    "a": "Für eine Person abgeschlossene Dateien nutzen ML-KEM-768, ein Post-Quanten-Verfahren, zusammen mit X25519. Dateien mit Passwort beruhen auf scrypt und ChaCha20-Poly1305, die kein bekanntes Quantenverfahren bricht."
+   },
+   {
+    "q": "Wurde Qufla geprüft?",
+    "a": "Noch nicht. Version 0.1 besteht die 147 offiziellen Tests des age-Formats, aber keine externe Fachperson hat den Code geprüft. Bedenke das bei allem, was dir schaden könnte."
+   },
+   {
+    "q": "Was ist anders als bei Encrypto oder einem Zip mit Passwort?",
+    "a": "Encrypto erzeugt .crypto-Dateien, die nur Encrypto öffnet. Ein Zip mit Passwort zeigt weiterhin die Dateinamen. Qufla nutzt ein offenes Format, verbirgt den Inhalt und kann für eine Person abschließen, ohne ein Passwort zu teilen."
+   },
+   {
+    "q": "Warum sagt mein Mac, er könne die App nicht prüfen?",
+    "a": "Apple verlangt Geld für diese Prüfung, und dieses kostenlose Projekt hat sie nicht bezahlt. Öffne die Systemeinstellungen, dann Datenschutz & Sicherheit, und wähle Dennoch öffnen."
+   }
+  ]
+ },
+ "get": {
+  "h2": "Schließ deine erste Datei ab",
+  "mac": "macOS 14 oder neuer, Apple und Intel",
+  "windows": "Installer, 64 Bit",
+  "linux": "Debian-Paket und AppImage",
+  "cli": "Oder im Terminal, mit Rust:"
+ },
+ "lock": {
+  "title": "Jemand hat dir ein Schloss gegeben",
+  "p": "Dateien, die du hier abschließt, öffnet nur der Schlüssel dieser Person. Dein Browser erledigt die Arbeit und lädt nichts hoch. Schick ihr die Datei danach per Mail, Chat oder anders.",
+  "choose": "Datei auswählen",
+  "ready": "{name} ist fertig. Nur wem dieses Schloss gehört, kann sie öffnen.",
+  "check": "Ist es wirklich das richtige Schloss?",
+  "call": "Ruf die Person an und frag nach ihren Prüfwörtern. Es müssen diese sechs sein:",
+  "broken": "Dieser Schloss-Link ist unvollständig. Frag noch einmal danach und kopiere ihn ganz."
+ },
+ "footer": {
+  "by": "Gemacht von",
+  "name": "Qufl heißt auf Arabisch Schloss. Der Stern ist der Chatam, das Siegel."
+ }
+}

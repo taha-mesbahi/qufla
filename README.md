@@ -1,10 +1,17 @@
 <p align="center">
-  <a href="https://github.com/taha-mesbahi/qufla/releases/latest"><img src="assets/hero.svg" width="100%" alt="Qufla. Lock files for anyone."></a>
+  <a href="https://taha-mesbahi.github.io/qufla/"><img src="assets/hero.svg" width="100%" alt="Qufla. Lock files for anyone."></a>
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Download</a></b> &nbsp;&nbsp;
-  <b><a href="https://taha-mesbahi.github.io/qufla/">Website</a></b> &nbsp;&nbsp;
+  <a href="https://taha-mesbahi.github.io/qufla/"><img src="assets/button-website.svg" height="52" alt="Open the website"></a> &nbsp;
+  <a href="https://github.com/taha-mesbahi/qufla/releases/latest"><img src="assets/button-download.svg" height="52" alt="Download the app"></a>
+</p>
+
+<p align="center">
+  Lock and open files in your browser, with nothing to install: <b><a href="https://taha-mesbahi.github.io/qufla/">taha-mesbahi.github.io/qufla</a></b>
+</p>
+
+<p align="center">
   <a href="#speed">Speed</a> &nbsp;&nbsp;
   <a href="#security">Security</a> &nbsp;&nbsp;
   <a href="#command-line">Command line</a> &nbsp;&nbsp;

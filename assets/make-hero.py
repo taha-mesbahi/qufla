@@ -109,3 +109,14 @@ social = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">{DEF
 </svg>"""
 with open(os.path.join(here, "social.svg"), "w") as out:
     out.write(social)
+
+
+def button(name, words, wide, fill, edge, ink):
+    """Two links of the README, drawn like the buttons of the app. They read well on a light and on a dark page."""
+    with open(os.path.join(here, name), "w") as out:
+        out.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide} 60" width="{wide}" height="60" role="img" aria-label="{words}"><title>{words}</title>'
+                  f'<rect x="1.5" y="1.5" width="{wide - 3}" height="57" rx="28.5" fill="{fill}" stroke="{edge}" stroke-width="3"/>{text(words, wide / 2, 37.5, 21, 500, ink, "middle")}</svg>\n')
+
+
+button("button-website.svg", "Open the website", 236, "#3fdc7c", "#3fdc7c", "#0b2716")
+button("button-download.svg", "Download the app", 240, "#262826", "#6d766f", "#ffffff")

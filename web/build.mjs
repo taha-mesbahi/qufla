@@ -1,4 +1,5 @@
 // Puts the site together in dist/: one full page per language, the scripts, and what search engines and language models read.
+import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,13 +26,18 @@ await build({ ...common, entryPoints: ["src/lock.js"], format: "esm", platform: 
 const { lockText } = await import(engine);
 rmSync(engine, { force: true });
 
+// A new version of a script or a style has a new address, so that nobody mixes an old one with a new page.
+const mark = createHash("sha256");
+for (const file of ["worker.js", "site.js", "lang.js", "seal.js", "site.css"]) mark.update(readFileSync(`dist/${file}`));
+const tag = mark.digest("hex").slice(0, 10);
+
 const version = readFileSync("../Cargo.toml", "utf8").match(/^version = "(.+)"/m)[1], date = new Date().toISOString().slice(0, 10);
 const bench = JSON.parse(readFileSync("../bench/results.json", "utf8"));
 for (const { code, t } of all) {
   const lines = (await lockText(t.see.sample)).trim().split("\n"), example = [lines[0], ...lines.slice(-12)].join("\n");
   const dir = code === "en" ? "dist" : `dist/${code}`;
   mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/index.html`, page({ code, t, all, base, version, bench, example, date }));
+  writeFileSync(`${dir}/index.html`, page({ code, t, all, base, version, bench, example, date, tag }));
 }
 writeFileSync("dist/llms.txt", llms(all[0].t, { version, bench, all, date }));
 const pages = all.map(({ code }) => [code, code === "en" ? SITE : `${SITE}${code}/`]);

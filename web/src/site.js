@@ -10,7 +10,7 @@
   const waiting = new Map();
   function ask(job, args = {}, tell) {
     if (!worker) {
-      worker = new Worker(`${body.dataset.base}worker.js`);
+      worker = new Worker(body.dataset.worker);
       worker.onmessage = ({ data }) => {
         const job = waiting.get(data.id);
         if (!job) return;

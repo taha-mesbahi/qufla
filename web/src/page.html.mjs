@@ -8,7 +8,7 @@ const RELEASE = `${CODE}/releases/latest`;
 const PASSWORDS = ["marseille13", "Password2026!", "travel-humor-build-actress-patrol-peanut-bicycle-measure-thing-panda"];
 const SECONDS = [["qufla", "Qufla"], ["age", "age 1.4"], ["rage", "rage 0.13"], ["gpg", "GnuPG 2.4"], ["7-Zip", "7-Zip 23"]];
 
-export default function page({ code, t, all, base, version, bench, example, date }) {
+export default function page({ code, t, all, base, version, bench, example, date, tag }) {
   const url = code === "en" ? SITE : `${SITE}${code}/`;
   const rtl = code === "ar";
   const number = (n) => n.toLocaleString(code === "ar" ? "en" : code, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -68,11 +68,11 @@ ${all.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.co
 <link rel="icon" href="${base}icon.png">
 <link rel="apple-touch-icon" href="${base}icon.png">
 <link rel="preload" href="${base}fonts/readex-pro${rtl ? "-arabic" : ""}.woff2" as="font" type="font/woff2" crossorigin>
-<script src="${base}lang.js"></script>
-<link rel="stylesheet" href="${base}site.css">
+<script src="${base}lang.js?v=${tag}"></script>
+<link rel="stylesheet" href="${base}site.css?v=${tag}">
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 </head>
-<body data-mode="home" data-base="${base}">
+<body data-mode="home" data-worker="${base}worker.js?v=${tag}">
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
 <symbol id="shut" viewBox="-110 -110 220 220">${star(100, 0, "ink")}<path fill="#3fdc7c" d="M-13.3 4A30 30 0 1 1 13.3 4L24 41Q26 48 19 48H-19Q-26 48 -24 41Z"/></symbol>
 <symbol id="ajar" viewBox="-130 -130 260 260">${star(100, 0.36, "mint", 16)}</symbol>
@@ -224,8 +224,8 @@ ${all.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.co
   <p class="quiet"><a href="${CODE}">GitHub</a> <a href="${CODE}/blob/main/SECURITY.md">Security</a> <a href="${base}llms.txt">llms.txt</a></p>
 </footer>
 <script type="application/json" id="say">${JSON.stringify(say).replace(/</g, "\\u003c")}</script>
-<script src="${base}seal.js" defer></script>
-<script src="${base}site.js" defer></script>
+<script src="${base}seal.js?v=${tag}" defer></script>
+<script src="${base}site.js?v=${tag}" defer></script>
 </body>
 </html>
 `;

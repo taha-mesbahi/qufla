@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Exact bytes: one changed line ending makes these files wrong.
+tests/vectors/* -text
+*.gif binary
+*.png binary
+*.ico binary
+*.icns binary
+*.woff2 binary

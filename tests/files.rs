@@ -197,12 +197,14 @@ fn stop_leaves_nothing_behind() {
     let (whom, _) = mine(&Key::new());
     fs::create_dir(dir.0.join("in")).unwrap();
     fs::write(dir.0.join("in/a"), noise(3_000_000, 5)).unwrap();
+    fs::create_dir(dir.0.join("small")).unwrap();
+    fs::write(dir.0.join("small/a"), b"a").unwrap();
     let path = dir.file("a.bin", &noise(3_000_000, 5));
-    for item in [path, dir.0.join("in")] {
+    for item in [path, dir.0.join("in"), dir.0.join("small")] {
         let progress = Progress::default();
         progress.stop.store(true, Relaxed);
         assert!(matches!(lock(&[item], &whom, &progress), Err(Error::Stopped)));
-        assert_eq!(dir.names(), ["a.bin", "in"]);
+        assert_eq!(dir.names(), ["a.bin", "in", "small"]);
     }
 }
 

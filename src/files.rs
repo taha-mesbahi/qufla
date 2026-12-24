@@ -123,8 +123,8 @@ pub fn lock(paths: &[PathBuf], whom: &For, progress: &Progress) -> Result<PathBu
     if zipped {
         progress.total.store(measure(&paths)?.1, Relaxed);
         let mut out = SealWriter::new(&draft.file, key, progress);
-        zip_all(&paths, &mut out).map_err(|error| if progress.stop.load(Relaxed) { Error::Stopped } else { error })?;
-        out.finish()?;
+        // The stop can be noticed while files are read, or only at the end if they all fit in the buffer.
+        zip_all(&paths, &mut out).and_then(|()| Ok(out.finish()?)).map_err(|error| if progress.stop.load(Relaxed) { Error::Stopped } else { error })?;
     } else {
         let from = File::open(path)?;
         let before = from.metadata()?;

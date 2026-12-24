@@ -25,6 +25,16 @@ unsafe impl GlobalAlloc for Counter {
 #[global_allocator]
 static COUNTER: Counter = Counter;
 
+/// A thread gives its last bytes back a moment after its work is done, so this waits until the count stays still.
+fn settled() -> isize {
+    let mut lowest = isize::MAX;
+    for _ in 0..50 {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        lowest = lowest.min(IN_USE.load(SeqCst));
+    }
+    lowest
+}
+
 #[test]
 fn memory_does_not_grow() {
     let dir = std::env::temp_dir().join(format!("qufla-leaks-{}", std::process::id()));
@@ -65,10 +75,10 @@ fn memory_does_not_grow() {
     let rounds = 2000;
     (0..20).for_each(|n| cycle(n % 2 == 0));
     password();
-    let (before, asked) = (IN_USE.load(SeqCst), ASKED.load(SeqCst));
+    let (before, asked) = (settled(), ASKED.load(SeqCst));
     (0..rounds).for_each(|n| cycle(n % 2 == 0));
     (0..3).for_each(|_| password());
-    let (after, asked) = (IN_USE.load(SeqCst), ASKED.load(SeqCst) - asked);
+    let (after, asked) = (settled(), ASKED.load(SeqCst) - asked);
     fs::remove_dir_all(&dir).unwrap();
     println!("{rounds} rounds, {asked} allocations, memory in use: {before} bytes before, {after} bytes after");
     // A few hundred bytes may move with the name of a thread or a buffer of the test itself, never with the number of rounds.

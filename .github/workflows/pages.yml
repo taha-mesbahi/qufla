@@ -9,7 +9,22 @@ permissions:
   contents: read
 concurrency: pages
 jobs:
+  ready:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      pages: ${{ steps.look.outputs.pages }}
+    steps:
+      - id: look
+        name: Is GitHub Pages turned on? (Settings, Pages, Source, GitHub Actions)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo "pages=on" >> "$GITHUB_OUTPUT"; else echo "::notice::GitHub Pages is off, so the page is not published."; fi
   publish:
+    needs: ready
+    if: needs.ready.outputs.pages == 'on'
     runs-on: ubuntu-latest
     permissions:
       pages: write

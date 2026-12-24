@@ -18,7 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
       - run: cargo clippy --release --all-targets
-      - run: cargo test --release -- --nocapture
+      - name: Tests
+        shell: bash
+        run: |
+          cargo test --release --no-fail-fast -- --nocapture 2>&1 | tee test.log || {
+            grep -A6 -E 'panicked|^error' test.log | head -40 | sed 's/^/::error::/'
+            exit 1
+          }
       - run: cargo build --release
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: runner.os != 'Windows'

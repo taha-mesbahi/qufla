@@ -37,7 +37,8 @@ jobs:
         shell: bash
         run: |
           mkdir out
-          find target -path '*bundle*' \( -name '*.dmg' -o -name '*-setup.exe' -o -name '*.deb' -o -name '*.AppImage' \) -exec cp {} out/ \;
+          # Only our own files: the AppImage folder also holds the tools that built it.
+          find target -path '*bundle*' \( -name 'Qufla*.dmg' -o -name 'Qufla*-setup.exe' -o -name 'Qufla*.deb' -o -name 'Qufla*.AppImage' \) -exec cp {} out/ \;
           ls -la out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

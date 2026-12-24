@@ -1,6 +1,6 @@
 name: Release
 # Builds the apps and puts them in a draft release. A person tries the draft, then publishes it.
-# To start it, write the new version in .github/RELEASE.
+# To start it, write the new version on the first line of .github/RELEASE, then what changed.
 on:
   workflow_dispatch:
   push:
@@ -60,6 +60,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(cat .github/RELEASE)
+          version=$(head -n 1 .github/RELEASE)
+          tail -n +3 .github/RELEASE > notes.md
           (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --generate-notes
+          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --notes-file notes.md

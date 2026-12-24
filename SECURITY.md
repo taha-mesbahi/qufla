@@ -28,7 +28,8 @@ Your own key is sealed the same way.
 - **A lock that was swapped on the way.** That is what the six check words are for (66 bits). Compare them by voice.
 - **The website.** It locks and opens files, and makes and receives passwords, inside your browser. Nothing is uploaded, and its rules forbid it to contact another site. But your browser runs what GitHub serves: if GitHub or this account were taken over, the page could be changed. The app does not have this weakness, so prefer it for what matters most.
 - **Traces in memory.** Keys and passwords are erased from memory where the libraries allow it. The interface is a web view and `ring` does not erase its keys, so some copies may stay until the app closes. Memory dumps after a crash are turned off.
-- **Deleted temporary files.** On failure, what was already decrypted is deleted, not overwritten. On an SSD, overwriting would prove nothing. Encrypt your disk.
+- **Deleted temporary files.** On failure, or when you close Qufla during a job, what was already decrypted is deleted, not overwritten. On an SSD, overwriting would prove nothing. Encrypt your disk.
+- **A job that is cut short by force.** If the power goes out or the system kills Qufla, the hidden file `.qufla-….part` stays next to the original. When it was opening a file, that part can be read. Delete it.
 
 ## State
 

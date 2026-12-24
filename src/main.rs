@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 use std::{env, fs, io, thread};
 
@@ -153,9 +154,11 @@ fn save_key(path: &Path, key: &Key) -> io::Result<()> {
     io::Write::write_all(&mut options.open(path)?, text.as_bytes())
 }
 
-/// Shows progress for long jobs.
+/// Shows progress for long jobs. Ctrl+C stops them, and the unfinished file is deleted.
 fn watch<T>(work: impl FnOnce(&Progress) -> Result<T, Error>) -> Result<T, String> {
-    let progress = Progress::default();
+    let progress = Arc::new(Progress::default());
+    let asked = progress.clone();
+    ctrlc::set_handler(move || asked.stop.store(true, Relaxed)).map_err(|e| e.to_string())?;
     let finished = AtomicBool::new(false);
     let result = thread::scope(|scope| {
         if io::IsTerminal::is_terminal(&io::stderr()) {

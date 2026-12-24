@@ -23,6 +23,8 @@ struct App {
     chosen: Mutex<Vec<PathBuf>>,
     made: Mutex<Option<PathBuf>>,
     progress: Mutex<Arc<Progress>>,
+    /// Held while a file is written.
+    writing: Mutex<()>,
     clipboard: clipboard::Clipboard,
     /// A file can arrive before the interface listens, when a double click starts the app.
     ready: AtomicBool,
@@ -88,10 +90,23 @@ impl App {
         Ok(chosen)
     }
 
-    fn begin(&self) -> Arc<Progress> {
+    /// Runs one job at a time, and shows its progress.
+    fn work<T>(&self, job: impl FnOnce(&Progress) -> Result<T, Error>) -> Answer<T> {
+        let _writing = self.writing.lock().unwrap();
         let fresh = Arc::new(Progress::default());
         *self.progress.lock().unwrap() = fresh.clone();
-        fresh
+        job(&fresh).map_err(text)
+    }
+
+    /// Stops the job before the app closes, and waits until its unfinished file is deleted. No other job can start.
+    fn close(&self) {
+        loop {
+            self.progress.lock().unwrap().stop.store(true, Relaxed);
+            if let Ok(writing) = self.writing.try_lock() {
+                return std::mem::forget(writing);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
     }
 
     fn finish(&self, made: PathBuf, begin: Instant, bytes: u64, note: Option<String>) -> Done {
@@ -102,10 +117,9 @@ impl App {
 
     fn lock_for(&self, whom: For) -> Answer<(Done, PathBuf)> {
         let paths = self.chosen.lock().unwrap().clone();
-        let progress = self.begin();
         let begin = Instant::now();
-        let made = lock(&paths, &whom, &progress).map_err(text)?;
-        Ok((self.finish(made.clone(), begin, progress.done.load(Relaxed), None), made))
+        let (made, bytes) = self.work(|progress| Ok((lock(&paths, &whom, progress)?, progress.done.load(Relaxed))))?;
+        Ok((self.finish(made.clone(), begin, bytes, None), made))
     }
 }
 
@@ -238,11 +252,10 @@ fn unlock(app: State<App>, password: Option<String>) -> Answer<Done> {
     } else {
         Openers::keys(&KEYS.read("open this file with your key")?.ok_or_else(|| text(Error::WrongKey))?).map_err(text)?
     };
-    let progress = app.begin();
     let begin = Instant::now();
-    let opened = open(&path, &openers, &progress).map_err(text)?;
+    let (opened, bytes) = app.work(|progress| Ok((open(&path, &openers, progress)?, progress.done.load(Relaxed))))?;
     let note = (!opened.post_quantum).then(|| "This file was locked with an older kind of key, which a future quantum computer could break.".to_string());
-    Ok(app.finish(opened.path, begin, progress.done.load(Relaxed), note))
+    Ok(app.finish(opened.path, begin, bytes, note))
 }
 
 #[tauri::command]
@@ -394,7 +407,10 @@ fn main() {
         .build(tauri::generate_context!())
         .expect("the window could not open")
         .run(|app, event| match event {
-            RunEvent::Exit => app.state::<App>().clipboard.clear(),
+            RunEvent::Exit => {
+                app.state::<App>().close();
+                app.state::<App>().clipboard.clear();
+            }
             #[cfg(target_os = "macos")]
             RunEvent::Opened { urls } => {
                 let paths: Vec<PathBuf> = urls.iter().filter_map(|url| url.to_file_path().ok()).collect();
@@ -404,4 +420,30 @@ fn main() {
             }
             _ => {}
         });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn closing_the_app_leaves_no_unfinished_file() {
+        let dir = std::env::temp_dir().join(format!("qufla-close-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let names = || fs::read_dir(&dir).unwrap().map(|entry| name_of(&entry.unwrap().path())).collect::<Vec<_>>();
+        let film = dir.join("film.mov");
+        fs::File::create(&film).unwrap().set_len(4 << 30).unwrap(); // empty, so it takes no room on the disk
+
+        let app = App { chosen: Mutex::new(vec![film]), ..App::default() };
+        std::thread::scope(|scope| {
+            let job = scope.spawn(|| app.lock_for(For::Locks(vec![Key::new().lock()])).err());
+            while names().len() < 2 {
+                assert!(!job.is_finished(), "the job ended before the app closed");
+            }
+            app.close();
+            assert_eq!(names(), ["film.mov"]);
+            assert_eq!(job.join().unwrap(), Some(text(Error::Stopped)));
+        });
+        fs::remove_dir_all(dir).unwrap();
+    }
 }

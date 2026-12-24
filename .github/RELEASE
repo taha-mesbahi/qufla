@@ -1,1 +1,9 @@
-v0.1.0
+v0.1.1
+
+**Fixed: a hidden file could be left behind.** If you closed the app while it was working, or pressed Ctrl+C in the command line, version 0.1.0 left an unfinished file next to the original. While opening a locked file, what it held could be read. Qufla now stops, deletes that file, and only then closes.
+
+If you closed version 0.1.0 during a job, look for a hidden file named `.qufla-….part` in the same folder and delete it. On a Mac, Cmd+Shift+. in the Finder shows hidden files. Your own files were never touched.
+
+The star in the app is also sharper, and it rests when it is out of view.
+
+[How to install](https://github.com/taha-mesbahi/qufla#install)

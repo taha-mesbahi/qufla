@@ -208,6 +208,25 @@ fn stop_leaves_nothing_behind() {
     }
 }
 
+#[cfg(unix)]
+#[test]
+fn ctrl_c_leaves_nothing_behind() {
+    use std::process::{Command, Stdio};
+    let dir = Dir::new("ctrl-c");
+    let film = dir.0.join("film.mov");
+    fs::File::create(&film).unwrap().set_len(4 << 30).unwrap(); // empty, so it takes no room on the disk
+    for signal in ["-INT", "-TERM"] {
+        let link = Key::new().lock().link();
+        let mut job = Command::new(env!("CARGO_BIN_EXE_qufla")).arg("lock").arg(&film).args(["--to", &link]).stderr(Stdio::null()).spawn().unwrap();
+        while dir.names().len() < 2 {
+            assert!(job.try_wait().unwrap().is_none(), "the job ended before it was stopped");
+        }
+        Command::new("kill").args([signal, &job.id().to_string()]).status().unwrap();
+        assert_eq!(job.wait().unwrap().code(), Some(1));
+        assert_eq!(dir.names(), ["film.mov"]);
+    }
+}
+
 #[cfg(target_os = "macos")]
 #[test]
 fn the_internet_mark_of_macos_survives() {

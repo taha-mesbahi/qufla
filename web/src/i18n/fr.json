@@ -375,7 +375,7 @@
   "long": "Cette note est trop longue pour un lien. Mets-la dans un fichier, et verrouille le fichier.",
   "h2": "Envoyer un code ou un mot de passe par lien",
   "p1": "Écris une courte note, et Qufla la verrouille dans un lien. L’autre personne ouvre le lien, tape le mot de passe et lit. Elle n’installe rien.",
-  "p2": "La note verrouillée se trouve après le signe #, une partie que les navigateurs n’envoient jamais à un serveur. Rien n’est stocké nulle part, donc il n’y a rien à effacer ensuite.",
+  "p2": "La note verrouillée se trouve après le signe #, une partie que les navigateurs n’envoient jamais à un serveur. Qufla n’en garde aucune copie. Le lien reste dans votre conversation : efface-le une fois la note lue.",
   "alt": "La fenêtre de Qufla après avoir verrouillé une note secrète, avec un bouton pour copier le lien"
  },
  "inside": {

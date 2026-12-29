@@ -375,7 +375,7 @@
   "long": "Esta nota es demasiado larga para un enlace. Ponla en un archivo y bloquea el archivo.",
   "h2": "Enviar un código o una contraseña en un enlace",
   "p1": "Escribe una nota corta y Qufla la bloquea dentro de un enlace. La otra persona abre el enlace, escribe la contraseña y lee. No instala nada.",
-  "p2": "La nota bloqueada va después del signo #, una parte que los navegadores nunca envían a un servidor. No se guarda nada en ningún sitio, así que no hay nada que borrar después.",
+  "p2": "La nota bloqueada va después del signo #, una parte que los navegadores nunca envían a un servidor. Qufla no guarda ninguna copia. El enlace se queda en la conversación: bórralo cuando la nota esté leída.",
   "alt": "La ventana de Qufla tras bloquear una nota secreta, con un botón para copiar el enlace"
  },
  "inside": {

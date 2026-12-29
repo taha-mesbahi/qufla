@@ -375,7 +375,7 @@
   "long": "Diese Notiz ist zu lang für einen Link. Leg sie in eine Datei und schließ die Datei ab.",
   "h2": "Einen Code oder ein Passwort als Link schicken",
   "p1": "Schreib eine kurze Notiz, und Qufla schließt sie in einen Link ein. Die andere Person öffnet den Link, gibt das Passwort ein und liest. Sie installiert nichts.",
-  "p2": "Die abgeschlossene Notiz steht hinter dem Zeichen #. Diesen Teil schicken Browser nie an einen Server. Nichts wird irgendwo gespeichert, also muss später nichts gelöscht werden.",
+  "p2": "Die abgeschlossene Notiz steht hinter dem Zeichen #. Diesen Teil schicken Browser nie an einen Server. Qufla behält keine Kopie. Der Link bleibt in eurem Chat: Lösche ihn dort, sobald die Notiz gelesen ist.",
   "alt": "Das Fenster von Qufla nach dem Abschließen einer geheimen Notiz, mit einem Knopf zum Kopieren des Links"
  },
  "inside": {

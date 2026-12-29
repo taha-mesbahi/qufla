@@ -375,7 +375,7 @@
   "long": "This note is too long for a link. Put it in a file, and lock the file.",
   "h2": "Send a code or a password as a link",
   "p1": "Write a short note, and Qufla locks it inside a link. The other person opens the link, types the password and reads. They install nothing.",
-  "p2": "The locked note sits after the # sign, a part that browsers never send to a server. Nothing is stored anywhere, so there is nothing to delete later.",
+  "p2": "The locked note sits after the # sign, a part that browsers never send to a server. Qufla keeps no copy. The link stays in your conversation: delete it there once the note is read.",
   "alt": "The Qufla window after locking a secret note, with a button to copy the link"
  },
  "inside": {

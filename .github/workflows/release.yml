@@ -63,6 +63,7 @@ jobs:
           ls -la out
       - name: Install it, open a locked file with it, and take a picture
         shell: bash
+        timeout-minutes: 10
         run: bash .github/try.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -87,8 +88,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: out
-          pattern: "{macos,windows,ubuntu}-*"
           merge-multiple: true
+      - run: mkdir seen && mv out/seen-*.png seen/
       # Lets anyone check that a file was built here, from this code: gh attestation verify FILE --repo taha-mesbahi/qufla
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -99,4 +100,5 @@ jobs:
           version=$(head -n 1 .github/RELEASE)
           tail -n +3 .github/RELEASE > notes.md
           (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --notes-file notes.md
+          # The pictures are there for the person who checks the draft. Remove them before you publish it.
+          gh release create "$version" out/* seen/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --notes-file notes.md

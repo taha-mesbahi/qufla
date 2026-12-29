@@ -375,7 +375,7 @@
   "long": "Esta nota é longa demais para um link. Coloque-a em um arquivo e tranque o arquivo.",
   "h2": "Enviar um código ou uma senha por link",
   "p1": "Escreva uma nota curta e o Qufla a tranca dentro de um link. A outra pessoa abre o link, digita a senha e lê. Não instala nada.",
-  "p2": "A nota trancada fica depois do sinal #, uma parte que os navegadores nunca enviam a um servidor. Nada fica guardado em lugar nenhum, então não há nada para apagar depois.",
+  "p2": "A nota trancada fica depois do sinal #, uma parte que os navegadores nunca enviam a um servidor. O Qufla não guarda nenhuma cópia. O link continua na conversa: apague-o quando a nota for lida.",
   "alt": "A janela do Qufla depois de trancar uma nota secreta, com um botão para copiar o link"
  },
  "inside": {

@@ -65,7 +65,7 @@ test("password files open on both sides", async () => {
 test("notes travel both ways between the page and the app", async () => {
   const text = "The alarm code is 4271. \u{1f511} \u0642\u064f\u0641\u0644", password = makePassword(), secret = join(dir, "note-password.txt");
   writeFileSync(secret, password);
-  const link = await lockNote(text, password);
+  const link = await lockNote(text, { password });
   assert.ok(link.startsWith("https://taha-mesbahi.github.io/qufla/#note=") && link.length < 500);
   assert.equal(qufla("show", link, "--password-file", secret), text);
 
@@ -76,7 +76,7 @@ test("notes travel both ways between the page and the app", async () => {
   await assert.rejects(open(found, `${password}x`));
 
   assert.equal(await asks(await findNote(execFileSync(process.env.QUFLA ?? "../target/release/qufla", ["note", "--to", qufla("key").trim()], { input: text, encoding: "utf8", stdio: "pipe" }).trim())), "key");
-  assert.equal(await lockNote("x".repeat(4000), password), undefined);
+  assert.equal(await lockNote("x".repeat(4000), { password }), undefined);
   for (const bad of ["", "#note=", "#note=hello", "#note=%%%", link.slice(0, 60)]) assert.ok(!(await findNote(bad)), bad);
   // A link that lost its end still looks like a note, but it does not open.
   await assert.rejects(async () => open(await findNote(link.slice(0, -9)), password));

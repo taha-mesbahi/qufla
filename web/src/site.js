@@ -5,7 +5,7 @@
 
   // ---- What scrolls
 
-  const rise = $$(".text, .live, .ways li, .steps + *, .trip, .link > img, .pair img, .pair article > div, .guess li, .picture, .race, .security dl > div, .honest, .faq details, .guides li, .get > *:not(.mark), .scroll");
+  const rise = $$(".text, .live, .ways li, .steps + *, .trip, .link > img, .pair img, .pair article > div, .guess li, .picture, .race, .security dl > div, .honest, .faq details, .guides li, .get > *:not(.mark), .scroll, .letter");
   rise.forEach((item) => { if (!item.closest(".pin")) item.classList.add("rise"); });
   const once = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
@@ -22,6 +22,8 @@
   const middle = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => { if (isIntersecting) step(steps.indexOf(target)); }), { rootMargin: "-55% 0px -44% 0px" });
   steps.forEach((item) => middle.observe(item));
 
+  // The page about email stops here: it has the steps, but none of the scenes below.
+  if (!$("#wall")) return;
   const scenes = $$(".scene");
   let queued = false;
   function scroll() {

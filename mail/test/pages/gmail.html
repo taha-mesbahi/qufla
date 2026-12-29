@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Inbox</title>
+<style>
+body { margin: 0; font: 14px Arial, sans-serif; background: #f6f8fc; height: 100vh; overflow: hidden; }
+header { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.main { margin: 0 70px 0 220px; height: calc(100vh - 80px); background: #fff; border-radius: 16px; padding: 20px 28px; overflow: auto; }
+.gE { display: flex; gap: 10px; margin: 14px 0; } .a3s { line-height: 1.5; }
+.M9 { position: fixed; right: 80px; bottom: 0; width: 540px; height: 520px; display: flex; flex-direction: column; background: #fff; border-radius: 10px 10px 0 0; box-shadow: 0 8px 30px #0004; z-index: 900; }
+.Hp { background: #f2f6fc; padding: 10px 14px; border-radius: 10px 10px 0 0; } .row { padding: 8px 14px; border-bottom: 1px solid #eee; } .chip { border: 1px solid #ccc; border-radius: 20px; padding: 2px 10px; }
+.GP { flex: 1; overflow-y: auto; } .Am { min-height: 280px; padding: 10px 14px; outline: 0; } .bar { padding: 10px 14px; } .bar b { background: #0b57d0; color: #fff; padding: 9px 22px; border-radius: 20px; }
+.dL { background: #f5f5f5; margin: 4px 14px; padding: 6px 10px; }
+</style><script src="/spy.js"></script></head>
+<body>
+<header role="banner"><b>Mail</b><a aria-label="Google Account: Taha (taha@example.org)">T</a></header>
+<div class="main" role="main">
+  <h2>The keys</h2>
+  <div class="gs"><div class="gE"><span class="gD" email="nadia@example.com" name="Nadia">Nadia</span> <span class="g2" email="taha@example.org">to me</span></div>
+  <div class="a3s"><div>Hello, here it is.</div><div id="received"></div></div></div>
+</div>
+<div class="M9" role="dialog" aria-label="New Message">
+  <div class="Hp">New Message</div>
+  <div class="row">To <span class="chip" role="option" data-hovercard-id="nadia@example.com" data-name="Nadia">Nadia</span></div>
+  <div class="row"><input name="subjectbox" placeholder="Subject" aria-label="Subject"></div>
+  <div class="GP"><div class="Ap"><div class="Am Al editable" id="body" g_editable="true" role="textbox" aria-multiline="true" aria-label="Message Body" contenteditable="true"><br><div class="gmail_signature" data-smartmail="gmail_signature">Taha Mesbahi<br>IDEA</div></div></div></div>
+  <div id="attached"></div>
+  <div class="bar"><b role="button">Send</b><input type="file" name="Filedata" multiple hidden></div>
+</div>
+<script>
+document.querySelector("[name=Filedata]").addEventListener("change", async ({ target }) => {
+  for (const file of target.files) {
+    const line = Object.assign(document.createElement("div"), { className: "dL", textContent: `${file.name} (${file.size})` });
+    line.bytes = new Uint8Array(await file.arrayBuffer());
+    document.getElementById("attached").append(line);
+    window.gotFile = Array.from(line.bytes);
+  }
+});
+</script>
+</body></html>

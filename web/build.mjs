@@ -7,18 +7,23 @@ import { join } from "node:path";
 import { build } from "esbuild";
 import guidePage, { where } from "./src/guide.html.mjs";
 import llms from "./src/llms.mjs";
+import mailPage, { MAIL_SHOTS, mailPath } from "./src/mail.html.mjs";
 import page from "./src/page.html.mjs";
-import { esc, foot, head, home, top } from "./src/parts.mjs";
+import { cells, esc, foot, head, home, top } from "./src/parts.mjs";
 
 const SITE = "https://taha-mesbahi.github.io/qufla/", base = process.env.BASE ?? "/qufla/", ui = "../app/ui/";
 const all = ["en", "fr", "ar", "es", "pt", "de", "zh", "ja"].map((code) => ({ code, t: JSON.parse(readFileSync(`src/i18n/${code}.json`, "utf8")) }));
 const shape = (value) => (Array.isArray(value) ? value.map(shape) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort().map(([k, v]) => [k, shape(v)])) : 0);
 const wanted = JSON.stringify(shape(all[0].t));
 // The guides exist in the languages that someone could check. They must match too, page for page.
-const CHECKED = "2026-12-24";
+const CHECKED = "2026-12-29";
 const books = Object.fromEntries(["en", "fr", "ar"].map((code) => [code, { code, ...JSON.parse(readFileSync(`src/guides/${code}.json`, "utf8")) }]));
 for (const [code, book] of Object.entries(books)) if (JSON.stringify(shape({ ...book, code: "" })) !== JSON.stringify(shape({ ...books.en, code: "" })) || book.guides.some((g, i) => g.id !== books.en.guides[i].id)) throw new Error(`src/guides/${code}.json does not match en.json`);
 for (const { code, t } of all) if (JSON.stringify(shape(t)) !== wanted) throw new Error(`src/i18n/${code}.json does not have the same texts as en.json`);
+
+const mails = Object.fromEntries(all.map(({ code }) => [code, JSON.parse(readFileSync(`src/mail/${code}.json`, "utf8"))]));
+for (const [code, m] of Object.entries(mails)) if (JSON.stringify(shape(m)) !== JSON.stringify(shape(mails.en)) || m.compare.rows.some(([, cells], i) => cells.some((cell, k) => cell[0] !== mails.en.compare.rows[i][1][k][0]))) throw new Error(`src/mail/${code}.json does not say the same as en.json`);
+const shops = JSON.parse(readFileSync("src/shops.json", "utf8")), mailVersion = JSON.parse(readFileSync("../mail/package.json", "utf8")).version;
 
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
@@ -49,10 +54,12 @@ for (const { code, t } of all) {
   const lines = (await lockText(t.see.sample)).trim().split("\n"), example = [lines[0], ...lines.slice(-12)].join("\n");
   const dir = code === "en" ? "dist" : `dist/${code}`;
   mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/index.html`, page({ code, t, all, base, version, bench, example, date, tag, book: books[code] }));
+  writeFileSync(`${dir}/index.html`, page({ code, t, m: mails[code], all, base, version, bench, example, date, tag, book: books[code] }));
+  mkdirSync(`dist/${mailPath(code, mails[code])}`, { recursive: true });
+  writeFileSync(`dist/${mailPath(code, mails[code])}index.html`, mailPage({ code, t, m: mails[code], all, mails, base, tag, date, version: mailVersion, shops, cell: cells(t), book: books[code] }));
   for (const guide of books[code]?.guides ?? []) {
     mkdirSync(`dist/${where(code, guide)}`, { recursive: true });
-    writeFileSync(`dist/${where(code, guide)}index.html`, guidePage({ code, t, all, base, tag, date, checked: CHECKED, book: books[code], books, guide }));
+    writeFileSync(`dist/${where(code, guide)}index.html`, guidePage({ code, t, all, base, tag, date, checked: CHECKED, book: books[code], books, guide, mail: mails[code] }));
   }
 }
 
@@ -65,12 +72,13 @@ ${top({ code: "en", t, all, versions, base, tag, here })}
 <aside class="guides"><h2>${esc(books.en.h2)}</h2><ul>${books.en.guides.map((g) => `<li><a href="${base}${where("en", g)}"><h3>${esc(g.h1)}</h3><p>${esc(g.teaser)}</p></a></li>`).join("")}</ul></aside></main>
 ${foot({ t, all, base, tag, book: books.en, scripts: ["tool.js"] })}`);
 }
-writeFileSync("dist/llms.txt", llms(all[0].t, { version, bench, all, date, books, where }));
+writeFileSync("dist/llms.txt", llms(all[0].t, { version, bench, all, date, books, where, mail: mails.en, mailVersion, shops }));
 
 // The map for search engines: every page, its translations, and the pictures it shows
 const image = (name) => `<image:image><image:loc>${SITE}shots/${name}.webp</image:loc></image:image>`;
 const groups = [
   { versions: all.map(({ code }) => [code, home(code)]), shots: ["drop-files-to-encrypt", "password-and-hint", "encrypting-files", "encrypted-file", "decrypt-with-password", "lock-link", "secret-note", "look-inside"] },
+  { versions: all.map(({ code }) => [code, mailPath(code, mails[code])]), shots: MAIL_SHOTS },
   ...books.en.guides.map((g, i) => ({ versions: Object.entries(books).map(([code, book]) => [code, where(code, book.guides[i])]), shots: g.shot ? [g.shot] : [] })),
 ];
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

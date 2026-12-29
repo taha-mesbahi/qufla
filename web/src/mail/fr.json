@@ -1,0 +1,178 @@
+{
+  "slug": "chiffrer-mail",
+  "title": "Chiffrer un mail dans Gmail, Outlook ou Yahoo, gratuit | Qufla",
+  "description": "Chiffre un mail et ses pièces jointes avant que Gmail ou Outlook les ait. Gratuit et open source. L’autre personne l’ouvre dans son navigateur, sans installation.",
+  "h1": "Chiffrer un mail dans Gmail ou Outlook",
+  "teaser": "Une extension gratuite pour Gmail, Outlook et Yahoo Mail. L’autre personne n’installe rien.",
+  "lead": "Qufla verrouille ton message et tes fichiers avant que ta messagerie les reçoive. La personne les ouvre dans un navigateur, avec un mot de passe que tu lui donnes autrement.",
+  "add": "L’ajouter à ton navigateur",
+  "note": "Gratuit et open source. Pour Chrome, Edge, Brave et Firefox. Sans compte.",
+  "drop": "Ou essaie tout de suite : écris un message verrouillé, puis colle son lien dans n’importe quel mail.",
+  "write": "Écrire un message verrouillé",
+  "stays": "Il est verrouillé dans ton navigateur, et jamais envoyé.",
+  "steps": {
+    "h2": "Comment envoyer un mail chiffré",
+    "items": [
+      {
+        "h3": "Clique sur l’étoile dans ton message",
+        "p": "Elle t’attend dans le coin de chaque message que tu écris dans Gmail, Outlook ou Yahoo Mail.",
+        "alt": "Un nouveau mail avec l’étoile noire de Qufla dans le coin"
+      },
+      {
+        "h3": "Écris ce qui doit rester privé",
+        "p": "Ta messagerie enregistre tout ce que tu tapes dans sa fenêtre, avant même l’envoi. Tu écris donc dans la fenêtre de Qufla, et tu y ajoutes tes fichiers.",
+        "alt": "La fenêtre de Qufla devant le mail, avec un message et deux fichiers"
+      },
+      {
+        "h3": "Envoie le mail, et donne le mot de passe",
+        "p": "Qufla place le message verrouillé dans ton mail et crée un mot de passe de six mots simples. Dis-le au téléphone ou par messagerie. Pour les mails suivants, Qufla peut le retenir.",
+        "alt": "La fenêtre de Qufla affiche le mot de passe et dit que le message est dans le mail"
+      },
+      {
+        "h3": "L’autre clique et lit",
+        "p": "Le lien s’ouvre dans tout navigateur, même sur un téléphone. La personne tape le mot de passe et lit. Aucun compte à créer, rien à installer.",
+        "alt": "Un téléphone affiche le message une fois le mot de passe tapé"
+      }
+    ]
+  },
+  "anywhere": {
+    "h2": "Spark, Apple Mail ou un téléphone",
+    "p1": "Écris ton message sur l’étoile en haut de cette page, copie le lien et colle-le dans ton mail. Cela marche dans toute app de mail, et dans les messageries aussi.",
+    "p2": "Sur un autre site de mail, clique sur le bouton de Qufla dans ton navigateur : une petite fenêtre s’ouvre et remplit le mail que tu écris."
+  },
+  "seen": {
+    "h2": "Ce que ta messagerie voit encore",
+    "p": "Un mail est comme une lettre dans une enveloppe. Qufla verrouille la lettre, mais l’enveloppe doit rester lisible, sinon personne ne pourrait la livrer.",
+    "locked": "Verrouillé",
+    "open": "Encore visible",
+    "lockedItems": [
+      "Ton message",
+      "Le contenu de tes fichiers",
+      "Plusieurs fichiers : leurs noms aussi"
+    ],
+    "openItems": [
+      "Qui écrit à qui",
+      "L’objet",
+      "La date et la taille",
+      "Le nom d’un fichier seul"
+    ]
+  },
+  "compare": {
+    "h2": "Face aux autres méthodes",
+    "p": "Un compte Gmail personnel n’a aucun bouton pour chiffrer un mail au point que Google ne puisse pas le lire. Voici ce que les gens utilisent à la place.",
+    "names": [
+      "Qufla",
+      "Mode confidentiel de Gmail",
+      "Bouton Chiffrer d’Outlook",
+      "Proton Mail",
+      "Mailvelope"
+    ],
+    "rows": [
+      [
+        "Marche avec ton adresse actuelle",
+        [
+          "y",
+          "y:Gmail",
+          "y:avec un abonnement Microsoft 365",
+          "n:demande une adresse Proton",
+          "y"
+        ]
+      ],
+      [
+        "Ta messagerie ne peut pas lire le message",
+        [
+          "y",
+          "n:Google le peut",
+          ":non précisé",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "L’autre personne n’a besoin de rien de spécial",
+        [
+          "y:un navigateur et le mot de passe",
+          "y:un code reçu par mail",
+          "y:un code reçu par mail",
+          "y:un navigateur et le mot de passe",
+          "n:PGP de son côté aussi"
+        ]
+      ],
+      [
+        "Gratuit",
+        [
+          "y",
+          "y",
+          "n",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "Peut expirer ou être repris",
+        [
+          "n",
+          "y",
+          ":non précisé",
+          "y",
+          "n"
+        ]
+      ],
+      [
+        "Ancienneté",
+        [
+          ":nouveau en 2026, pas encore examiné",
+          ":depuis 2018",
+          ":depuis 2018",
+          ":depuis 2014",
+          ":depuis 2012, examiné par des experts"
+        ]
+      ]
+    ],
+    "note": "Vérifié en décembre 2026, d’après les pages d’aide de chaque service. Les entreprises qui ont Google Workspace Enterprise Plus peuvent acheter un vrai chiffrement de bout en bout dans Gmail. Qufla n’est lié à aucun de ces services. Si quelque chose est faux ici, dis-le-moi."
+  },
+  "faq": {
+    "h2": "Questions",
+    "items": [
+      {
+        "q": "Gmail est-il chiffré ?",
+        "a": "Pendant le trajet, oui : Gmail protège les mails en route, quand l’autre messagerie fait de même. Mais Google peut les lire sur ses propres ordinateurs, et la messagerie de l’autre personne aussi. Qufla verrouille le message avant que Google le reçoive."
+      },
+      {
+        "q": "Le mode confidentiel de Gmail chiffre-t-il mon mail ?",
+        "a": "Non. Il cache les boutons pour transférer, copier, imprimer et télécharger, et il peut faire expirer un message. Google garde le message sous une forme lisible, et l’autre personne peut toujours faire une capture d’écran."
+      },
+      {
+        "q": "L’autre personne a-t-elle besoin de Qufla ?",
+        "a": "Non. Elle clique sur le lien du mail, tape le mot de passe et lit, dans tout navigateur récent. Si elle a aussi l’extension, elle lit sans quitter sa messagerie."
+      },
+      {
+        "q": "Qufla peut-il lire mes mails ?",
+        "a": "Non. Rien de ce que tu écris n’arrive chez moi ni sur un serveur. Les pages de l’extension n’ont même pas le droit de se connecter à Internet : cette règle est dans le code, et tout le monde peut la vérifier."
+      },
+      {
+        "q": "Quelles autorisations l’extension demande-t-elle ?",
+        "a": "Elle voit les pages de Gmail, d’Outlook et de Yahoo Mail, car elle y dessine l’étoile et place le texte verrouillé dans ton mail. Sur les autres sites, elle n’agit qu’après un clic sur son bouton."
+      },
+      {
+        "q": "Et si j’oublie le mot de passe ?",
+        "a": "Personne ne peut le retrouver. L’original est toujours chez toi : verrouille-le de nouveau avec un autre mot de passe."
+      },
+      {
+        "q": "Mon mail peut-il ressembler à un spam ou à de l’hameçonnage ?",
+        "a": "C’est possible. Un lien et un mot de passe peuvent sembler suspects. Préviens la personne qu’un mail verrouillé arrive, et choisis un objet ordinaire. Certaines entreprises bloquent les liens inconnus : envoie alors un fichier verrouillé."
+      },
+      {
+        "q": "L’extension a-t-elle été auditée ?",
+        "a": "Pas encore. Elle utilise age, un format ouvert et documenté, et son code est public. Mais aucun expert extérieur ne l’a examinée : garde-le en tête pour tout ce qui pourrait te mettre en danger."
+      }
+    ]
+  },
+  "get": {
+    "h2": "Verrouille ton prochain mail",
+    "chrome": "Chrome, Edge, Brave, Opera",
+    "firefox": "Version 142 ou plus récente",
+    "app": "Des fichiers de toute taille, sur Mac, Windows et Linux",
+    "appName": "L’app Qufla"
+  }
+}

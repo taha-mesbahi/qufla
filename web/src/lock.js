@@ -24,9 +24,9 @@ export async function checkWords(lock) {
   return [5n, 4n, 3n, 2n, 1n, 0n].map((i) => words[Number((bits >> (11n * i)) & 2047n)]);
 }
 
-/** Ten random words, 110 bits, as in the app. 2,048 divides 65,536, so every word is equally likely. */
-export function makePassword() {
-  return [...crypto.getRandomValues(new Uint16Array(10))].map((n) => words[n % 2048]).join("-");
+/** Random words, 11 bits each: ten as in the app, unless asked otherwise. 2,048 divides 65,536, so every word is equally likely. */
+export function makePassword(count = 10) {
+  return [...crypto.getRandomValues(new Uint16Array(count))].map((n) => words[n % 2048]).join("-");
 }
 
 const counted = (stream, size, tell) => {
@@ -41,15 +41,19 @@ const counted = (stream, size, tell) => {
 };
 const blob = (stream, type) => new Response(stream, { headers: { "Content-Type": type } }).blob();
 
-/** Locks a file for `{ lock }` or with `{ password }`, and calls `tell` with the part that is done, from 0 to 1. */
-export async function lock(file, whom, tell = () => {}) {
+function encrypterFor({ lock, password }) {
   const encrypter = new Encrypter();
-  if (whom.lock) encrypter.addRecipient(whom.lock);
+  if (lock) encrypter.addRecipient(lock);
   else {
-    encrypter.setPassphrase(whom.password);
+    encrypter.setPassphrase(password);
     encrypter.setScryptWorkFactor(WORK);
   }
-  return blob(await encrypter.encrypt(counted(file.stream(), file.size, tell)), "application/x-age-encryption");
+  return encrypter;
+}
+
+/** Locks a file for `{ lock }` or with `{ password }`, and calls `tell` with the part that is done, from 0 to 1. */
+export async function lock(file, whom, tell = () => {}) {
+  return blob(await encrypterFor(whom).encrypt(counted(file.stream(), file.size, tell)), "application/x-age-encryption");
 }
 
 /** "password" or "key" for a locked file, nothing for any other file. */
@@ -71,16 +75,14 @@ export async function open(file, password, tell = () => {}) {
   return blob(await decrypter.decrypt(counted(file.stream(), file.size, tell)), "application/octet-stream");
 }
 
-const SITE = "https://taha-mesbahi.github.io/qufla/", NOTE = "#note=";
+export const SITE = "https://taha-mesbahi.github.io/qufla/";
+const NOTE = "#note=";
 /** Some chat apps cut longer links. The same limit as in src/locked.rs. */
 const LONGEST = 4000;
 
-/** Locks a short text into a link that holds all of it. Returns nothing if the link would be too long. */
-export async function lockNote(text, password) {
-  const encrypter = new Encrypter();
-  encrypter.setPassphrase(password);
-  encrypter.setScryptWorkFactor(WORK);
-  const bytes = await encrypter.encrypt(text);
+/** Locks a short text for `{ lock }` or with `{ password }`, into a link that holds all of it. Returns nothing if the link would be too long. */
+export async function lockNote(text, whom) {
+  const bytes = await encrypterFor(whom).encrypt(text);
   const link = SITE + NOTE + btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
   return link.length > LONGEST ? undefined : link;
 }

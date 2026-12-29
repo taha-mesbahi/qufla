@@ -1,0 +1,178 @@
+{
+  "slug": "criptografar-email",
+  "title": "Criptografar e-mail no Gmail, Outlook ou Yahoo, grátis | Qufla",
+  "description": "Criptografe um e-mail e seus anexos antes que o Gmail ou o Outlook os receba. Grátis e de código aberto. A outra pessoa abre no navegador, sem instalar nada.",
+  "h1": "Criptografar um e-mail no Gmail ou no Outlook",
+  "teaser": "Uma extensão gratuita para Gmail, Outlook e Yahoo Mail. A outra pessoa não instala nada.",
+  "lead": "O Qufla tranca sua mensagem e seus arquivos antes que seu serviço de e-mail os receba. A outra pessoa abre no navegador, com uma senha que você passa por outro meio.",
+  "add": "Adicionar ao seu navegador",
+  "note": "Grátis e de código aberto. Para Chrome, Edge, Brave e Firefox. Sem conta.",
+  "drop": "Ou experimente agora: escreva uma mensagem trancada e cole o link em qualquer e-mail.",
+  "write": "Escrever uma mensagem trancada",
+  "stays": "Ela é trancada no seu navegador e nunca é enviada.",
+  "steps": {
+    "h2": "Como enviar um e-mail criptografado",
+    "items": [
+      {
+        "h3": "Clique na estrela da sua mensagem",
+        "p": "Ela espera no canto de cada mensagem que você escreve no Gmail, no Outlook ou no Yahoo Mail.",
+        "alt": "Um novo e-mail com a estrela preta do Qufla no canto"
+      },
+      {
+        "h3": "Escreva o que deve ficar privado",
+        "p": "Seu serviço de e-mail salva tudo o que você digita na janela dele, antes mesmo do envio. Por isso você escreve na janela do Qufla, e adiciona seus arquivos lá.",
+        "alt": "A janela do Qufla sobre o e-mail, com uma mensagem e dois arquivos"
+      },
+      {
+        "h3": "Envie o e-mail e passe a senha",
+        "p": "O Qufla coloca a mensagem trancada no seu e-mail e cria uma senha de seis palavras simples. Diga por telefone ou mande por mensagem. Para os próximos e-mails, o Qufla pode lembrar dela.",
+        "alt": "A janela do Qufla mostra a senha e diz que a mensagem está no e-mail"
+      },
+      {
+        "h3": "A pessoa clica e lê",
+        "p": "O link abre em qualquer navegador, também no celular. Ela digita a senha e lê. Não há conta para criar nem nada para instalar.",
+        "alt": "Um celular mostra a mensagem depois que a senha foi digitada"
+      }
+    ]
+  },
+  "anywhere": {
+    "h2": "Spark, Apple Mail ou um celular",
+    "p1": "Escreva sua mensagem na estrela no alto desta página, copie o link e cole no seu e-mail. Funciona em qualquer app de e-mail, e em conversas também.",
+    "p2": "Em outro site de e-mail, clique no botão do Qufla no navegador: uma janela pequena abre e preenche o e-mail que você está escrevendo."
+  },
+  "seen": {
+    "h2": "O que seu serviço de e-mail ainda vê",
+    "p": "Um e-mail é como uma carta em um envelope. O Qufla tranca a carta, mas o envelope precisa continuar legível, ou ninguém conseguiria entregá-la.",
+    "locked": "Trancado",
+    "open": "Ainda visível",
+    "lockedItems": [
+      "Sua mensagem",
+      "O conteúdo dos seus arquivos",
+      "Vários arquivos: os nomes também"
+    ],
+    "openItems": [
+      "Quem escreve para quem",
+      "O assunto",
+      "A data e o tamanho",
+      "O nome de um único arquivo"
+    ]
+  },
+  "compare": {
+    "h2": "Comparado com os outros meios",
+    "p": "Uma conta pessoal do Gmail não tem nenhum botão que criptografe um e-mail de modo que o Google não possa ler. Estes são os meios que as pessoas usam no lugar.",
+    "names": [
+      "Qufla",
+      "Modo confidencial do Gmail",
+      "Botão Criptografar do Outlook",
+      "Proton Mail",
+      "Mailvelope"
+    ],
+    "rows": [
+      [
+        "Funciona com seu endereço atual",
+        [
+          "y",
+          "y:Gmail",
+          "y:com um plano Microsoft 365",
+          "n:precisa de um endereço Proton",
+          "y"
+        ]
+      ],
+      [
+        "Seu serviço de e-mail não pode ler a mensagem",
+        [
+          "y",
+          "n:o Google pode",
+          ":não informado",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "A outra pessoa não precisa de nada especial",
+        [
+          "y:um navegador e a senha",
+          "y:um código por e-mail",
+          "y:um código por e-mail",
+          "y:um navegador e a senha",
+          "n:PGP do lado dela também"
+        ]
+      ],
+      [
+        "Grátis",
+        [
+          "y",
+          "y",
+          "n",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "Pode expirar ou ser retirado",
+        [
+          "n",
+          "y",
+          ":não informado",
+          "y",
+          "n"
+        ]
+      ],
+      [
+        "Histórico",
+        [
+          ":novo em 2026, ainda não revisado",
+          ":desde 2018",
+          ":desde 2018",
+          ":desde 2014",
+          ":desde 2012, revisado por especialistas"
+        ]
+      ]
+    ],
+    "note": "Verificado em dezembro de 2026, nas páginas de ajuda de cada serviço. Empresas com Google Workspace Enterprise Plus podem comprar criptografia de ponta a ponta de verdade no Gmail. O Qufla não tem ligação com nenhum desses serviços. Se algo aqui estiver errado, me avise."
+  },
+  "faq": {
+    "h2": "Perguntas",
+    "items": [
+      {
+        "q": "O Gmail é criptografado?",
+        "a": "No caminho, sim: o Gmail protege os e-mails enquanto viajam, quando o outro serviço faz o mesmo. Mas o Google pode ler tudo nos próprios computadores, e o serviço da outra pessoa também. O Qufla tranca a mensagem antes que o Google a receba."
+      },
+      {
+        "q": "O modo confidencial do Gmail criptografa meu e-mail?",
+        "a": "Não. Ele esconde os botões de encaminhar, copiar, imprimir e baixar, e pode fazer uma mensagem expirar. O Google continua com a mensagem legível, e a outra pessoa ainda pode tirar uma captura de tela."
+      },
+      {
+        "q": "A outra pessoa precisa do Qufla?",
+        "a": "Não. Ela clica no link do e-mail, digita a senha e lê, em qualquer navegador recente. Se também tiver a extensão, lê sem sair do e-mail."
+      },
+      {
+        "q": "O Qufla pode ler meus e-mails?",
+        "a": "Não. Nada do que você escreve chega até mim ou a algum servidor. As páginas da extensão nem podem se conectar à internet: essa regra está no código, e qualquer um pode verificar."
+      },
+      {
+        "q": "Quais permissões a extensão pede?",
+        "a": "Ela vê as páginas do Gmail, do Outlook e do Yahoo Mail, porque desenha a estrela ali e coloca o texto trancado no seu e-mail. Em outros sites, só age depois que você clica no botão dela."
+      },
+      {
+        "q": "E se eu esquecer a senha?",
+        "a": "Ninguém consegue recuperá-la. O original continua com você: tranque de novo com uma senha nova."
+      },
+      {
+        "q": "Meu e-mail pode parecer spam ou phishing?",
+        "a": "Pode. Um link e uma senha podem parecer suspeitos. Avise a pessoa de que um e-mail trancado vai chegar e use um assunto comum. Algumas empresas bloqueiam links desconhecidos: nesse caso, mande um arquivo trancado."
+      },
+      {
+        "q": "A extensão foi auditada?",
+        "a": "Ainda não. Ela usa age, um formato aberto com especificação pública, e o código é público. Mas nenhum especialista externo a revisou: leve isso em conta para tudo o que possa colocar você em perigo."
+      }
+    ]
+  },
+  "get": {
+    "h2": "Tranque seu próximo e-mail",
+    "chrome": "Chrome, Edge, Brave, Opera",
+    "firefox": "Versão 142 ou mais recente",
+    "app": "Arquivos de qualquer tamanho, no Mac, Windows e Linux",
+    "appName": "O app Qufla"
+  }
+}

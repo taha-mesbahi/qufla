@@ -1,10 +1,14 @@
 // One guide: a question people search for, answered in full, with the star at hand when it is the answer.
 import { AUTHOR, RELEASE, SITE, esc, foot, head, home, play, shot, top } from "./parts.mjs";
 
+/** The day a guide first appeared, when it is not the first day of the site. */
+const FIRST = { confidential: "2026-12-29", secret: "2026-12-29" };
+
 export const where = (code, guide) => `${home(code)}${guide.slug}/`;
 
-export default function guide({ code, t, all, base, tag, date, checked, book, books, guide }) {
-  const at = (id) => base + where(code, book.guides.find((g) => g.id === id)), path = where(code, guide), url = SITE + path;
+export default function guide({ code, t, all, base, tag, date, checked, book, books, guide, mail }) {
+  // {mail} is the page about email.
+  const at = (id) => id === "mail" ? `${base}${home(code)}${mail.slug}/` : base + where(code, book.guides.find((g) => g.id === id)), path = where(code, guide), url = SITE + path;
   // **bold**, [words](address), and {id} for the address of another guide.
   const rich = (text) => esc(text).replace(/\{(\w+)\}/g, (_, id) => at(id)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
   const block = (b) => (typeof b === "string" ? `<p>${rich(b)}</p>` : b.code ? `<pre dir="ltr">${esc(b.code)}</pre>` : `<${b.ol ? "ol" : "ul"}>${(b.ol ?? b.ul).map((item) => `<li>${rich(item)}</li>`).join("")}</${b.ol ? "ol" : "ul"}>`);
@@ -14,7 +18,7 @@ export default function guide({ code, t, all, base, tag, date, checked, book, bo
   const data = [
     {
       "@context": "https://schema.org", "@type": "TechArticle", headline: guide.h1, description: guide.description, inLanguage: code, url, mainEntityOfPage: url,
-      image: [`${SITE}social/${code}.jpg`], author: AUTHOR, publisher: AUTHOR, datePublished: "2026-12-24", dateModified: date, about: { "@id": `${SITE}#app` }, isPartOf: { "@id": `${SITE}#site` },
+      image: [`${SITE}social/${code}.jpg`], author: AUTHOR, publisher: AUTHOR, datePublished: FIRST[guide.id] ?? "2026-12-24", dateModified: date, about: { "@id": `${SITE}#app` }, isPartOf: { "@id": `${SITE}#site` },
     },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -41,5 +45,5 @@ ${guide.sections.map((s) => `  <section>\n    <h2>${esc(s.h2)}</h2>\n    <div>${
 </aside>
 </main>
 
-${foot({ t, all, base, tag, book, scripts: guide.tool ? ["seal.js", "tool.js"] : ["tool.js"] })}`;
+${foot({ t, all, base, tag, book, post: { path: `${home(code)}${mail.slug}/`, name: mail.h1 }, scripts: guide.tool ? ["seal.js", "tool.js"] : ["tool.js"] })}`;
 }

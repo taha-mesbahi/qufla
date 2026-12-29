@@ -1,0 +1,25 @@
+@font-face { font-family: Readex; src: url(fonts/readex-pro.woff2); font-weight: 160 700; }
+@font-face { font-family: Readex; src: url(fonts/readex-pro-arabic.woff2); font-weight: 160 700; unicode-range: U+0600-06FF; }
+:root { --paper: #f7f8f7; --mist: #eaedea; --line: #d6dbd6; --ink: #292929; --soft: #59605b; --green: #30cc6c; --leaf: #147339; --mint: #c9f4d9; --bad: #b3261e; --spring: cubic-bezier(.3, 1.45, .45, 1); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 400 15px/1.5 Readex, system-ui, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+h1, h2, h3, b { font-weight: 600; }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+:lang(ar) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3), :lang(ja) :is(h1, h2, h3) { letter-spacing: 0; }
+p { color: var(--soft); text-wrap: pretty; }
+a { color: var(--leaf); text-underline-offset: 3px; }
+.main, .soft { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border-radius: 99px; font-weight: 500; text-align: center; text-decoration: none; transition: scale .22s var(--spring), background .15s; }
+.main { background: var(--ink); color: #fff; } .main:hover { background: #3d423f; }
+.soft { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); } .soft:hover { background: var(--mint); box-shadow: inset 0 0 0 1.5px #a7e6be; }
+:is(.main, .soft):active { scale: .96; transition-duration: .06s, .15s; }
+.link { padding: 2px 4px; border-radius: 6px; color: var(--leaf); font-weight: 500; } .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+input:not([type]), input[type="password"] { display: block; width: 100%; min-height: 48px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; }
+:is(input:not([type]), input[type="password"]):focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 4px #30cc6c2e; }
+.secret { display: flex; align-items: center; gap: 10px; padding: 7px 7px 7px 18px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); }
+.secret code { flex: 1; font: 500 16px/1.4 Readex, sans-serif; text-align: left; overflow-wrap: anywhere; user-select: all; }
+.secret .main { min-height: 42px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

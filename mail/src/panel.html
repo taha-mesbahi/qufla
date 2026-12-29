@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qufla</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="panel.css">
+<script src="words.js"></script>
+</head>
+<body data-screen="wait">
+<header><p id="who"></p><button id="close" type="button" data-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="seal" aria-hidden="true"><canvas></canvas><output id="percent"></output></div>
+<main>
+  <form id="write">
+    <h1 data-text="writeTitle"></h1>
+    <p id="safe"></p>
+    <div class="paper">
+      <textarea id="text" dir="auto" data-place="place" data-label="place"></textarea>
+      <ul id="files"></ul>
+      <div class="tools">
+        <label class="tool" for="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11l-7.6 7.6a4.6 4.6 0 0 1-6.5-6.5l8-8a3 3 0 0 1 4.3 4.3l-7.9 7.9a1.5 1.5 0 0 1-2.1-2.1L14 7.4"/></svg><span data-text="addFiles"></span></label>
+        <input id="add" type="file" multiple>
+        <button class="tool" id="draft" type="button" data-text="useDraft" hidden></button>
+      </div>
+    </div>
+    <p id="known" hidden><span></span> <button class="link" type="button" data-text="newPassword"></button></p>
+    <details id="other"><summary data-text="other"></summary><label for="theirs" data-text="theirs"></label><input id="theirs" autocomplete="off" spellcheck="false" dir="ltr" placeholder="https://taha-mesbahi.github.io/qufla/#age1pq1…"><p id="check" hidden></p></details>
+    <button class="main" data-text="lock"></button>
+  </form>
+  <section id="work"><h1 id="state" aria-live="polite"></h1></section>
+  <section id="done">
+    <h1 id="result"></h1>
+    <div id="by-hand" hidden><p id="how"></p><button class="main" id="copy-mail" type="button" data-text="copyMail"></button></div>
+    <div id="by-file" hidden><p data-text="dragFile"></p><a class="soft" id="locked-file"></a></div>
+    <div id="secret" hidden>
+      <p id="give"></p>
+      <div class="secret"><code id="password" dir="ltr"></code><button class="main" id="copy" type="button" data-text="copy"></button></div>
+      <label class="tick" id="keep-line"><input type="checkbox" id="keep"><span><b id="keep-text"></b><small data-text="keepNote"></small></span></label>
+    </div>
+    <p id="easy" hidden></p>
+    <button class="soft" id="finish" type="button" data-text="finish"></button>
+  </section>
+  <form id="open">
+    <h1 id="locked"></h1>
+    <p id="question"></p>
+    <div id="bring" hidden>
+      <label class="drop" for="locked-in"><span data-text="dropLocked"></span><b data-text="choose"></b></label><input id="locked-in" type="file">
+      <label for="pasted" data-text="pasteLink"></label><input id="pasted" autocomplete="off" spellcheck="false" dir="ltr">
+    </div>
+    <div id="ask"><label for="typed" data-text="passwordLabel"></label><input id="typed" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"><button class="main" data-text="open"></button></div>
+    <button class="soft" id="copy-link" type="button" data-text="copyLink" hidden></button>
+  </form>
+  <section id="read">
+    <p id="plain" tabindex="0" hidden></p>
+    <a class="main" id="save" hidden></a>
+    <button class="soft" id="copy-plain" type="button" data-text="copy"></button>
+    <label class="tick" id="keep-read" hidden><input type="checkbox"><span><b></b><small data-text="keepNote"></small></span></label>
+    <p class="small" data-text="seen"></p>
+  </section>
+</main>
+<p id="wrong" role="alert"></p>
+<script src="seal.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

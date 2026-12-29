@@ -43,6 +43,8 @@ Drop it, choose who can open it, send it any way you like. For a code or a passw
 
 **Send a code or a password as a link.** Choose *Write a secret note*. Qufla locks the note inside the link itself, after the `#` sign, a part that browsers never send to a server. The other person opens the link, types the password and reads. Nothing is stored anywhere, so there is nothing to delete later.
 
+**Encrypt an email in Gmail, Outlook or Yahoo Mail.** A [browser extension](mail/README.md) locks your message and your attachments before your mail service gets them. The other person clicks a link, types the password and reads, with nothing to install. [See how](https://taha-mesbahi.github.io/qufla/encrypt-email/).
+
 **Look inside without leaving a copy.** Read a text, see a picture or go through a locked folder. Everything comes from memory: nothing is written to your disk, and it closes after one idle minute. In a large folder, take out the one file you need and leave the others locked.
 
 **Send to people who do not have Qufla.** They drop your file on [the website](https://taha-mesbahi.github.io/qufla/), type the password, and it opens in their browser, on a phone too. The page speaks English, French, Arabic, Spanish, Portuguese, German, Chinese and Japanese.

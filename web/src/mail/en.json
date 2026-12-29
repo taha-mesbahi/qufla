@@ -1,0 +1,69 @@
+{
+  "slug": "encrypt-email",
+  "title": "Encrypt an email in Gmail, Outlook or Yahoo, free | Qufla",
+  "description": "Encrypt an email and its attachments before Gmail or Outlook gets them. Free and open source. The other person opens it in a browser and installs nothing.",
+  "h1": "Encrypt an email in Gmail or Outlook",
+  "teaser": "A free extension for Gmail, Outlook and Yahoo Mail. The other person installs nothing.",
+  "lead": "Qufla locks your message and your files before your mail service gets them. The person you write to opens them in a browser, with a password you give another way.",
+  "add": "Add it to your browser",
+  "note": "Free and open source. For Chrome, Edge, Brave and Firefox. No account.",
+  "drop": "Or try it now: write a locked message, then paste its link into any email.",
+  "write": "Write a locked message",
+  "stays": "It is locked in your browser, and never uploaded.",
+  "steps": {
+    "h2": "How to send an encrypted email",
+    "items": [
+      { "h3": "Click the star in your message", "p": "It waits in the corner of every message you write in Gmail, Outlook or Yahoo Mail.", "alt": "A new email with the black star of Qufla in its corner" },
+      { "h3": "Write what must stay private", "p": "Your mail service saves everything you type in its own window, even before you send it. So you write in Qufla’s window instead, and add your files there.", "alt": "The window of Qufla over the email, with a message and two files" },
+      { "h3": "Send the email, and give the password", "p": "Qufla puts the locked message in your email and makes a password of six plain words. Say it on the phone or send it in a chat. For the next emails, Qufla can remember it.", "alt": "The window of Qufla shows the password and says that the message is in the email" },
+      { "h3": "They click and read", "p": "The link opens in any browser, on a phone too. They type the password and read. There is no account to create and nothing to install.", "alt": "A phone shows the message after the password was typed" }
+    ]
+  },
+  "anywhere": {
+    "h2": "Spark, Apple Mail, or a phone",
+    "p1": "Write your message on the star at the top of this page, copy the link and paste it into your email. It works in any mail app, and in chats too.",
+    "p2": "On any other mail website, click the button of Qufla in your browser: a small window opens and fills the email you are writing."
+  },
+  "seen": {
+    "h2": "What your mail service still sees",
+    "p": "An email is like a letter in an envelope. Qufla locks the letter, but the envelope has to stay readable, or nobody could deliver it.",
+    "locked": "Locked",
+    "open": "Still visible",
+    "lockedItems": ["Your message", "The contents of your files", "Several files: their names too"],
+    "openItems": ["Who writes to whom", "The subject", "The date and the size", "The name of a single file"]
+  },
+  "compare": {
+    "h2": "Compared with the other ways",
+    "p": "A personal Gmail account has no button that encrypts an email so that Google cannot read it. These are the ways people use instead.",
+    "names": ["Qufla", "Gmail confidential mode", "Outlook Encrypt button", "Proton Mail", "Mailvelope"],
+    "rows": [
+      ["Works with your current address", ["y", "y:Gmail", "y:with a Microsoft 365 plan", "n:needs a Proton address", "y"]],
+      ["Your mail service cannot read the message", ["y", "n:Google can", ":not stated", "y", "y"]],
+      ["The other person needs nothing special", ["y:a browser and the password", "y:a code by email", "y:a code by email", "y:a browser and the password", "n:PGP on their side too"]],
+      ["Free", ["y", "y", "n", "y", "y"]],
+      ["Can expire, or be taken back", ["n", "y", ":not stated", "y", "n"]],
+      ["Track record", [":new in 2026, not reviewed yet", ":since 2018", ":since 2018", ":since 2014", ":since 2012, reviewed by experts"]]
+    ],
+    "note": "Checked in December 2026, from the help pages of each service. Companies with Google Workspace Enterprise Plus can buy real end-to-end encryption in Gmail. Qufla is not connected with any of these services. If something is wrong here, tell me."
+  },
+  "faq": {
+    "h2": "Questions",
+    "items": [
+      { "q": "Is Gmail encrypted?", "a": "On the way, yes: Gmail protects emails while they travel, when the other mail service does the same. But Google can read them on its own computers, and so can the mail service of the other person. Qufla locks the message before Google gets it." },
+      { "q": "Does Gmail’s confidential mode encrypt my email?", "a": "No. It hides the buttons to forward, copy, print and download, and it can make a message expire. Google still has the message in readable form, and the other person can still take a screenshot." },
+      { "q": "Does the other person need Qufla?", "a": "No. They click the link in the email, type the password and read, in any recent browser. If they have the extension too, they read without leaving their mailbox." },
+      { "q": "Can Qufla read my emails?", "a": "No. Nothing you write reaches me or any server. The pages of the extension are not even allowed to connect to the internet: that rule is in the code, and anyone can check it." },
+      { "q": "Which permissions does the extension ask for?", "a": "It can see the pages of Gmail, Outlook and Yahoo Mail, because it draws the star there and puts the locked text in your email. On other sites, it only acts after you click its button." },
+      { "q": "What if I forget the password?", "a": "Nobody can recover it. The original is still with you, so lock it again with a new password." },
+      { "q": "Could my email look like spam or phishing?", "a": "It might. A link and a password can look suspicious. Tell the person that a locked email is coming, and use an ordinary subject. Some companies block unknown links: send a locked file instead." },
+      { "q": "Has the extension been audited?", "a": "Not yet. It uses age, an open format with a public specification, and its code is public. But no outside expert has reviewed it, so keep that in mind for anything that could put you in danger." }
+    ]
+  },
+  "get": {
+    "h2": "Lock your next email",
+    "chrome": "Chrome, Edge, Brave, Opera",
+    "firefox": "Version 142 or later",
+    "app": "Files of any size, on Mac, Windows and Linux",
+    "appName": "The Qufla app"
+  }
+}

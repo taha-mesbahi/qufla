@@ -6,7 +6,7 @@ const jobs = {
   lock: ({ file, whom }, tell) => lock(file, whom, tell),
   open: ({ file, password }, tell) => open(file, password, tell),
   password: () => makePassword(),
-  note: ({ text, password }) => lockNote(text, password),
+  note: ({ text, password }) => lockNote(text, { password }),
   find: ({ link }) => findNote(link),
   text: ({ text }) => lockText(text),
   async owner({ link }) {

@@ -18,6 +18,15 @@ Someone who has a locked file, all of its copies, and as much time as they want,
 - **A note link** is a complete age file, written as base64url after `#note=`. Browsers do not send what follows `#` to a server. The link is as safe as its password: anyone who gets the link can try passwords on it for as long as they like, so Qufla refuses easy ones and the website always makes a strong one. A link cannot be taken back once it is sent.
 - **Screenshots.** While a note or a locked file is on the screen, Qufla asks the system to leave its window out of screenshots and shared screens. Windows does. Recent versions of macOS mostly ignore it, and Linux has no such rule, so the app only says so on Windows.
 
+## The email extension
+
+- **The window where you write** is a page of the extension, shown in a closed shadow root over the mail page. The mail page cannot read it, and does not even see the frame. It only receives the locked result.
+- **What the mail page could still do:** a mail service that turned against its users could draw a copy of the window and hope that you type there. No extension can prevent that. The window from the button of the toolbar, on other websites, is a separate browser window.
+- **The text you typed in the mail itself** was already saved by your mail service. Qufla offers to move it into the lock, and says so.
+- **Passwords** have six random words out of 2,048, 66 bits, behind scrypt with N = 2^18. The website and the app make ten.
+- **Remembered passwords** are in the storage of the extension, in your browser profile, without extra encryption. Whoever uses your computer session can read them.
+- **No connection:** the extension pages run with `connect-src 'none'`, and the script inside the mail page contains no network call.
+
 ## The second factor on a Mac
 
 The password that locks the file is what you typed, a space, then ten random words (110 bits). The words are sealed with HPKE to a P-256 key made inside the Secure Enclave, with the rule `userPresence`: Touch ID, or the password of your Mac. The sealed words are kept in the Keychain. The enclave never gives its key out, so a copy of the Keychain is not enough on another machine.

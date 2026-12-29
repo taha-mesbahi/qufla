@@ -253,6 +253,125 @@
    ],
    "drop": "",
    "stays": ""
+  },
+  {
+   "id": "confidential",
+   "slug": "gmail-confidential-mode",
+   "shot": "",
+   "tool": true,
+   "title": "Is Gmail confidential mode encrypted? No. What it does | Qufla",
+   "description": "Gmail’s confidential mode hides the forward and copy buttons and sets an expiry date. Google can still read the email. What to use when it must stay private.",
+   "h1": "Is Gmail’s confidential mode encrypted?",
+   "teaser": "No. What it really does, and what to use when a message must stay private.",
+   "lead": "No. It limits what the other person can click, but Google still has your message in readable form. To lock a message for real, write it on the star.",
+   "sections": [
+    {
+     "h2": "What it does",
+     "blocks": [
+      "Confidential mode is a set of limits on the email, listed in [Google’s own help page](https://support.google.com/mail/answer/7674059):",
+      {
+       "ul": [
+        "The other person has no button to forward, copy, print or download the message.",
+        "You choose a date after which the message can no longer be opened.",
+        "You can remove access before that date.",
+        "You can ask for a code, sent by text message, before the message opens."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What it does not do",
+     "blocks": [
+      {
+       "ul": [
+        "**It does not hide the message from Google.** The Electronic Frontier Foundation [explains](https://www.eff.org/deeplinks/2018/07/between-you-me-and-google-problems-gmails-confidential-mode) that these emails are not end-to-end encrypted, so Google can see their contents, even after the date you chose.",
+        "**It does not stop a screenshot.** Google says so itself: the other person can still take a picture of the screen.",
+        "**It does not put the message in other mail services.** Someone who does not use Gmail gets a link to a page of Google."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "When it is enough",
+     "blocks": [
+      "Use it when you trust Google with the contents, and only want to avoid that a message is forwarded by habit or stays in a mailbox for years. Qufla cannot do that: once a locked message is opened, the other person can keep it."
+     ]
+    },
+    {
+     "h2": "When you need real encryption",
+     "blocks": [
+      {
+       "ul": [
+        "**With the address you have now:** the [Qufla extension]({mail}) locks the message before Gmail gets it. The other person opens it in a browser, with a password.",
+        "**With a new address:** Proton Mail is free, and it can send emails protected by a password to any address.",
+        "**In a company:** Google Workspace Enterprise Plus offers end-to-end encryption in Gmail, if the administrator turns it on.",
+        "**With PGP on both sides:** Mailvelope works inside Gmail, once you have both made keys."
+       ]
+      }
+     ]
+    }
+   ],
+   "drop": "Write a secret note, or drop a file on the star.",
+   "stays": ""
+  },
+  {
+   "id": "secret",
+   "slug": "send-a-password-safely",
+   "shot": "",
+   "tool": true,
+   "title": "How to send a password safely, by email or chat | Qufla",
+   "description": "Never send a password in plain text. Three safe ways to give one to a colleague, a client or your family, for free, and what to do once they have it.",
+   "h1": "How to send a password safely",
+   "teaser": "By email or chat, without leaving it readable for years.",
+   "lead": "An email with a password in it stays readable for years, in your mailbox and in theirs. Write it on the star instead, and send a locked link.",
+   "sections": [
+    {
+     "h2": "With a locked link",
+     "blocks": [
+      {
+       "ol": [
+        "Choose “Write a secret note” above and type the password you want to send.",
+        "Copy the link and send it by email or chat.",
+        "Say the ten words that open it on the phone, or send them in another app."
+       ]
+      },
+      "The locked note is inside the link itself, after the # sign, a part that browsers never send to a server. For emails, the [Qufla extension]({mail}) does all of this inside Gmail, Outlook and Yahoo Mail."
+     ]
+    },
+    {
+     "h2": "Other good ways",
+     "blocks": [
+      {
+       "ul": [
+        "**A shared password manager:** the best choice between people who often share passwords, such as a family or a team. Bitwarden, 1Password and others can share one entry, and you can take it back.",
+        "**On the phone:** good for one short password. Spell it, and ask the person to repeat it.",
+        "**In person:** nothing to intercept."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What to avoid",
+     "blocks": [
+      {
+       "ul": [
+        "The password and the address of the service in the same message. Whoever finds one has the other.",
+        "A photo or a screenshot of the password. It ends up in the photo backup.",
+        "A shared document. People forget who can open it.",
+        "The same password for several services."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Once they have it",
+     "blocks": [
+      "Ask the person to change the password at the first login, then delete the message. If the account offers a second factor, turn it on: a stolen password alone is then not enough."
+     ]
+    }
+   ],
+   "drop": "Write a secret note, or drop a file on the star.",
+   "stays": ""
   }
  ],
  "updated": "Updated on {date}",

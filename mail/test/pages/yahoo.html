@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Yahoo Mail</title>
+<style>
+body { margin: 0; font: 14px sans-serif; } header { padding: 12px; background: #f1eefc; } [data-test-id=compose] { margin: 10px 10px 10px 220px; border: 1px solid #ddd; border-radius: 12px; padding: 14px; }
+.pill-list { display: flex; gap: 8px; list-style: none; padding: 0; } [data-test-id=pill] { background: #eee; border-radius: 12px; padding: 3px 10px; } [data-test-id=rte] { min-height: 320px; outline: 0; }
+</style><script src="/spy.js"></script></head>
+<body>
+<header role="banner"><button aria-label="taha@example.org">T</button></header>
+<div data-test-id="compose">
+  <div class="compose-header"><div data-test-id="container-to">To <ul class="pill-list"><li><div data-test-id="pill" title="Nadia &lt;nadia@example.com&gt;">Nadia</div></li></ul></div></div>
+  <div id="editor-container"><div data-test-id="rte" id="body" role="textbox" contenteditable="true" aria-multiline="true"><div><br></div></div></div>
+  <!-- This one takes no file at all, so the extension has to say so. -->
+</div>
+</body></html>

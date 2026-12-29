@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qufla</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="welcome.css">
+<script src="words.js"></script>
+</head>
+<body data-step="0">
+<header>
+  <p class="brand"><svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="star.svg#star"/></svg>Qufla</p>
+  <ol id="steps"><li data-text="step1"></li><li data-text="step2"></li><li data-text="step3"></li></ol>
+  <button class="link" id="skip" type="button" data-text="skip"></button>
+</header>
+<main>
+  <div class="talk" aria-live="polite">
+    <section data-on="0"><h1 data-text="welcomeTitle"></h1><p data-text="welcome"></p><button class="main big" id="start" type="button" data-text="start"></button></section>
+    <section data-on="1"><h1 data-text="practiceTitle"></h1><p data-text="practice"></p></section>
+    <section data-on="2"><h1 data-text="resultTitle"></h1><p data-text="resultText"></p><button class="main big" id="see" type="button" data-text="seeNadia"></button></section>
+    <section data-on="3"><h1 data-text="nadiaTitle"></h1><p data-text="nadia"></p><div class="call"><small data-text="call"></small><code id="said" dir="ltr"></code></div></section>
+    <section data-on="4">
+      <h1 data-text="readyTitle"></h1><p data-text="ready"></p>
+      <div class="mails"><a class="main big" href="https://mail.google.com/" target="_blank" rel="noreferrer">Gmail</a><a class="main big" href="https://outlook.live.com/mail/" target="_blank" rel="noreferrer">Outlook</a><a class="main big" href="https://mail.yahoo.com/" target="_blank" rel="noreferrer">Yahoo Mail</a></div>
+    </section>
+  </div>
+  <div class="stage">
+    <div class="view" data-on="0"><div id="seal" aria-hidden="true"><canvas></canvas><output id="percent"></output></div></div>
+    <div class="view" data-on="1 2">
+      <article class="mail">
+        <h2 data-text="practiceMail"></h2>
+        <dl><dt data-text="mailTo"></dt><dd><span class="chip">nadia@example.com</span></dd><dt data-text="mailSubject"></dt><dd data-text="mailSubjectText"></dd></dl>
+        <div class="letter" id="letter"></div>
+        <button class="star" id="star" type="button" data-label="write"><svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="star.svg#star"/></svg></button>
+      </article>
+    </div>
+    <div class="view" data-on="3">
+      <article class="phone">
+        <form id="nadia">
+          <p class="address" dir="ltr">taha-mesbahi.github.io/qufla</p>
+          <svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="star.svg#star"/></svg>
+          <h2 data-text="ask"></h2>
+          <input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" data-label="passwordLabel">
+          <p class="bad" id="wrong" role="alert"></p>
+          <button class="main" data-text="open"></button>
+          <button class="link" id="fill" type="button" data-text="fill"></button>
+        </form>
+        <div id="opened" hidden><p class="address" dir="ltr">taha-mesbahi.github.io/qufla</p><p id="plain"></p><button class="main" id="on" type="button" data-text="next"></button></div>
+      </article>
+    </div>
+    <div class="view" data-on="4">
+      <div class="cards">
+        <article id="pin"><svg class="bar" viewBox="0 0 220 60" aria-hidden="true"><rect x="1" y="1" width="218" height="58" rx="29" fill="#fff" stroke="#d6dbd6" stroke-width="2"/><path d="M36 22h7a4.5 4.5 0 1 1 9 0h7v8a4.5 4.5 0 1 0 0 9v7H36z" fill="none" stroke="#59605b" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(110 30) scale(.17)"><use href="star.svg#star"/></g><path d="M166 18h16l-3 5v8l6 6v3h-22v-3l6-6v-8zM174 40v9" fill="none" stroke="#147339" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><div><h2 data-text="pinTitle"></h2><p data-text="pin"></p></div></article>
+        <article><h2 data-text="truthTitle"></h2><ul><li data-text="truth1"></li><li data-text="truth2"></li><li data-text="truth3"></li><li data-text="truth4"></li></ul></article>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="seal.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

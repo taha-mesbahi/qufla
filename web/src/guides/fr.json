@@ -253,6 +253,125 @@
    ],
    "drop": "",
    "stays": ""
+  },
+  {
+   "id": "confidential",
+   "slug": "mode-confidentiel-gmail",
+   "shot": "",
+   "tool": true,
+   "title": "Le mode confidentiel de Gmail est-il chiffré ? Non | Qufla",
+   "description": "Le mode confidentiel de Gmail cache les boutons transférer et copier et fixe une date d’expiration. Google peut toujours lire le mail. Quoi utiliser à la place.",
+   "h1": "Le mode confidentiel de Gmail est-il chiffré ?",
+   "teaser": "Non. Ce qu’il fait vraiment, et quoi utiliser quand un message doit rester privé.",
+   "lead": "Non. Il limite ce que l’autre personne peut cliquer, mais Google garde ton message sous une forme lisible. Pour verrouiller vraiment un message, écris-le sur l’étoile.",
+   "sections": [
+    {
+     "h2": "Ce qu’il fait",
+     "blocks": [
+      "Le mode confidentiel est une série de limites posées sur le mail, décrites dans [l’aide de Google](https://support.google.com/mail/answer/7674059?hl=fr) :",
+      {
+       "ul": [
+        "L’autre personne n’a pas de bouton pour transférer, copier, imprimer ou télécharger le message.",
+        "Tu choisis une date après laquelle le message ne s’ouvre plus.",
+        "Tu peux retirer l’accès avant cette date.",
+        "Tu peux demander un code, envoyé par SMS, avant l’ouverture du message."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Ce qu’il ne fait pas",
+     "blocks": [
+      {
+       "ul": [
+        "**Il ne cache pas le message à Google.** L’Electronic Frontier Foundation [l’explique](https://www.eff.org/deeplinks/2018/07/between-you-me-and-google-problems-gmails-confidential-mode) : ces mails ne sont pas chiffrés de bout en bout, donc Google peut voir leur contenu, même après la date choisie.",
+        "**Il n’empêche pas une capture d’écran.** Google le dit lui-même : l’autre personne peut toujours photographier l’écran.",
+        "**Il ne place pas le message dans les autres messageries.** Quelqu’un qui n’utilise pas Gmail reçoit un lien vers une page de Google."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Quand il suffit",
+     "blocks": [
+      "Utilise-le si tu confies sans souci le contenu à Google, et que tu veux seulement éviter qu’un message soit transféré par habitude ou reste des années dans une boîte. Qufla ne sait pas faire cela : une fois le message ouvert, l’autre personne peut le garder."
+     ]
+    },
+    {
+     "h2": "Quand il faut un vrai chiffrement",
+     "blocks": [
+      {
+       "ul": [
+        "**Avec ton adresse actuelle :** l’[extension Qufla]({mail}) verrouille le message avant que Gmail le reçoive. L’autre personne l’ouvre dans un navigateur, avec un mot de passe.",
+        "**Avec une nouvelle adresse :** Proton Mail est gratuit, et peut envoyer à toute adresse des mails protégés par un mot de passe.",
+        "**En entreprise :** Google Workspace Enterprise Plus propose un chiffrement de bout en bout dans Gmail, si l’administrateur l’active.",
+        "**Avec PGP des deux côtés :** Mailvelope marche dans Gmail, une fois que chacun a créé ses clés."
+       ]
+      }
+     ]
+    }
+   ],
+   "drop": "Écris une note secrète, ou dépose un fichier sur l’étoile.",
+   "stays": ""
+  },
+  {
+   "id": "secret",
+   "slug": "envoyer-mot-de-passe",
+   "shot": "",
+   "tool": true,
+   "title": "Envoyer un mot de passe en sécurité, par mail ou chat | Qufla",
+   "description": "N’envoie jamais un mot de passe en clair. Trois façons sûres et gratuites de le donner à un collègue, un client ou ta famille, et que faire ensuite.",
+   "h1": "Envoyer un mot de passe en sécurité",
+   "teaser": "Par mail ou par messagerie, sans le laisser lisible pendant des années.",
+   "lead": "Un mail qui contient un mot de passe reste lisible des années, dans ta boîte et dans celle de l’autre. Écris-le plutôt sur l’étoile, et envoie un lien verrouillé.",
+   "sections": [
+    {
+     "h2": "Avec un lien verrouillé",
+     "blocks": [
+      {
+       "ol": [
+        "Choisis « Écrire une note secrète » plus haut et tape le mot de passe à envoyer.",
+        "Copie le lien et envoie-le par mail ou par messagerie.",
+        "Dis au téléphone les dix mots qui l’ouvrent, ou envoie-les dans une autre application."
+       ]
+      },
+      "La note verrouillée est dans le lien lui-même, après le signe #, une partie que les navigateurs n’envoient jamais à un serveur. Pour les mails, l’[extension Qufla]({mail}) fait tout cela dans Gmail, Outlook et Yahoo Mail."
+     ]
+    },
+    {
+     "h2": "Les autres bonnes façons",
+     "blocks": [
+      {
+       "ul": [
+        "**Un gestionnaire de mots de passe partagé :** le meilleur choix entre personnes qui partagent souvent des mots de passe, comme une famille ou une équipe. Bitwarden, 1Password et d’autres savent partager une seule fiche, et tu peux la reprendre.",
+        "**Au téléphone :** bien pour un seul mot de passe court. Épelle-le, et fais-le répéter.",
+        "**De vive voix :** il n’y a rien à intercepter."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Ce qu’il faut éviter",
+     "blocks": [
+      {
+       "ul": [
+        "Le mot de passe et l’adresse du service dans le même message. Qui trouve l’un a l’autre.",
+        "Une photo ou une capture d’écran du mot de passe. Elle finit dans la sauvegarde des photos.",
+        "Un document partagé. On oublie vite qui peut l’ouvrir.",
+        "Le même mot de passe pour plusieurs services."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Une fois qu’il est arrivé",
+     "blocks": [
+      "Demande à la personne de changer le mot de passe à la première connexion, puis effacez le message. Si le compte propose un second facteur, activez-le : un mot de passe volé ne suffit alors plus."
+     ]
+    }
+   ],
+   "drop": "Écris une note secrète, ou dépose un fichier sur l’étoile.",
+   "stays": ""
   }
  ],
  "updated": "Mis à jour le {date}",

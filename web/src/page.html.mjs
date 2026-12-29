@@ -1,21 +1,16 @@
 // The first page, for one language. Everything a visitor or a machine reads is here as plain HTML; scripts only move it.
-import { AUTHOR, CODE, FILES, RELEASE, SITE, esc, foot, head, home, play, shot, top } from "./parts.mjs";
+import { AUTHOR, CODE, FILES, RELEASE, SITE, cells, esc, foot, head, home, play, shot, top } from "./parts.mjs";
 
 const PASSWORDS = ["marseille13", "Password2026!", "travel-humor-build-actress-patrol-peanut-bicycle-measure-thing-panda"];
 const SECONDS = [["qufla", "Qufla"], ["age", "age 1.4"], ["rage", "rage 0.13"], ["gpg", "GnuPG 2.4"], ["7-Zip", "7-Zip 23"]];
 
-export default function page({ code, t, all, base, version, bench, example, date, tag, book }) {
+export default function page({ code, t, m, all, base, version, bench, example, date, tag, book }) {
   const path = home(code), url = SITE + path, versions = all.map((l) => [l.code, home(l.code)]);
   const number = (n) => n.toLocaleString(code === "ar" ? "en" : code, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const seconds = (tool, how) => bench.results.find((r) => r.tool === `${tool}, with a ${how}`)?.lock_s;
   const race = (how) => SECONDS.map(([tool, name]) => [name, seconds(tool, how)]).filter(([, s]) => s)
     .map(([name, s]) => `<li data-seconds="${s}"><span class="tool"><bdi dir="ltr">${name}</bdi></span><i></i><b><bdi dir="ltr">${number(s)} s</bdi></b></li>`).join("");
-  const cell = (value) => {
-    const [kind, note] = [value.slice(0, 1), value.slice(2)];
-    if (value.startsWith(":")) return `<td>${esc(value.slice(1))}</td>`;
-    const yes = kind === "y";
-    return `<td class="${yes ? "yes" : "no"}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${yes ? "M4 10.5 8.4 15 16 6" : "M5 10H15"}"/></svg><span${note ? ' class="quiet"' : ""}>${esc(yes ? t.compare.yes : t.compare.no)}</span>${note ? `<small>${esc(note)}</small>` : ""}</td>`;
-  };
+  const cell = cells(t);
   // Google no longer shows boxes for questions or steps, so the steps are plain HTML. The questions still help other engines.
   const data = [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}#site`, name: "Qufla", url: SITE, inLanguage: all.map((l) => l.code), publisher: AUTHOR },
@@ -105,6 +100,11 @@ ${top({ code, t, all, versions, base, tag })}
   <article>${shot(base, "look-inside", t.inside.alt)}<div><h2>${esc(t.inside.h2)}</h2><p>${esc(t.inside.p1)}</p><p>${esc(t.inside.p2)}</p></div></article>
 </section>
 
+<section class="also">
+  <div class="text"><h2>${esc(m.h1)}</h2><p>${esc(m.lead)}</p><p class="acts"><a class="button big" href="${base}${home(code)}${m.slug}/">${esc(m.steps.h2)}</a></p></div>
+  <svg class="mark" aria-hidden="true"><use href="#shut"/></svg>
+</section>
+
 <section class="guess">
   <div class="text"><h2>${esc(t.guess.h2)}</h2><p>${esc(t.guess.p)}</p></div>
   <ol>${t.guess.rows.map((row, i) => `<li><code dir="ltr">${PASSWORDS[i].replaceAll("-", "-<wbr>")}</code><i></i><p><b>${esc(row.time)}</b> <span>${esc(row.verdict)}</span></p></li>`).join("")}</ol>
@@ -163,5 +163,5 @@ ${book ? `<section class="guides" id="guides">
 </div>
 </main>
 
-${foot({ t, all, base, tag, book, scripts: ["seal.js", "tool.js", "site.js"] })}`;
+${foot({ t, all, base, tag, book, post: { path: `${home(code)}${m.slug}/`, name: m.h1 }, scripts: ["seal.js", "tool.js", "site.js"] })}`;
 }

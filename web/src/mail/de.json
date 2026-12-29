@@ -1,0 +1,178 @@
+{
+  "slug": "e-mail-verschluesseln",
+  "title": "E-Mail verschlüsseln in Gmail, Outlook, Yahoo | Qufla",
+  "description": "Verschlüssele eine E-Mail samt Anhängen, bevor Gmail oder Outlook sie bekommt. Kostenlos und Open Source. Die andere Person öffnet sie im Browser, ohne Installation.",
+  "h1": "E-Mails in Gmail oder Outlook verschlüsseln",
+  "teaser": "Eine kostenlose Erweiterung für Gmail, Outlook und Yahoo Mail. Die andere Person installiert nichts.",
+  "lead": "Qufla schließt deine Nachricht und deine Dateien ab, bevor dein E-Mail-Dienst sie bekommt. Die andere Person öffnet sie im Browser, mit einem Passwort, das du auf anderem Weg weitergibst.",
+  "add": "Zum Browser hinzufügen",
+  "note": "Kostenlos und Open Source. Für Chrome, Edge, Brave und Firefox. Ohne Konto.",
+  "drop": "Oder probiere es gleich aus: Schreibe eine abgeschlossene Nachricht und füge ihren Link in eine beliebige E-Mail ein.",
+  "write": "Abgeschlossene Nachricht schreiben",
+  "stays": "Sie wird in deinem Browser abgeschlossen und nie hochgeladen.",
+  "steps": {
+    "h2": "So sendest du eine verschlüsselte E-Mail",
+    "items": [
+      {
+        "h3": "Klicke auf den Stern in deiner Nachricht",
+        "p": "Er wartet in der Ecke jeder Nachricht, die du in Gmail, Outlook oder Yahoo Mail schreibst.",
+        "alt": "Eine neue E-Mail mit dem schwarzen Stern von Qufla in der Ecke"
+      },
+      {
+        "h3": "Schreibe, was privat bleiben soll",
+        "p": "Dein E-Mail-Dienst speichert alles, was du in sein Fenster tippst, schon vor dem Senden. Deshalb schreibst du im Fenster von Qufla und fügst dort deine Dateien hinzu.",
+        "alt": "Das Fenster von Qufla über der E-Mail, mit einer Nachricht und zwei Dateien"
+      },
+      {
+        "h3": "Sende die E-Mail und gib das Passwort weiter",
+        "p": "Qufla setzt die abgeschlossene Nachricht in deine E-Mail und erstellt ein Passwort aus sechs einfachen Wörtern. Sag es am Telefon oder schick es per Chat. Für die nächsten E-Mails kann Qufla es sich merken.",
+        "alt": "Das Fenster von Qufla zeigt das Passwort und meldet, dass die Nachricht in der E-Mail steht"
+      },
+      {
+        "h3": "Die andere Person klickt und liest",
+        "p": "Der Link öffnet sich in jedem Browser, auch auf dem Handy. Passwort eintippen und lesen. Kein Konto anzulegen, nichts zu installieren.",
+        "alt": "Ein Handy zeigt die Nachricht, nachdem das Passwort eingetippt wurde"
+      }
+    ]
+  },
+  "anywhere": {
+    "h2": "Spark, Apple Mail oder ein Handy",
+    "p1": "Schreibe deine Nachricht auf dem Stern oben auf dieser Seite, kopiere den Link und füge ihn in deine E-Mail ein. Das geht in jeder Mail-App und auch in Chats.",
+    "p2": "Auf einer anderen Webmail-Seite klickst du in deinem Browser auf die Schaltfläche von Qufla: Ein kleines Fenster öffnet sich und füllt die E-Mail, die du gerade schreibst."
+  },
+  "seen": {
+    "h2": "Was dein E-Mail-Dienst noch sieht",
+    "p": "Eine E-Mail ist wie ein Brief im Umschlag. Qufla schließt den Brief ab, aber der Umschlag muss lesbar bleiben, sonst könnte ihn niemand zustellen.",
+    "locked": "Abgeschlossen",
+    "open": "Noch sichtbar",
+    "lockedItems": [
+      "Deine Nachricht",
+      "Der Inhalt deiner Dateien",
+      "Mehrere Dateien: auch ihre Namen"
+    ],
+    "openItems": [
+      "Wer wem schreibt",
+      "Der Betreff",
+      "Datum und Größe",
+      "Der Name einer einzelnen Datei"
+    ]
+  },
+  "compare": {
+    "h2": "Verglichen mit den anderen Wegen",
+    "p": "Ein privates Gmail-Konto hat keine Schaltfläche, die eine E-Mail so verschlüsselt, dass Google sie nicht lesen kann. Das nutzen die Leute stattdessen.",
+    "names": [
+      "Qufla",
+      "Vertraulicher Modus von Gmail",
+      "„Verschlüsseln“ in Outlook",
+      "Proton Mail",
+      "Mailvelope"
+    ],
+    "rows": [
+      [
+        "Geht mit deiner jetzigen Adresse",
+        [
+          "y",
+          "y:Gmail",
+          "y:mit einem Microsoft-365-Abo",
+          "n:braucht eine Proton-Adresse",
+          "y"
+        ]
+      ],
+      [
+        "Dein E-Mail-Dienst kann die Nachricht nicht lesen",
+        [
+          "y",
+          "n:Google kann es",
+          ":nicht angegeben",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "Die andere Person braucht nichts Besonderes",
+        [
+          "y:einen Browser und das Passwort",
+          "y:einen Code per E-Mail",
+          "y:einen Code per E-Mail",
+          "y:einen Browser und das Passwort",
+          "n:auch dort PGP"
+        ]
+      ],
+      [
+        "Kostenlos",
+        [
+          "y",
+          "y",
+          "n",
+          "y",
+          "y"
+        ]
+      ],
+      [
+        "Kann ablaufen oder zurückgeholt werden",
+        [
+          "n",
+          "y",
+          ":nicht angegeben",
+          "y",
+          "n"
+        ]
+      ],
+      [
+        "Erfahrung",
+        [
+          ":neu seit 2026, noch nicht geprüft",
+          ":seit 2018",
+          ":seit 2018",
+          ":seit 2014",
+          ":seit 2012, von Fachleuten geprüft"
+        ]
+      ]
+    ],
+    "note": "Geprüft im Dezember 2026 anhand der Hilfeseiten jedes Dienstes. Firmen mit Google Workspace Enterprise Plus können echte Ende-zu-Ende-Verschlüsselung in Gmail kaufen. Qufla ist mit keinem dieser Dienste verbunden. Wenn hier etwas nicht stimmt, sag es mir."
+  },
+  "faq": {
+    "h2": "Fragen",
+    "items": [
+      {
+        "q": "Ist Gmail verschlüsselt?",
+        "a": "Unterwegs ja: Gmail schützt E-Mails auf dem Weg, wenn der andere Dienst das auch tut. Aber Google kann sie auf den eigenen Computern lesen, und der Dienst der anderen Person ebenso. Qufla schließt die Nachricht ab, bevor Google sie bekommt."
+      },
+      {
+        "q": "Verschlüsselt der vertrauliche Modus von Gmail meine E-Mail?",
+        "a": "Nein. Er blendet die Schaltflächen zum Weiterleiten, Kopieren, Drucken und Herunterladen aus und kann eine Nachricht ablaufen lassen. Google hat die Nachricht weiterhin lesbar, und die andere Person kann immer noch einen Screenshot machen."
+      },
+      {
+        "q": "Braucht die andere Person Qufla?",
+        "a": "Nein. Sie klickt auf den Link in der E-Mail, tippt das Passwort ein und liest, in jedem aktuellen Browser. Hat sie die Erweiterung auch, liest sie direkt in ihrem Postfach."
+      },
+      {
+        "q": "Kann Qufla meine E-Mails lesen?",
+        "a": "Nein. Nichts, was du schreibst, erreicht mich oder einen Server. Die Seiten der Erweiterung dürfen sich nicht einmal mit dem Internet verbinden: Diese Regel steht im Code, und jeder kann sie prüfen."
+      },
+      {
+        "q": "Welche Berechtigungen verlangt die Erweiterung?",
+        "a": "Sie sieht die Seiten von Gmail, Outlook und Yahoo Mail, weil sie dort den Stern zeichnet und den abgeschlossenen Text in deine E-Mail setzt. Auf anderen Seiten wird sie erst aktiv, wenn du auf ihre Schaltfläche klickst."
+      },
+      {
+        "q": "Und wenn ich das Passwort vergesse?",
+        "a": "Niemand kann es wiederherstellen. Das Original hast du noch: Schließe es mit einem neuen Passwort noch einmal ab."
+      },
+      {
+        "q": "Kann meine E-Mail wie Spam oder Phishing aussehen?",
+        "a": "Das kann sein. Ein Link und ein Passwort wirken manchmal verdächtig. Kündige die abgeschlossene E-Mail an und wähle einen gewöhnlichen Betreff. Manche Firmen sperren unbekannte Links: Schicke dann eine abgeschlossene Datei."
+      },
+      {
+        "q": "Wurde die Erweiterung geprüft?",
+        "a": "Noch nicht. Sie nutzt age, ein offenes Format mit öffentlicher Spezifikation, und ihr Code ist öffentlich. Aber keine außenstehende Fachperson hat sie geprüft. Bedenke das bei allem, was dich in Gefahr bringen könnte."
+      }
+    ]
+  },
+  "get": {
+    "h2": "Schließe deine nächste E-Mail ab",
+    "chrome": "Chrome, Edge, Brave, Opera",
+    "firefox": "Ab Version 142",
+    "app": "Dateien jeder Größe, auf Mac, Windows und Linux",
+    "appName": "Die Qufla-App"
+  }
+}

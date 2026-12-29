@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mail</title>
+<style>
+body { margin: 0; font: 14px "Segoe UI", sans-serif; background: #f0f0f0; } #O365_NavHeader { height: 48px; background: #0f6cbd; color: #fff; padding: 14px; box-sizing: border-box; }
+[role=main] { margin: 14px 14px 14px 380px; background: #fff; border-radius: 8px; padding: 14px; height: calc(100vh - 110px); display: flex; flex-direction: column; box-sizing: border-box; }
+.well { display: flex; gap: 8px; border-bottom: 1px solid #ddd; padding: 8px; } .well [contenteditable] { flex: 1; min-height: 20px; outline: 0; } .pill { background: #ebf3fc; border-radius: 12px; padding: 2px 10px; }
+#body { flex: 1; overflow: auto; padding: 12px; outline: 0; } .zone { display: none; }
+</style><script src="/spy.js"></script></head>
+<body>
+<div id="O365_NavHeader"><button aria-label="Account manager for taha@example.org">T</button></div>
+<div role="main">
+  <div class="well">To <span class="pill" aria-label="Nadia, nadia@example.com">Nadia</span><div contenteditable="true" role="textbox" aria-label="To" aria-multiline="false"></div></div>
+  <input aria-label="Subject">
+  <div id="files"></div>
+  <div id="body" role="textbox" aria-multiline="true" aria-label="Message body" contenteditable="true"></div>
+</div>
+<script src="/rooster.js"></script>
+<script>
+// The editor of Outlook on the web is RoosterJS, published by Microsoft.
+const body = document.getElementById("body");
+body.innerHTML = '<div><br></div><div id="Signature">Taha Mesbahi</div>';
+window.editor = rooster.make(body);
+// Files are taken when they are dropped on the message.
+body.addEventListener("dragover", (event) => event.preventDefault());
+document.addEventListener("drop", async (event) => {
+  event.preventDefault();
+  for (const file of event.dataTransfer.files) {
+    window.gotFile = Array.from(new Uint8Array(await file.arrayBuffer()));
+    document.getElementById("files").append(Object.assign(document.createElement("div"), { title: file.name, textContent: file.name.slice(0, 8) + "…" }));
+  }
+});
+</script>
+</body></html>

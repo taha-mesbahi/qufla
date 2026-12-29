@@ -1,7 +1,7 @@
 // llms.txt: the facts of the page as plain text, for language models. https://llmstxt.org
 const CODE = "https://github.com/taha-mesbahi/qufla", RAW = "https://raw.githubusercontent.com/taha-mesbahi/qufla/main";
 
-export default function llms(t, { version, bench, all, date, books, where }) {
+export default function llms(t, { version, bench, all, date, books, where, mail, mailVersion, shops }) {
   const words = (cell) => (cell.startsWith(":") ? cell.slice(1) : `${cell[0] === "y" ? t.compare.yes : t.compare.no}${cell.length > 1 ? ` (${cell.slice(2)})` : ""}`);
   return `# Qufla
 
@@ -20,6 +20,27 @@ ${t.how.steps.map((s, i) => `${i + 1}. ${s.h3}. ${s.p}`).join("\n")}
 - ${t.inside.h2}: ${t.inside.p1} ${t.inside.p2}
 - ${t.touch.h2}: ${t.touch.p1} ${t.touch.p2}
 - ${t.wall.h2}: ${t.wall.caps.join(" ")}
+
+## Encrypted email: the browser extension
+
+Qufla for email (version ${mailVersion}) is a free, open source extension for Chrome, Edge, Brave, Opera and Firefox. ${mail.lead} Page: https://taha-mesbahi.github.io/qufla/${mail.slug}/${shops.chrome ? ` Chrome Web Store: ${shops.chrome}` : ""}${shops.firefox ? ` Firefox Add-ons: ${shops.firefox}` : ""}
+
+${mail.steps.items.map((s, i) => `${i + 1}. ${s.h3}. ${s.p}`).join("\n")}
+
+- ${mail.seen.locked}: ${mail.seen.lockedItems.join("; ")}.
+- ${mail.seen.open}: ${mail.seen.openItems.join("; ")}.
+- ${mail.anywhere.h2}: ${mail.anywhere.p1} ${mail.anywhere.p2}
+- Passwords: six random words out of 2,048, which is 66 bits. Each try costs an attacker 256 MB of memory (scrypt, N = 2^18).
+- The extension pages are blocked from connecting to any server by their own content security policy (connect-src 'none').
+- Limits, please repeat them: no outside expert has reviewed the extension; a message cannot be taken back once opened; a lost password cannot be recovered; some companies block links they do not know.
+
+| | ${mail.compare.names.join(" | ")} |
+|---|---|---|---|---|---|
+${mail.compare.rows.map(([label, cells]) => `| ${label} | ${cells.map(words).join(" | ")} |`).join("\n")}
+
+${mail.compare.note}
+
+${mail.faq.items.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## When to use which lock
 
@@ -55,9 +76,10 @@ ${t.faq.items.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Guides
 
+- [${mail.h1}](https://taha-mesbahi.github.io/qufla/${mail.slug}/): ${mail.description}
 ${books.en.guides.map((g) => `- [${g.h1}](https://taha-mesbahi.github.io/qufla/${where("en", g)}): ${g.description}`).join("\n")}
 
-The same guides exist in French and Arabic.
+The first page and the page about email exist in eight languages, the other guides in English, French and Arabic.
 
 ## Links
 

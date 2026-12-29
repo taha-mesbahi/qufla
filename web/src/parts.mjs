@@ -52,6 +52,14 @@ ${versions.filter(([other]) => other !== code).map(([other]) => `<meta property=
 ${data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n` : ""}</head>`;
 }
 
+/** One cell of a comparison: "y" or "n", with a note after ":", or only a note. */
+export const cells = (t) => (value) => {
+  const [kind, note] = [value.slice(0, 1), value.slice(2)];
+  if (value.startsWith(":")) return `<td>${esc(value.slice(1))}</td>`;
+  const yes = kind === "y";
+  return `<td class="${yes ? "yes" : "no"}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${yes ? "M4 10.5 8.4 15 16 6" : "M5 10H15"}"/></svg><span${note ? ' class="quiet"' : ""}>${esc(yes ? t.compare.yes : t.compare.no)}</span>${note ? `<small>${esc(note)}</small>` : ""}</td>`;
+};
+
 /** The start of the body, up to the main content. `here` is what comes before "#how" in the menu. */
 export function top({ code, t, all, versions, base, tag, here = "" }) {
   const names = Object.fromEntries(all.map((l) => [l.code, l.t.name]));
@@ -73,10 +81,10 @@ export function top({ code, t, all, versions, base, tag, here = "" }) {
 }
 
 /** The star that really locks and opens files. */
-export const play = (t, { broken = "", drop = t.hero.drop, stays = t.hero.stays, only = "" } = {}) => `<div class="play" id="play"${only && ` data-only="${esc(only)}"`}>
+export const play = (t, { broken = "", drop = t.hero.drop, stays = t.hero.stays, only = "", letter = "" } = {}) => `<div class="play" id="play"${only && ` data-only="${esc(only)}"`}>
     <label class="target" id="seal" for="file"><canvas aria-hidden="true"></canvas><svg class="still" aria-hidden="true"><use href="#ajar"/></svg><output id="percent"></output></label>
     <input type="file" id="file" aria-describedby="hint">
-    <div class="ask" id="ask"><p id="hint"><span class="home-only">${esc(drop)}</span></p><p class="acts"><label class="button soft" for="file">${esc(t.hero.choose)}</label>${only ? "" : `<button class="button soft home-only" id="write">${esc(t.note.write)}</button>`}</p><p class="quiet">${esc(stays)}</p></div>
+    <div class="ask" id="ask"><p id="hint"><span class="home-only">${esc(drop)}</span></p><p class="acts">${letter ? `<button class="button home-only" id="write">${esc(letter)}</button>` : ""}<label class="button soft" for="file">${esc(t.hero.choose)}</label>${only || letter ? "" : `<button class="button soft home-only" id="write">${esc(t.note.write)}</button>`}</p><p class="quiet">${esc(stays)}</p></div>
     <div class="panel" id="panel" hidden aria-live="polite">
       <p id="state"></p>
       <form id="writing" hidden><textarea id="said" rows="4" maxlength="2600" spellcheck="false" aria-label="${esc(t.note.write)}" placeholder="${esc(t.note.place)}"></textarea><button class="button">${esc(t.note.lock)}</button></form>
@@ -91,12 +99,12 @@ export const play = (t, { broken = "", drop = t.hero.drop, stays = t.hero.stays,
   </div>`;
 
 /** The end of every page. */
-export function foot({ t, all, base, tag, scripts, book }) {
+export function foot({ t, all, base, tag, scripts, book, post }) {
   const say = { ...t.tool, ready: t.lock.ready, ctaFor: t.hero.ctaFor, note: t.note };
   return `<footer>
   <p>${esc(t.footer.by)} <a href="https://github.com/taha-mesbahi" rel="author">Taha Mesbahi</a></p>
   <p>${esc(t.footer.name)}</p>
-${book ? `  <nav aria-label="${esc(book.h2)}">${book.guides.map((g) => `<a href="${base}${home(book.code)}${g.slug}/">${esc(g.h1)}</a>`).join("")}</nav>\n` : ""}  <nav aria-label="${esc(t.language)}">${all.map((l) => `<a href="${base}${home(l.code)}" hreflang="${l.code}" lang="${l.code}">${l.t.name}</a>`).join("")}</nav>
+${book || post ? `  <nav aria-label="${esc(book?.h2 ?? "Qufla")}">${post ? `<a href="${base}${post.path}">${esc(post.name)}</a>` : ""}${(book?.guides ?? []).map((g) => `<a href="${base}${home(book.code)}${g.slug}/">${esc(g.h1)}</a>`).join("")}</nav>\n` : ""}  <nav aria-label="${esc(t.language)}">${all.map((l) => `<a href="${base}${home(l.code)}" hreflang="${l.code}" lang="${l.code}">${l.t.name}</a>`).join("")}</nav>
   <p class="quiet"><a href="${CODE}">GitHub</a> <a href="${CODE}/blob/main/SECURITY.md">Security</a> <a href="${base}llms.txt">llms.txt</a></p>
 </footer>
 <script type="application/json" id="say">${JSON.stringify(say).replace(/</g, "\\u003c")}</script>

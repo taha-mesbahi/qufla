@@ -1,0 +1,21 @@
+name: Probe
+on: {push: {branches: [probe]}}
+permissions: {contents: read}
+jobs:
+  look:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-22.04, ubuntu-24.04]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release download v0.1.1 --repo taha-mesbahi/qufla --pattern '*.deb'
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb imagemagick x11-utils dbus-x11 ./*.deb > /dev/null 2>&1
+          dpkg -l | grep -E 'libwebkit2gtk-4.1-0|gnome-keyring|xdg-desktop-portal' | awk '{print $2,$3}'
+          cat > go.sh <<'S'
+          Qufla & sleep 10; xwininfo -root -tree | head -20; import -window root "$1.png"; ps -eo pid,stat,wchan:20,args | grep -iE 'qufla|webkit' | grep -v grep | cut -c1-140; kill $!
+          S
+          one() { n=$1; shift; echo "=== $n"; env "$@" timeout 40 xvfb-run -a -s "-screen 0 800x800x24" bash go.sh $n 2>&1 | tail -30; identify -format '%[mean] %[width]\n' $n.png; convert $n.png -resize 200x200 -quality 50 $n.jpg; echo "B64 $n $(base64 -w0 $n.jpg)"; }
+          one plain A=1
+          one dmabuf WEBKIT_DISABLE_DMABUF_RENDERER=1
+          one compositing WEBKIT_DISABLE_COMPOSITING_MODE=1
+          one bus DBUS_SESSION_BUS_ADDRESS=disabled:

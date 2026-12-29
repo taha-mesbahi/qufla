@@ -3,18 +3,23 @@ on: {push: {branches: [probe]}}
 permissions: {contents: read}
 jobs:
   look:
-    strategy: {fail-fast: false, matrix: {extra: ["", "x11-utils", "dbus-x11"]}}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          gh release download v0.1.1 --repo taha-mesbahi/qufla --pattern '*.deb'
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb imagemagick ${{ matrix.extra }} ./*.deb > /dev/null 2>&1
-          mkdir seen; file=$PWD/note.txt.age
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libwebkit2gtk-4.1-dev librsvg2-dev patchelf > /dev/null
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - working-directory: app
+        run: npx --yes @tauri-apps/cli@2.13.1 build --bundles deb 2>&1 | tail -3
+      - run: |
+          sudo apt-get install -y -qq --no-install-recommends xvfb imagemagick x11-utils ./target/release/bundle/deb/*.deb > /dev/null 2>&1
+          mkdir seen; file=$PWD/note.txt.age; ls -la /usr/bin/Qufla
           try() {
-            xvfb-run -a -s "-screen 0 800x800x24" bash -c '"$@" & sleep 12; import -window root "seen/$NAME.png"; ps -eo pid,ppid,stat,wchan:20,args | grep -iE "qufla|webkit|dbus|keyring|secret" | cut -c1-150; kill -0 $! && kill $!' try "$@"
+            xvfb-run -a -s "-screen 0 800x800x24" bash -c '"$@" & sleep ${S:-12}; import -window root "seen/$NAME.png"; ls -la "seen/$NAME.png"; xwininfo -root -tree | grep -v "^$" | head -20; ps -eo pid,ppid,stat,wchan:20,args | grep -iE "qufla|webkit" | cut -c1-110; kill -0 $! && kill $!' try "$@" 2>&1
           }
           NAME=a try Qufla "$file"
           NAME=b try Qufla
-          for n in a b; do identify -format '%[mean]\n' seen/$n.png; convert seen/$n.png -resize 300x300 -quality 50 $n.jpg; echo "B64 $n $(base64 -w0 $n.jpg)"; done
+          NAME=c S=25 try Qufla "$file"
+          NAME=d try target/release/Qufla "$file"
+          for n in a b c d; do identify -format '%[mean]\n' seen/$n.png; convert seen/$n.png -resize 300x300 -quality 50 $n.jpg; echo "B64 $n $(base64 -w0 $n.jpg)"; done

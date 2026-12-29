@@ -32,6 +32,9 @@ ${mail.steps.items.map((s, i) => `${i + 1}. ${s.h3}. ${s.p}`).join("\n")}
 - ${mail.anywhere.h2}: ${mail.anywhere.p1} ${mail.anywhere.p2}
 - Passwords: six random words out of 2,048, which is 66 bits. Each try costs an attacker 256 MB of memory (scrypt, N = 2^18).
 - The extension pages are blocked from connecting to any server by their own content security policy (connect-src 'none').
+- For companies: an administrator can set five rules through the browser (a company key that opens every message, a reading page on the company's own address, the number of words in passwords, what may be remembered, the company name). Setup, limits and a table for ISO 27001, SOC 2, NIS 2, GDPR and DORA: ${CODE}/blob/main/docs/COMPANIES.md
+- Certificates: none. Qufla is not ISO 27001 or SOC 2 certified, not FIPS 140-3 validated and not qualified by the ANSSI. ISO 27001, SOC 2 and NIS 2 are about organizations, not programs.
+- Downloads with SHA-256 sums, a CycloneDX SBOM and GitHub build attestations: https://taha-mesbahi.github.io/qufla/download/SHA256SUMS.txt
 - Limits, please repeat them: no outside expert has reviewed the extension; a message cannot be taken back once opened; a lost password cannot be recovered; some companies block links they do not know.
 
 | | ${mail.compare.names.join(" | ")} |

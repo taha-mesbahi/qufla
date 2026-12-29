@@ -2,31 +2,13 @@
 (() => {
   const $ = (query) => document.querySelector(query), body = document.body;
   const wanted = new URLSearchParams(location.hash.slice(1)), id = wanted.get("id");
-  const SITE = "https://taha-mesbahi.github.io/qufla/";
   const LIMIT = 100e6, HEAVY = 18e6;
   const name = (text) => `\u2068${text}\u2069`; // keeps a name in one piece inside a line that runs the other way
   history.replaceState(null, "", location.pathname);
 
-  // ---- The worker
-
-  let worker, count = 0;
-  const waiting = new Map();
-  function ask(job, args = {}, tell) {
-    if (!worker) {
-      worker = new Worker("worker.js");
-      worker.onmessage = ({ data }) => {
-        const job = waiting.get(data.id);
-        if ("part" in data) return job.tell?.(data.part);
-        waiting.delete(data.id);
-        if ("error" in data) job.no(new Error(data.error)); else job.yes(data.done);
-      };
-    }
-    return new Promise((yes, no) => { waiting.set(++count, { yes, no, tell }); worker.postMessage({ id: count, job, ...args }); });
-  }
-
   // ---- The mail page, if there is one
 
-  let port, service = "", people = [], draft = "", note, busy = false, files = [], fresh = false, practice = false, link = "", result;
+  let port, rules, service = "", people = [], draft = "", note, busy = false, files = [], fresh = false, practice = false, link = "", result;
   const answers = {};
   const once = (what) => new Promise((resolve) => { answers[what] = resolve; });
   function hear(told) {
@@ -53,12 +35,6 @@
     else start({ people: [] });
   }
 
-  const load = async () => (await chrome.storage.local.get("people")).people ?? {};
-  async function remember(address, what) {
-    const all = await load();
-    if (what) all[address] = { ...what, since: new Date().toISOString().slice(0, 10) }; else delete all[address];
-    await chrome.storage.local.set({ people: all });
-  }
   const one = () => (people.length === 1 ? people[0] : undefined);
 
   /** Lets the star finish its movement, but never makes a slow computer wait for it. */
@@ -73,12 +49,16 @@
     if (SCREENS[to]) seal.look(SCREENS[to]);
   }
   const refuse = (line) => { $("#wrong").textContent = line; seal.refuse(); };
-  function start(hello) {
+  async function start(hello) {
     ({ service = "", people = [], practice = false } = hello);
+    rules = await keep.rules();
     if (hello.link || hello.bring) return receive(hello);
     $("#who").textContent = one() ? say("to", name(one())) : people.length ? say("toMany", people.length) : "";
     $("#safe").textContent = service ? say("safe", service) : say("safeAny");
     $("#draft").hidden = !hello.draft;
+    $("#company").hidden = !rules.company;
+    if (rules.company) $("#company").textContent = say("company", name(rules.company.name));
+    $("#safe").hidden = !!rules.company && !service; // "Only you" would not be true
     screen("write");
     if (practice) { $("#text").value = practice; $("#other").hidden = true; }
     settle();
@@ -86,12 +66,28 @@
   }
   /** Says how the message will be locked, before anyone has to choose. */
   async function settle() {
-    const kept = one() && (await load())[one()];
+    const kept = one() && !practice && (await keep.all())[one()];
     note = !fresh && kept ? kept : undefined;
+    $("#shut-write").hidden = !one() || practice || (await keep.state()) !== "shut";
     $("#known").hidden = !note;
     if (note) $("#known span").textContent = note.lock ? say("knownLock", name(one())) : say("known", name(one()));
   }
   $("#known button").onclick = () => { fresh = true; settle(); };
+
+  // The remembered people may wait behind a password. Nobody has to open them: a new password works as well.
+  for (const [box, then] of [["#shut-write", settle], ["#shut-open", () => unlock(locked)]]) {
+    const field = $(`${box} input`), button = $(`${box} .soft`);
+    $(`${box} .link`).onclick = ({ target }) => { target.hidden = true; $(`${box} div`).hidden = false; field.focus(); };
+    const enter = async () => {
+      if (!field.value || button.disabled) return;
+      button.disabled = true;
+      $("#wrong").textContent = "";
+      try { await keep.open(field.value); field.value = ""; $(box).hidden = true; await then(); } catch { refuse(say("wrong")); field.select(); }
+      button.disabled = false;
+    };
+    button.onclick = enter;
+    field.onkeydown = (event) => { if (event.key === "Enter") { event.preventDefault(); enter(); } };
+  }
 
   // ---- Writing
 
@@ -141,6 +137,8 @@
     event.preventDefault();
     const text = $("#text").value.trim(), theirs = $("#theirs");
     if (busy) return;
+    rules = await keep.rules();
+    if (rules.wrong.length) return refuse(say("rulesWrong", rules.wrong.join(", ")));
     if (!text && !files.length) return refuse(say("empty"));
     if (theirs.value.trim() && !theirs.dataset.lock) { $("#other").open = true; return refuse(say("theirsBad")); }
     if (files.reduce((sum, file) => sum + file.size, 0) > LIMIT) return refuse(say("tooBig"));
@@ -149,11 +147,12 @@
     screen("work");
     seal.begin(false);
     try {
-      const whom = theirs.dataset.lock ? { lock: theirs.dataset.lock } : note ?? { password: await ask("password") };
-      const made = await ask("mail", { text, files, whom }, (part) => seal.progress(Math.min(0.95, part)));
+      const whom = theirs.dataset.lock ? { lock: theirs.dataset.lock } : note ?? { password: await ask("password", { words: rules.words }) };
+      const about = say("spare", people.slice(0, 5).join(", ") + (people.length > 5 ? ` +${people.length - 5}` : "") || "?", new Date().toLocaleString(document.documentElement.lang, { dateStyle: "long", timeStyle: "short" }));
+      const made = await ask("mail", { text, files, whom: whom.lock ? { lock: whom.lock } : { password: whom.password }, rules: practice ? { reader: rules.reader } : rules, about }, (part) => seal.progress(Math.min(0.95, part)));
       await finish("shut");
       result = { ...made, whom, known: !!note };
-      if (whom.lock && one()) await remember(one(), { lock: whom.lock });
+      if (whom.lock && one()) await keep.set(one(), { lock: whom.lock });
       await deliver();
     } catch (error) {
       screen("write");
@@ -164,12 +163,14 @@
 
   /** The words that go around the locked message. The person who receives them may have never heard of Qufla. */
   function lines() {
-    const lines = [], site = { text: SITE.replace("https://", "").replace(/\/$/, ""), link: SITE };
+    const lines = [], { reader, company } = rules, site = { text: reader.replace("https://", "").replace(/\/$/, ""), link: reader, site: true };
     if (result.link) lines.push([say(result.whom.lock ? "mailLock" : "mailPassword")], [], [{ text: say("mailOpen"), link: result.link }], []);
     if (result.file) {
       const [before, after = ""] = say(result.whom.lock ? "mailFileLock" : "mailFile", result.name, "|").split("|");
       lines.push([before, site, after], []);
     } else lines.push([say("mailWhere", site.text)], []);
+    // Whoever receives the mail has the right to know who else can open it.
+    if (company && !practice) lines.push([say("mailCompany", company.name)], ...(result.spare ? [[{ text: say("mailSpare", company.name), link: result.spare }]] : []), []);
     return lines;
   }
   async function deliver() {
@@ -201,7 +202,7 @@
     if (!known) {
       $("#password").textContent = whom.password;
       $("#give").textContent = to ? say("give", to) : say("giveAny");
-      $("#keep-line").hidden = !to || practice;
+      await offer();
       $("#keep").checked = false;
       if (to) $("#keep-text").textContent = say("keep", to);
     }
@@ -209,7 +210,15 @@
     if (known) $("#easy").textContent = whom.lock ? say("easyLock") : say("easy", to);
     $("#finish").className = known && put && attached ? "main" : "soft";
   }
-  $("#keep").onchange = ({ target }) => remember(one(), target.checked ? result.whom : undefined);
+  /** A company may allow no memory at all, or ask for a password on it first. */
+  async function offer() {
+    const state = one() && !practice ? await keep.state() : "off";
+    $("#keep-line").hidden = state === "off" || state === "first";
+    $("#keep-first").hidden = state !== "first";
+  }
+  addEventListener("visibilitychange", () => { if (!document.hidden && body.dataset.screen === "done") offer(); });
+  $("#keep").onchange = ({ target }) => keep.set(one(), target.checked ? { password: result.whom.password } : undefined);
+  $("#keep-first").onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL("people.html") });
   $("#finish").onclick = () => leave();
 
   // ---- Copying
@@ -230,7 +239,7 @@
   $("#copy-plain").onclick = ({ target }) => copy(target, $("#plain").textContent);
   $("#copy-mail").onclick = ({ target }) => {
     const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), rows = lines();
-    copy(target, rows.map((row) => row.map((part) => (part.text ? (part.link === SITE ? part.link : `${part.text}: ${part.link}`) : part)).join("")).join("\n").trim(),
+    copy(target, rows.map((row) => row.map((part) => (part.text ? (part.site ? part.link : `${part.text}: ${part.link}`) : part)).join("")).join("\n").trim(),
       rows.map((row) => `<div>${row.map((part) => (part.text ? `<a href="${escape(part.link)}">${escape(part.text)}</a>` : escape(part))).join("") || "<br>"}</div>`).join(""));
   };
 
@@ -250,11 +259,12 @@
     const need = file && (await ask("asks", { file }));
     $("#bring").hidden = true;
     $("#ask").hidden = need !== "password";
+    $("#shut-open").hidden = need !== "password" || !one() || (await keep.state()) !== "shut";
     $("#copy-link").hidden = need !== "key" || !link;
     $("#locked").textContent = title ?? say("readTitle");
     $("#question").textContent = need === "password" ? (one() ? say("askFrom", name(one())) : say("ask")) : need === "key" ? say("needsApp") : say("damaged");
     if (need !== "password") return;
-    const kept = one() && (await load())[one()]?.password;
+    const kept = one() && (await keep.all())[one()]?.password;
     if (kept && (await tryOpen(kept, true))) return;
     $("#typed").focus();
   }
@@ -280,9 +290,10 @@
     $("#plain").hidden = $("#copy-plain").hidden = !!file;
     $("#save").hidden = !file;
     if (file) { $("#save").href = URL.createObjectURL(opened); $("#save").download = file; $("#save").textContent = say("save", name(file)); } else { $("#plain").textContent = await opened.text(); $("#plain").focus(); }
-    $("#keep-read").hidden = known || practice || !one();
+    const state = await keep.state();
+    $("#keep-read").hidden = known || practice || !one() || state === "off" || state === "first";
     if (one()) $("#keep-read b").textContent = say("keepFrom", name(one()));
-    $("#keep-read input").onchange = ({ target }) => remember(one(), target.checked ? { password } : undefined);
+    $("#keep-read input").onchange = ({ target }) => keep.set(one(), target.checked ? { password } : undefined);
     idle();
   }
   $("#open").onsubmit = async (event) => {

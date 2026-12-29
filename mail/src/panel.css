@@ -37,6 +37,9 @@ input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; } 
 #files span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #files small { color: var(--soft); white-space: nowrap; }
 #files button { width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; } #files button:hover { background: #fff; }
 #known { padding: 10px 16px; border-radius: 18px; background: var(--mint); color: #0d4a26; font-size: 14px; }
+#company { margin-top: -8px; text-align: center; font-size: 14px; color: #0d4a26; }
+.shut { padding: 10px 16px; border-radius: 18px; background: var(--mist); font-size: 14px; } .shut div { display: flex; gap: 8px; margin: 10px 0 4px; } .shut input { flex: 1; min-width: 0; }
+#keep-first { justify-self: center; font-size: 14px; }
 details { font-size: 14px; } summary { cursor: pointer; color: var(--soft); padding: 2px 4px; border-radius: 8px; width: fit-content; margin: 0 auto; } summary:hover { color: var(--ink); }
 details label { display: block; margin: 8px 2px 6px; color: var(--soft); } details p { margin: 6px 2px 0; color: var(--leaf); } .bad { color: var(--bad); }
 

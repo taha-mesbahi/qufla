@@ -372,6 +372,84 @@
    ],
    "drop": "Écris une note secrète, ou dépose un fichier sur l’étoile.",
    "stays": ""
+  },
+  {
+   "id": "companies",
+   "slug": "chiffrer-mails-entreprise",
+   "shot": "encrypted-email-company",
+   "tool": false,
+   "title": "Chiffrer les mails en entreprise : NIS 2, ISO 27001 | Qufla",
+   "description": "Chiffrement gratuit des mails d’une équipe, dans Gmail et Outlook, avec une clé pour l’entreprise. Son apport pour NIS 2, ISO 27001, SOC 2 et le RGPD.",
+   "h1": "Chiffrer les mails en entreprise",
+   "teaser": "Une clé pour l’entreprise, des règles pour l’équipe, et son apport pour NIS 2, ISO 27001 et SOC 2.",
+   "lead": "Ton équipe verrouille un mail dans Gmail ou Outlook. Tes clients l’ouvrent avec un mot de passe, sans rien installer. L’entreprise garde une clé.",
+   "alt": "La fenêtre de Qufla sur l’ordinateur d’une entreprise. Elle dit que Example SA peut aussi ouvrir ce message.",
+   "cta": [
+    "Lire le guide d’installation (en anglais)",
+    "https://github.com/taha-mesbahi/qufla/blob/main/docs/COMPANIES.md"
+   ],
+   "sections": [
+    {
+     "h2": "Le trajet d’un mail verrouillé",
+     "blocks": [
+      {
+       "ol": [
+        "La personne clique sur l’étoile dans le coin du mail, écrit dans la fenêtre de Qufla et ajoute ses fichiers.",
+        "Qufla verrouille tout sur l’ordinateur. La messagerie ne reçoit que la version verrouillée.",
+        "Le client clique sur le lien, tape le mot de passe donné par téléphone et lit dans son navigateur."
+       ]
+      },
+      "Aucun serveur au milieu, aucun compte à gérer. L’extension est gratuite, quel que soit le nombre de personnes."
+     ]
+    },
+    {
+     "h2": "Ce qu’un administrateur peut régler",
+     "blocks": [
+      "Cinq règles, envoyées à chaque ordinateur avec les stratégies de navigateur que tu utilises déjà :",
+      {
+       "ul": [
+        "**Une clé pour l’entreprise.** Elle ouvre tous les messages, même après un départ. La personne qui écrit et celle qui reçoit en sont toutes les deux averties.",
+        "**Ta propre page de lecture.** Les liens mènent à ton adresse au lieu de la nôtre. Une adresse connue ressemble moins à du hameçonnage.",
+        "**Les mots de passe enregistrés :** autorisés, autorisés seulement derrière un mot de passe personnel, ou interdits.",
+        "**La longueur des mots de passe,** de six à douze mots, et le nom de ton entreprise."
+       ]
+      },
+      "Une règle qui contient une erreur bloque tous les messages jusqu’à sa correction. Ainsi, aucune copie pour l’entreprise ne manque en silence."
+     ]
+    },
+    {
+     "h2": "Est-ce conforme à NIS 2, ISO 27001 ou SOC 2 ?",
+     "blocks": [
+      "Aucun logiciel ne l’est à lui seul. ISO 27001 certifie la façon dont une organisation gère sa sécurité, SOC 2 est le rapport d’un auditeur sur une société de services, et NIS 2 est une loi pour les organisations. Qufla n’a aucun certificat. C’est une mesure que tu peux inscrire dans ton dossier :",
+      {
+       "ul": [
+        "**NIS 2,** article 21 : politiques sur la cryptographie et, s’il y a lieu, sur le chiffrement.",
+        "**ISO 27001,** annexe A : transfert des informations (5.14) et utilisation de la cryptographie (8.24).",
+        "**SOC 2,** critères CC6.1 et CC6.7 : protéger les données stockées et en chemin.",
+        "**RGPD,** article 32. La CNIL demande aussi de [chiffrer les pièces jointes sensibles](https://www.cnil.fr/fr/securite-securiser-les-echanges-avec-lexterieur) et d’envoyer le mot de passe par un autre moyen. C’est ainsi que Qufla fonctionne."
+       ]
+      },
+      "La politique, la formation et les preuves restent ton travail."
+     ]
+    },
+    {
+     "h2": "À savoir avant de choisir",
+     "blocks": [
+      {
+       "ul": [
+        "Aucun expert extérieur n’a encore relu le code, et une seule personne s’en occupe, sans contrat de service.",
+        "Il n’est ni validé FIPS 140-3, ni qualifié par l’ANSSI. Si un contrat le demande, prends autre chose.",
+        "Ton antivirus et tes filtres contre les fuites ne peuvent pas lire un mail verrouillé.",
+        "Il n’oblige personne, et il ne prouve pas qui a écrit.",
+        "L’objet, les adresses et la date restent visibles."
+       ]
+      },
+      "[Le guide complet](https://github.com/taha-mesbahi/qufla/blob/main/docs/COMPANIES.md), en anglais, contient l’installation, le tableau de chaque norme et des réponses pour un questionnaire de sécurité. Tu peux aussi [essayer l’extension]({mail}) d’abord."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
   }
  ],
  "updated": "Mis à jour le {date}",

@@ -56,7 +56,8 @@
       { "q": "Which permissions does the extension ask for?", "a": "It can see the pages of Gmail, Outlook and Yahoo Mail, because it draws the star there and puts the locked text in your email. On other sites, it only acts after you click its button." },
       { "q": "What if I forget the password?", "a": "Nobody can recover it. The original is still with you, so lock it again with a new password." },
       { "q": "Could my email look like spam or phishing?", "a": "It might. A link and a password can look suspicious. Tell the person that a locked email is coming, and use an ordinary subject. Some companies block unknown links: send a locked file instead." },
-      { "q": "Has the extension been audited?", "a": "Not yet. It uses age, an open format with a public specification, and its code is public. But no outside expert has reviewed it, so keep that in mind for anything that could put you in danger." }
+      { "q": "Has the extension been audited?", "a": "Not yet. It uses age, an open format with a public specification, and its code is public. But no outside expert has reviewed it, so keep that in mind for anything that could put you in danger." },
+      { "q": "Does Qufla meet ISO 27001, SOC 2 or NIS 2?", "a": "No program does on its own: these texts are about organizations. Qufla has no certificate. It is a measure that a company can add to its file: encryption before the mail service, a key for the company, and rules set by an administrator. The guide for companies on GitHub has the details and the limits." }
     ]
   },
   "get": {

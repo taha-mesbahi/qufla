@@ -1,0 +1,16 @@
+{
+  "ExtensionSettings": {
+    "EXTENSION_ID": { "installation_mode": "force_installed", "update_url": "https://clients2.google.com/service/update2/crx" }
+  },
+  "3rdparty": {
+    "extensions": {
+      "EXTENSION_ID": {
+        "companyName": "Example SA",
+        "companyLock": "https://taha-mesbahi.github.io/qufla/#age1pq1...",
+        "readerUrl": "https://mail.example.com/",
+        "passwordWords": 6,
+        "rememberPeople": "protected"
+      }
+    }
+  }
+}

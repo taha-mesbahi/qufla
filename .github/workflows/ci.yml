@@ -58,7 +58,14 @@ jobs:
           node-version: 24
       - name: The email extension, in a real browser
         working-directory: mail
-        run: npm ci && npm audit && npm run build && npx playwright install --with-deps chromium && npm test
+        # The tests give the browser the rules of a company, where an administrator would put them.
+        run: |
+          npm ci && npm audit && (cd ../web && npm ci && npm audit && node reader.mjs)
+          sudo install -d -m 777 /etc/opt/chrome_for_testing/policies/managed /etc/chromium/policies/managed
+          npm run build && npx playwright install --with-deps chromium && npm test
+      - name: Two builds give the same files, to the last bit
+        working-directory: mail
+        run: sha256sum dist/*.zip > first.txt && npm run build && sha256sum -c first.txt
       - name: The checks of the Firefox shop
         working-directory: mail
         run: npm run lint

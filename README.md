@@ -45,6 +45,8 @@ Drop it, choose who can open it, send it any way you like. For a code or a passw
 
 **Encrypt an email in Gmail, Outlook or Yahoo Mail.** A [browser extension](mail/README.md) locks your message and your attachments before your mail service gets them. The other person clicks a link, types the password and reads, with nothing to install. [See how](https://taha-mesbahi.github.io/qufla/encrypt-email/).
 
+**Use it in a company.** An administrator can keep a key that opens every locked email, put the reading page on the address of the company, and forbid saved passwords. [The guide](docs/COMPANIES.md) has the setup, the limits, and what Qufla brings to ISO 27001, SOC 2, NIS 2 and GDPR. It has no certificate of its own.
+
 **Look inside without leaving a copy.** Read a text, see a picture or go through a locked folder. Everything comes from memory: nothing is written to your disk, and it closes after one idle minute. In a large folder, take out the one file you need and leave the others locked.
 
 **Send to people who do not have Qufla.** They drop your file on [the website](https://taha-mesbahi.github.io/qufla/), type the password, and it opens in their browser, on a phone too. The page speaks English, French, Arabic, Spanish, Portuguese, German, Chinese and Japanese.

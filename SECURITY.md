@@ -24,8 +24,11 @@ Someone who has a locked file, all of its copies, and as much time as they want,
 - **What the mail page could still do:** a mail service that turned against its users could draw a copy of the window and hope that you type there. No extension can prevent that. The window from the button of the toolbar, on other websites, is a separate browser window.
 - **The text you typed in the mail itself** was already saved by your mail service. Qufla offers to move it into the lock, and says so.
 - **Passwords** have six random words out of 2,048, 66 bits, behind scrypt with N = 2^18. The website and the app make ten.
-- **Remembered passwords** are in the storage of the extension, in your browser profile, without extra encryption. Whoever uses your computer session can read them.
-- **No connection:** the extension pages run with `connect-src 'none'`, and the script inside the mail page contains no network call.
+- **Remembered passwords** are in the storage of the extension, in your browser profile. Without a password on the list, whoever uses your computer session can read them.
+- **The mail page cannot reach that list.** The script inside the page is refused by the browser when it asks for the storage, so a flaw in the mail page does not give the passwords away. Firefox does not have this rule yet.
+- **A password on that list** changes what your session gives away. The list is then locked for a post-quantum key made for this browser, and that key is locked with your password (scrypt, N = 2^18). Both are ordinary age files. The open key stays in memory only (`storage.session`), and is dropped after 15 minutes without use or when the browser closes. A program that runs as you can still wait until you open the list.
+- **The key of a company.** If an administrator sets one, each message also carries its password locked for that key. The person who writes and the person who receives are both told. [The guide for companies](docs/COMPANIES.md) explains it. A rule with a mistake blocks every message, so that a missing copy is never silent.
+- **No connection, and no text that becomes code:** the extension pages run with `connect-src 'none'`, `script-src 'self'` and Trusted Types. The script inside the mail page contains no network call.
 
 ## The second factor on a Mac
 
@@ -47,6 +50,16 @@ Your own key is sealed the same way.
 - **Deleted temporary files.** On failure, or when you close Qufla during a job, what was already decrypted is deleted, not overwritten. On an SSD, overwriting would prove nothing. Encrypt your disk.
 - **A job that is cut short by force.** If the power goes out or the system kills Qufla, the hidden file `.qufla-….part` stays next to the original. When it was opening a file, that part can be read. Qufla deletes it the next time it starts. To find it, it keeps the address of its unfinished files, and nothing else, in its own folder during each job.
 
+## Checking what you download
+
+- The extension and the reading page for companies are built by GitHub Actions from the public code, then signed: `gh attestation verify qufla-mail-chrome.zip --repo taha-mesbahi/qufla`. The apps have been signed the same way since version 0.2.
+- Two builds of the same code give the same extension, to the last bit. Run `npm ci && npm run build` in `mail/` and compare with [`SHA256SUMS.txt`](https://taha-mesbahi.github.io/qufla/download/SHA256SUMS.txt).
+- [`qufla-mail.cdx.json`](https://taha-mesbahi.github.io/qufla/download/qufla-mail.cdx.json) lists every library inside the extension. Known flaws are searched on each change, and no library may run a script when it is installed.
+
+## Versions
+
+Only the latest version of the app and of the extension gets repairs. One person works on Qufla, without a service contract. The aim is to answer a report within a week, and to say publicly what a flaw allowed once it is repaired.
+
 ## State
 
-Version 0.2. No outside expert has reviewed it. The Secure Enclave part compiles but has not been tried on a real Mac yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/locked.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.
+Version 0.2. No outside expert has reviewed the app or the extension. The Secure Enclave part compiles but has not been tried on a real Mac yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/locked.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.

@@ -372,6 +372,84 @@
    ],
    "drop": "Write a secret note, or drop a file on the star.",
    "stays": ""
+  },
+  {
+   "id": "companies",
+   "slug": "encrypted-email-for-companies",
+   "shot": "encrypted-email-company",
+   "tool": false,
+   "title": "Encrypted email for companies: NIS 2, ISO 27001 | Qufla",
+   "description": "Free email encryption for a team, inside Gmail and Outlook, with a key the company keeps. What it brings to NIS 2, ISO 27001, SOC 2 and GDPR, and its limits.",
+   "h1": "Encrypted email for companies",
+   "teaser": "A key for the company, rules for the team, and what it brings to NIS 2, ISO 27001 and SOC 2.",
+   "lead": "Your team locks an email inside Gmail or Outlook. Your clients open it with a password, and install nothing. The company keeps a key.",
+   "alt": "The window of Qufla on the computer of a company. It says that Example SA can also open this message.",
+   "cta": [
+    "Read the setup guide",
+    "https://github.com/taha-mesbahi/qufla/blob/main/docs/COMPANIES.md"
+   ],
+   "sections": [
+    {
+     "h2": "How a locked email travels",
+     "blocks": [
+      {
+       "ol": [
+        "The person clicks the star in the corner of the email, writes in the window of Qufla and adds files.",
+        "Qufla locks everything on the computer. The mail service only gets the locked version.",
+        "The client clicks the link, types the password given by phone, and reads in a browser."
+       ]
+      },
+      "No server stands in the middle, and there is no account to manage. The extension is free, for any number of people."
+     ]
+    },
+    {
+     "h2": "What an administrator can set",
+     "blocks": [
+      "Five rules, sent to each computer by the browser policies you already use:",
+      {
+       "ul": [
+        "**A key for the company.** It opens every message, even after someone has left. The person who writes and the person who receives are both told.",
+        "**Your own reading page.** Links lead to your address instead of ours. A known address looks less like phishing.",
+        "**Saved passwords:** allowed, allowed only behind a personal password, or forbidden.",
+        "**The length of passwords,** from six to twelve words, and the name of your company."
+       ]
+      },
+      "A rule with a mistake blocks every message until it is repaired. That way, no copy for the company is ever missing in silence."
+     ]
+    },
+    {
+     "h2": "Does it meet NIS 2, ISO 27001 or SOC 2?",
+     "blocks": [
+      "No program does on its own. ISO 27001 certifies the way an organization manages its security, SOC 2 is an auditor’s report on a service company, and NIS 2 is a law for organizations. Qufla has no certificate. It is a measure that you can write in your file:",
+      {
+       "ul": [
+        "**NIS 2,** article 21: policies on cryptography and, where appropriate, encryption.",
+        "**ISO 27001,** Annex A: sending information (5.14) and use of cryptography (8.24).",
+        "**SOC 2,** criteria CC6.1 and CC6.7: protecting data at rest and on the way.",
+        "**GDPR,** article 32. The French authority also [asks to encrypt sensitive attachments](https://www.cnil.fr/fr/securite-securiser-les-echanges-avec-lexterieur) and to send the password another way. Qufla works like this."
+       ]
+      },
+      "Your policy, your training and your evidence stay your work."
+     ]
+    },
+    {
+     "h2": "What to know before you choose it",
+     "blocks": [
+      {
+       "ul": [
+        "No outside expert has reviewed the code yet, and one person maintains it, without a service contract.",
+        "It is not validated under FIPS 140-3 and not qualified by the ANSSI. If a contract asks for one of these, use something else.",
+        "Your antivirus and data loss filters cannot read a locked email.",
+        "It does not force anyone, and it does not prove who wrote.",
+        "The subject, the addresses and the date stay visible."
+       ]
+      },
+      "[The full guide](https://github.com/taha-mesbahi/qufla/blob/main/docs/COMPANIES.md) has the setup, the table for each standard, and answers for a security questionnaire. You can also [try the extension]({mail}) first."
+     ]
+    }
+   ],
+   "drop": "",
+   "stays": ""
   }
  ],
  "updated": "Updated on {date}",

@@ -1,5 +1,6 @@
 target/
 web/dist/
+web/dist-reader/
 mail/dist/
 node_modules/
 build-mac.log

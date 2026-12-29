@@ -2,7 +2,7 @@
 import { AUTHOR, RELEASE, SITE, esc, foot, head, home, play, shot, top } from "./parts.mjs";
 
 /** The day a guide first appeared, when it is not the first day of the site. */
-const FIRST = { confidential: "2026-12-29", secret: "2026-12-29" };
+const FIRST = { confidential: "2026-12-29", secret: "2026-12-29", companies: "2026-12-29" };
 
 export const where = (code, guide) => `${home(code)}${guide.slug}/`;
 
@@ -33,8 +33,8 @@ ${top({ code, t, all, versions, base, tag, here: base + home(code) })}
     <div class="say">
       <h1>${esc(guide.h1)}</h1>
       <p class="lead">${esc(guide.lead)}</p>
-${guide.tool ? "" : `      <p class="acts"><a class="button big" id="cta" href="${RELEASE}">${esc(book.download)}</a></p>\n`}    </div>
-    ${guide.tool ? play(t, { drop: guide.drop, stays: guide.stays || t.hero.stays, only: guide.id === "open" ? book.not : "" }) : shot(base, guide.shot, t.how.steps[guide.shot === "password-and-hint" ? 1 : 2].alt, true)}
+${guide.tool ? "" : `      <p class="acts">${guide.cta ? `<a class="button big" href="${guide.cta[1]}">${esc(guide.cta[0])}</a><a class="button big soft" href="${at("mail")}">${esc(mail.h1)}</a>` : `<a class="button big" id="cta" href="${RELEASE}">${esc(book.download)}</a>`}</p>\n`}    </div>
+    ${guide.tool ? play(t, { drop: guide.drop, stays: guide.stays || t.hero.stays, only: guide.id === "open" ? book.not : "" }) : shot(base, guide.shot, guide.alt ?? t.how.steps[guide.shot === "password-and-hint" ? 1 : 2].alt, true)}
   </div>
 ${guide.sections.map((s) => `  <section>\n    <h2>${esc(s.h2)}</h2>\n    <div>${s.blocks.map(block).join("")}</div>\n  </section>`).join("\n")}
   <p class="quiet signed">${esc(book.updated).replace("{date}", `<time datetime="${checked}">${day}</time>`)}</p>

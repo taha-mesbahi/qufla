@@ -11,11 +11,31 @@
 <body>
 <main>
   <h1 data-text="people"></h1>
-  <p data-text="peopleNote"></p>
+  <p id="note"></p>
+  <form id="open" hidden><label for="typed" data-text="vaultPassword"></label><div><input id="typed" type="password" autocomplete="off"><button class="main" data-text="unlock"></button></div><p class="wrong" role="alert"></p></form>
   <ul id="list"></ul>
   <p class="none" id="none" data-text="peopleNone" hidden></p>
   <button class="soft" id="all" type="button" data-text="forgetAll" hidden></button>
+
+  <section id="guard" hidden>
+    <h2 data-text="guardTitle"></h2>
+    <p data-text="guardNote"></p>
+    <form id="protect"><label for="new" data-text="guardNew" data-with="10"></label><input id="new" type="password" autocomplete="new-password"><label for="again" data-text="guardAgain"></label><input id="again" type="password" autocomplete="new-password"><button class="main" data-text="guardDo"></button><p class="wrong" role="alert"></p></form>
+  </section>
+  <section id="guarded" hidden>
+    <h2 data-text="guardedTitle"></h2>
+    <p data-text="guardedNote"></p>
+    <div class="acts"><button class="soft" id="shut" type="button" data-text="lockNow"></button><button class="link" id="free" type="button" data-text="guardStop"></button></div>
+  </section>
+
+  <section id="rules" hidden>
+    <h2 data-text="rules"></h2>
+    <p data-text="rulesNote"></p>
+    <p class="wrong" id="mistake" role="alert"></p>
+    <ul id="set"></ul>
+  </section>
 </main>
+<script src="ask.js"></script>
 <script src="people.js"></script>
 </body>
 </html>

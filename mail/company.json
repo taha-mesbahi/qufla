@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "object",
+  "properties": {
+    "companyName": {
+      "title": "Name of the company",
+      "description": "Shown to the people who write, and to the people who receive a message that the company can also open.",
+      "type": "string"
+    },
+    "companyLock": {
+      "title": "Lock of the company",
+      "description": "The link that \"qufla key\" prints. Every message and file can then also be opened with the key of the company. Needs companyName.",
+      "type": "string"
+    },
+    "readerUrl": {
+      "title": "Address of your own reading page",
+      "description": "An https address where the company publishes qufla-reader.zip. Locked links then lead there instead of taha-mesbahi.github.io/qufla.",
+      "type": "string"
+    },
+    "passwordWords": {
+      "title": "Number of words in a new password",
+      "description": "From 6 (66 bits) to 12 (132 bits).",
+      "type": "integer"
+    },
+    "rememberPeople": {
+      "title": "Remembered people",
+      "description": "yes: people may keep passwords in their browser. protected: only behind a password of their own. no: nothing is kept, and what was kept is deleted.",
+      "type": "string",
+      "enum": ["yes", "protected", "no"]
+    }
+  }
+}

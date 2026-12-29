@@ -1,6 +1,7 @@
 // Uses the built extension in a real browser, on pages that look like the mail services and spy on everything they can.
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { accessSync, constants, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -70,7 +71,7 @@ for (const [name, at, attaches] of [["Gmail", "https://mail.google.com/mail/u/0/
     await panel.locator("#text").pressSequentially(SECRET);
     const contents = Buffer.from("the contents of the contract ".repeat(9000));
     await panel.locator("#add").setInputFiles({ name: "contract.pdf", mimeType: "application/pdf", buffer: contents });
-    await panel.locator("#write .main").click();
+    await panel.locator("#lock").click();
     await panel.locator("#done").waitFor({ timeout: 30_000 });
     const password = await panel.locator("#password").innerText();
     assert.match(password, /^([a-z]+-){5}[a-z]+$/);
@@ -103,7 +104,7 @@ test("a remembered person needs no new password, and reads by one click", async 
   await clickStar(page);
   let panel = await panelOf(page);
   await panel.locator("#text").fill("first");
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor();
   const password = await panel.locator("#password").innerText();
   await panel.locator("#keep").check();
@@ -116,7 +117,7 @@ test("a remembered person needs no new password, and reads by one click", async 
   panel = await panelOf(page);
   await panel.locator("#known").waitFor();
   await panel.locator("#text").fill("second");
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor();
   assert.equal(await panel.locator("#secret").isVisible(), false);
   const link = (await mail(page)).links.find((link) => link.includes("#note="));
@@ -184,7 +185,7 @@ test("text that was already typed moves into the lock, and the signature stays",
   await panel.locator("#draft").click();
   assert.equal(await panel.locator("#text").inputValue(), "Typed in Gmail first.");
   assert.match(await panel.locator("#safe").innerText(), /already saved/);
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor();
   const { text } = await mail(page);
   assert.ok(!text.includes("Typed in Gmail first."), text);
@@ -200,7 +201,7 @@ test("the plain text mode of Gmail keeps the address of the link", async () => {
   await clickStar(page);
   const panel = await panelOf(page);
   await panel.locator("#text").fill("plain");
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor();
   const { text } = await mail(page), password = await panel.locator("#password").innerText();
   assert.equal(await (await open(await findNote(text), password)).text(), "plain");
@@ -221,7 +222,7 @@ test("a lock of the Qufla app needs no password, and only its key opens the mail
   await panel.locator("#check:not(.bad)").waitFor();
   assert.match(await panel.locator("#check").innerText(), /(\w+ ){5}\w+$/);
   await panel.locator("#text").fill("for one key");
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor({ timeout: 20_000 });
   assert.equal(await panel.locator("#secret").isVisible(), false);
   const note = await findNote((await mail(page)).links.find((link) => link.includes("#note=")));
@@ -244,7 +245,7 @@ test("several files and a long text", async () => {
   await panel.locator("#add").setInputFiles([{ name: "é.txt", mimeType: "text/plain", buffer: Buffer.from("one") }, { name: "é.txt", mimeType: "text/plain", buffer: Buffer.from("two") }]);
   assert.deepEqual(await panel.locator("#files span").allInnerTexts(), ["é.txt", "é.txt"]);
   assert.ok((await panel.locator("#files li").nth(1).boundingBox()).height > 20);
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor({ timeout: 30_000 });
   const password = await panel.locator("#password").innerText(), file = new Blob([Uint8Array.from(await page.evaluate(() => window.gotFile))]);
   const zip = join(dir, "all.zip");
@@ -290,16 +291,21 @@ test("on any other mail site, the button of the toolbar opens a small window tha
   let small = await ask("https://webmail.example.org/*");
   assert.match(await small.locator("#who").innerText(), /nadia@example\.com/);
   await small.locator("#text").fill("from a window");
-  await small.locator("#write .main").click();
+  await small.locator("#lock").click();
   await small.locator("#done").waitFor({ timeout: 20_000 });
   const password = await small.locator("#password").innerText(), link = (await mail(page)).links.find((link) => link.includes("#note="));
   assert.equal(await (await open(await findNote(link), password)).text(), "from a window");
   await small.close();
 
+  // The script inside a mail page cannot read what is remembered.
+  await other.store({ people: { "nadia@example.com": { password: "old-words-of-nadia", since: "2026-12-01" } } });
+  const [{ result }] = await other.worker.evaluate(async () => { const [tab] = await chrome.tabs.query({ url: "https://webmail.example.org/*" }); return chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => chrome.storage.local.get().then((all) => JSON.stringify(all), () => "refused") }); });
+  assert.equal(result, "refused");
+
   // Without any mail to fill, the message is copied by hand.
   small = await ask("");
   await small.locator("#text").fill("for a chat");
-  await small.locator("#write .main").click();
+  await small.locator("#lock").click();
   await small.locator("#copy-mail").click({ timeout: 20_000 });
   await small.locator("#copy-mail", { hasText: "Copied" }).waitFor();
   assert.deepEqual(other.errors, []);
@@ -312,7 +318,7 @@ test("the guide: a practice mail is locked, sent to nobody, and opened", async (
   await page.locator("#start").click();
   await page.locator("#star").click();
   const panel = await panelOf(page);
-  await panel.locator("#write .main").click();
+  await panel.locator("#lock").click();
   await panel.locator("#done").waitFor({ timeout: 20_000 });
   await panel.locator("#finish").evaluate((button) => setTimeout(() => button.click(), 20));
   assert.match(await page.locator("#letter").innerText(), /locked/);
@@ -330,4 +336,204 @@ test("the pages of the extension cannot reach any server", async () => {
   await page.goto(`chrome-extension://${one.id}/panel.html#open=`);
   assert.equal(await page.evaluate(() => fetch("https://taha-mesbahi.github.io/").then(() => "sent", () => "refused")), "refused");
   await page.close();
+});
+
+// ---- Remembered people behind a password
+
+test("the list of people behind a password: unreadable on the disk, shut after a rest, and still able to learn", async () => {
+  const own = await launch(), dump = async () => JSON.stringify(await own.kept());
+  await own.store({ told: true, people: { "nadia@example.com": { password: "old-words-of-nadia", since: "2026-12-01" } } });
+  const list = await own.context.newPage();
+  await list.goto(`chrome-extension://${own.id}/people.html`);
+  await list.locator("#list li").waitFor();
+  const protect = async (one, two = one) => { await list.locator("#new").fill(one); await list.locator("#again").fill(two); await list.locator("#protect .main").click(); };
+  for (const [one, two] of [["short"], ["1234567890123"], ["aaaaaaaaaaaa"], ["four words are fine", "four words are fime"]]) { await protect(one, two); await list.locator("#protect .wrong:not(:empty)").waitFor(); assert.ok((await own.kept()).people, "nothing changes"); }
+  await protect("four words are fine");
+  await list.locator("#guarded").waitFor({ timeout: 20_000 });
+  assert.ok(!/nadia|old-words/.test(await dump()), "no name and no password is left on the disk");
+  assert.equal(await list.locator("#list li").count(), 1);
+  assert.equal((await own.kept()).people, undefined);
+
+  // Shut: the panel says so, does not know Nadia, and remembers someone new without being opened.
+  await list.locator("#shut").click();
+  await list.locator("#open").waitFor();
+  assert.equal(await list.locator("#list li").count(), 0);
+  const page = await own.context.newPage();
+  await page.goto("https://mail.google.com/");
+  await page.waitForTimeout(700);
+  await clickStar(page);
+  let panel = await panelOf(page);
+  await panel.locator("#shut-write").waitFor();
+  assert.equal(await panel.locator("#known").isVisible(), false);
+  await panel.locator("#text").fill("while it is shut");
+  await panel.locator("#lock").click();
+  await panel.locator("#done").waitFor({ timeout: 20_000 });
+  const fresh = await panel.locator("#password").innerText();
+  await panel.locator("#keep").check();
+  await page.waitForTimeout(300);
+  assert.ok(!(await dump()).includes(fresh));
+  await panel.locator("#finish").evaluate((button) => setTimeout(() => button.click(), 20));
+
+  // A wrong password opens nothing, the right one shows what was learned in between.
+  await page.reload();
+  await page.waitForTimeout(700);
+  await clickStar(page);
+  panel = await panelOf(page);
+  await panel.locator("#shut-write .link").click();
+  await panel.locator("#shut-write input").fill("four words are fime");
+  await panel.locator("#shut-write input").press("Enter");
+  await panel.locator("#wrong", { hasText: "Wrong password" }).waitFor({ timeout: 20_000 });
+  await panel.locator("#shut-write input").fill("four words are fine");
+  await panel.locator("#shut-write .soft").click();
+  await panel.locator("#known").waitFor({ timeout: 20_000 });
+  await panel.locator("#text").fill("with the new words");
+  await panel.locator("#lock").click();
+  await panel.locator("#done").waitFor({ timeout: 20_000 });
+  assert.equal(await (await open(await findNote((await mail(page)).links.find((link) => link.includes("#note="))), fresh)).text(), "with the new words");
+  await page.close();
+
+  // After a rest of 15 minutes it is shut again, by itself.
+  await list.reload();
+  await list.locator("#guarded").waitFor();
+  await own.worker.evaluate(async () => { const { open } = await chrome.storage.session.get("open"); await chrome.storage.session.set({ open: { ...open, until: Date.now() - 1 } }); });
+  await list.locator("#open").waitFor({ timeout: 10_000 });
+  assert.deepEqual(await own.worker.evaluate(() => chrome.storage.session.get()), {});
+  await list.locator("#typed").fill("four words are fine");
+  await list.locator("#open .main").click();
+  await list.locator("#free").click({ timeout: 20_000 });
+  await list.locator("#guard").waitFor();
+  assert.equal((await own.kept()).people["nadia@example.com"].password, fresh);
+  assert.deepEqual(own.errors, []);
+  await own.done();
+});
+
+// ---- The rules of a company, given to the browser the way an administrator does
+
+const FOLDERS = ["/etc/opt/chrome_for_testing/policies/managed", "/etc/chromium/policies/managed", "/etc/opt/chrome/policies/managed"];
+/** Chrome makes the name of an extension that is loaded by hand from its folder. */
+const nameOf = (path) => [...createHash("sha256").update(path).digest("hex").slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
+async function managed(rules) {
+  const path = mkdtempSync(join(dir, "company-"));
+  cpSync(join(here, "../dist/chrome"), path, { recursive: true });
+  const files = [];
+  for (const folder of FOLDERS) try { mkdirSync(folder, { recursive: true }); const file = join(folder, "qufla-test.json"); writeFileSync(file, JSON.stringify({ "3rdparty": { extensions: { [nameOf(path)]: rules } } })); files.push(file); } catch {}
+  const own = await launch(path);
+  await own.worker.evaluate(async () => { for (let i = 0; i < 50 && !Object.keys(await chrome.storage.managed.get()).length; i++) await new Promise((done) => setTimeout(done, 100)); });
+  return { ...own, seen: await own.worker.evaluate(() => chrome.storage.managed.get()), done: async () => { await own.done(); for (const file of files) rmSync(file, { force: true }); } };
+}
+const ruled = { skip: FOLDERS.some((folder) => { try { mkdirSync(folder, { recursive: true }); accessSync(folder, constants.W_OK); return true; } catch { return false; } }) || process.env.CI ? false : "needs the right to write the rules of the browser" };
+
+test("a company can open every message, says so, and uses its own page", ruled, async () => {
+  const identity = await generateHybridIdentity(), companyLock = `${SITE}#${await identityToRecipient(identity)}`, readerUrl = "https://open.example.com/mail/";
+  const own = await managed({ companyName: "Example SA", companyLock, readerUrl, passwordWords: 8, rememberPeople: "protected" });
+  assert.equal(own.seen.companyName, "Example SA");
+  await own.store({ told: true });
+  const read = async (link) => { const decrypter = new Decrypter(); decrypter.addIdentity(identity); return decrypter.decrypt(new Uint8Array(await (await findNote(link)).arrayBuffer()), "text"); };
+
+  const page = await own.context.newPage();
+  await page.goto("https://outlook.live.com/");
+  await page.waitForTimeout(700);
+  await clickStar(page);
+  let panel = await panelOf(page);
+  await panel.locator("#company", { hasText: "Example SA" }).waitFor();
+  await panel.locator("#text").fill("for the archive too");
+  await panel.locator("#lock").click();
+  await panel.locator("#done").waitFor({ timeout: 20_000 });
+  const password = await panel.locator("#password").innerText(), { text, links } = await mail(page), [note, spare] = links.filter((link) => link.includes("#note="));
+  assert.match(password, /^([a-z]+-){7}[a-z]+$/);
+  assert.ok(note.startsWith(`${readerUrl}#note=`) && spare.startsWith(`${readerUrl}#note=`), links.join("\n"));
+  assert.ok(text.includes("Example SA can also open this message") && text.includes("open.example.com/mail"), text);
+  assert.ok(!text.includes("github.io"), text);
+  assert.equal(await (await open(await findNote(note), password)).text(), "for the archive too");
+  const recovered = await read(spare);
+  assert.ok(recovered.includes("nadia@example.com") && recovered.endsWith(password), recovered);
+  assert.equal(await asks(await findNote(spare)), "key");
+  // Nobody is remembered before the list has a password.
+  assert.equal(await panel.locator("#keep-line").isVisible(), false);
+  assert.equal(await panel.locator("#keep-first").isVisible(), true);
+  await page.close();
+
+  // For someone with a lock, the company is a second lock on the same message and on the same file.
+  const other = await generateHybridIdentity(), next = await own.context.newPage();
+  await next.goto("https://mail.google.com/");
+  await next.waitForTimeout(700);
+  await clickStar(next);
+  panel = await panelOf(next);
+  await panel.locator("#other summary").click();
+  await panel.locator("#theirs").fill(await identityToRecipient(other));
+  await panel.locator("#check:not(.bad)").waitFor();
+  await panel.locator("#text").fill("two locks");
+  await panel.locator("#add").setInputFiles({ name: "plan.txt", mimeType: "text/plain", buffer: Buffer.from("the plan") });
+  await panel.locator("#lock").click();
+  await panel.locator("#done").waitFor({ timeout: 20_000 });
+  const all = (await mail(next)).links.filter((link) => link.includes("#note=")), file = Uint8Array.from(await next.evaluate(() => window.gotFile));
+  assert.equal(all.length, 2);
+  assert.equal(await read(all[1]), "two locks");
+  { const decrypter = new Decrypter(); decrypter.addIdentity(other); assert.equal(await decrypter.decrypt(new Uint8Array(await (await findNote(all[0])).arrayBuffer()), "text"), "two locks"); }
+  for (const key of [identity, other]) { const decrypter = new Decrypter(); decrypter.addIdentity(key); assert.equal(await decrypter.decrypt(file, "text"), "the plan"); }
+
+  // The links of the company get the button too, and the rules can be read.
+  const answer = await lockNote("an answer", { password }, readerUrl);
+  await panel.locator("#finish").evaluate((button) => setTimeout(() => button.click(), 20));
+  await next.evaluate((link) => { document.querySelector(".M9").remove(); document.getElementById("received").append(Object.assign(document.createElement("a"), { id: "link", href: link, textContent: "Open" })); }, answer);
+  await next.waitForFunction(() => document.getElementById("link").nextElementSibling);
+  const rules = await own.context.newPage();
+  await rules.goto(`chrome-extension://${own.id}/people.html`);
+  await rules.locator("#set li").first().waitFor();
+  assert.match(await rules.locator("#rules").innerText(), /Example SA[\s\S]*(\w+ ){5}\w+[\s\S]*open\.example\.com[\s\S]*8[\s\S]*Only behind a password/);
+  assert.deepEqual(own.errors, []);
+  await own.done();
+});
+
+test("a rule with a mistake stops everything, and a company can forbid any memory", ruled, async () => {
+  const own = await managed({ companyName: "Example SA", companyLock: `${SITE}#age1pq1notalock`, rememberPeople: "no" });
+  await own.store({ told: true, people: { "nadia@example.com": { password: "old-words-of-nadia", since: "2026-12-01" } } });
+  const page = await own.context.newPage();
+  await page.goto("https://mail.google.com/");
+  await page.waitForTimeout(700);
+  await clickStar(page);
+  const panel = await panelOf(page);
+  assert.equal(await panel.locator("#known").isVisible(), false);
+  await panel.locator("#text").fill("nothing leaves");
+  await panel.locator("#lock").click();
+  await panel.locator("#wrong", { hasText: "companyLock" }).waitFor();
+  assert.ok(!(await mail(page)).text.includes("locked"));
+  assert.deepEqual(own.errors, []);
+  await own.done();
+});
+
+test("no text can become a script in the pages of the extension", async () => {
+  const page = await one.context.newPage();
+  await page.goto(`chrome-extension://${one.id}/people.html`);
+  assert.deepEqual(await page.evaluate(() => {
+    const tries = { html: () => { document.body.innerHTML = "<b>x</b>"; }, worker: () => new Worker("content.js"), policy: () => trustedTypes.createPolicy("other", { createHTML: (x) => x }), again: () => trustedTypes.createPolicy("qufla", { createScriptURL: (x) => x }) };
+    return Object.entries(tries).filter(([, act]) => { try { act(); return true; } catch { return false; } }).map(([name]) => name);
+  }), []);
+  await page.close();
+});
+
+test("the page that a company puts on its own address opens the links, in the language of the reader, and sends nothing", { skip: existsSync(join(here, "../../web/dist-reader")) || process.env.CI ? false : "node reader.mjs in web/ makes it" }, async () => {
+  const site = "https://open.example.com/mail/", link = await lockNote(SECRET, { password: "right-one" }, site);
+  const browser = await chromium.launch({ headless: true, channel: process.env.CHROME ? undefined : "chromium", executablePath: process.env.CHROME });
+  const page = await (await browser.newContext({ locale: "fr-FR" })).newPage(), asked = [], errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (line) => { if (line.type() === "error") errors.push(line.text()); });
+  await page.route("**/*", (route) => {
+    const { origin, pathname } = new URL(route.request().url());
+    asked.push(route.request().url());
+    if (origin !== "https://open.example.com") return route.abort();
+    const file = pathname.slice("/mail/".length), type = { js: "text/javascript", css: "text/css", png: "image/png", woff2: "font/woff2" }[file.split(".").at(-1)] ?? "text/html";
+    return route.fulfill({ contentType: type, body: readFileSync(join(here, "../../web/dist-reader", file.endsWith("/") || !file ? `${file}index.html` : file)) });
+  });
+  await page.goto(link);
+  await page.waitForURL(`${site}fr/#note=*`);
+  await page.locator("#typed").fill("wrong-one");
+  await page.locator("#opening button").click();
+  await page.locator("#wrong:not(:empty)").waitFor({ timeout: 20_000 });
+  await page.locator("#typed").fill("right-one");
+  await page.locator("#opening button").click();
+  await page.locator("#read", { hasText: SECRET }).waitFor({ timeout: 20_000 });
+  assert.ok(asked.every((url) => url.startsWith(site) && !url.includes("note=")), asked.join("\n"));
+  assert.deepEqual(errors, []);
+  await browser.close();
 });

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The settings of the domain com.google.Chrome.extensions.EXTENSION_ID, for the custom settings payload of your device management. -->
+<plist version="1.0">
+<dict>
+  <key>companyName</key><string>Example SA</string>
+  <key>companyLock</key><string>https://taha-mesbahi.github.io/qufla/#age1pq1...</string>
+  <key>readerUrl</key><string>https://mail.example.com/</string>
+  <key>passwordWords</key><integer>6</integer>
+  <key>rememberPeople</key><string>protected</string>
+</dict>
+</plist>

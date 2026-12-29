@@ -50,7 +50,7 @@ Single purpose
 Encrypts an email and its attachments before they are put in the webmail, and opens the encrypted emails that arrive.
 
 Why "storage"
-Keeps, on this computer only, the passwords or locks of the people that the user chose to remember.
+Keeps, on this computer only, the passwords or locks of the people that the user chose to remember. Also reads the rules that the administrator of a company may set (managed storage).
 
 Why "activeTab" and "scripting"
 On webmail sites other than Gmail, Outlook and Yahoo Mail, the extension finds the message being written and puts the encrypted text in it, only after the user clicks the button of the extension.

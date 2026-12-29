@@ -1,0 +1,15 @@
+{
+  "policies": {
+    "3rdparty": {
+      "Extensions": {
+        "mail@qufla.taha-mesbahi.github.io": {
+          "companyName": "Example SA",
+          "companyLock": "https://taha-mesbahi.github.io/qufla/#age1pq1...",
+          "readerUrl": "https://mail.example.com/",
+          "passwordWords": 6,
+          "rememberPeople": "protected"
+        }
+      }
+    }
+  }
+}

@@ -41,9 +41,10 @@ const counted = (stream, size, tell) => {
 };
 const blob = (stream, type) => new Response(stream, { headers: { "Content-Type": type } }).blob();
 
-function encrypterFor({ lock, password }) {
+/** `also` is a second lock whose owner can open it too. The age format allows it next to another lock, never next to a password. */
+function encrypterFor({ lock, also, password }) {
   const encrypter = new Encrypter();
-  if (lock) encrypter.addRecipient(lock);
+  if (lock) for (const one of new Set([lock, also])) one && encrypter.addRecipient(one);
   else {
     encrypter.setPassphrase(password);
     encrypter.setScryptWorkFactor(WORK);
@@ -81,9 +82,9 @@ const NOTE = "#note=";
 const LONGEST = 4000;
 
 /** Locks a short text for `{ lock }` or with `{ password }`, into a link that holds all of it. Returns nothing if the link would be too long. */
-export async function lockNote(text, whom) {
+export async function lockNote(text, whom, site = SITE) {
   const bytes = await encrypterFor(whom).encrypt(text);
-  const link = SITE + NOTE + btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  const link = site + NOTE + btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
   return link.length > LONGEST ? undefined : link;
 }
 

@@ -45,13 +45,6 @@
 
   // ---- Nadia reads it, with nothing but a browser
 
-  let worker, count = 0;
-  const ask = (job, args) => new Promise((yes, no) => {
-    worker ??= new Worker("worker.js");
-    const id = ++count;
-    worker.addEventListener("message", function hear({ data }) { if (data.id !== id || "part" in data) return; worker.removeEventListener("message", hear); if ("error" in data) no(new Error(data.error)); else yes(data.done); });
-    worker.postMessage({ id, job, ...args });
-  });
   $("#fill").onclick = () => { $("#typed").value = password; $("#nadia").requestSubmit(); };
   $("#nadia").onsubmit = async (event) => {
     event.preventDefault();

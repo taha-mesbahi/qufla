@@ -15,6 +15,7 @@
   <form id="write">
     <h1 data-text="writeTitle"></h1>
     <p id="safe"></p>
+    <p id="company" hidden></p>
     <div class="paper">
       <textarea id="text" dir="auto" data-place="place" data-label="place"></textarea>
       <ul id="files"></ul>
@@ -24,9 +25,10 @@
         <button class="tool" id="draft" type="button" data-text="useDraft" hidden></button>
       </div>
     </div>
+    <div class="shut" id="shut-write" hidden><p><span data-text="shut"></span> <button class="link" type="button" data-text="unlock"></button></p><div hidden><input type="password" autocomplete="off" data-label="vaultPassword" data-place="vaultPassword"><button class="soft" type="button" data-text="unlock"></button></div></div>
     <p id="known" hidden><span></span> <button class="link" type="button" data-text="newPassword"></button></p>
     <details id="other"><summary data-text="other"></summary><label for="theirs" data-text="theirs"></label><input id="theirs" autocomplete="off" spellcheck="false" dir="ltr" placeholder="https://taha-mesbahi.github.io/qufla/#age1pq1…"><p id="check" hidden></p></details>
-    <button class="main" data-text="lock"></button>
+    <button class="main" id="lock" data-text="lock"></button>
   </form>
   <section id="work"><h1 id="state" aria-live="polite"></h1></section>
   <section id="done">
@@ -37,6 +39,7 @@
       <p id="give"></p>
       <div class="secret"><code id="password" dir="ltr"></code><button class="main" id="copy" type="button" data-text="copy"></button></div>
       <label class="tick" id="keep-line"><input type="checkbox" id="keep"><span><b id="keep-text"></b><small data-text="keepNote"></small></span></label>
+      <button class="link" id="keep-first" type="button" data-text="keepFirst" hidden></button>
     </div>
     <p id="easy" hidden></p>
     <button class="soft" id="finish" type="button" data-text="finish"></button>
@@ -49,6 +52,7 @@
       <label for="pasted" data-text="pasteLink"></label><input id="pasted" autocomplete="off" spellcheck="false" dir="ltr">
     </div>
     <div id="ask"><label for="typed" data-text="passwordLabel"></label><input id="typed" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"><button class="main" data-text="open"></button></div>
+    <div class="shut" id="shut-open" hidden><p><span data-text="shut"></span> <button class="link" type="button" data-text="unlock"></button></p><div hidden><input type="password" autocomplete="off" data-label="vaultPassword" data-place="vaultPassword"><button class="soft" type="button" data-text="unlock"></button></div></div>
     <button class="soft" id="copy-link" type="button" data-text="copyLink" hidden></button>
   </form>
   <section id="read">
@@ -60,6 +64,7 @@
   </section>
 </main>
 <p id="wrong" role="alert"></p>
+<script src="ask.js"></script>
 <script src="seal.js"></script>
 <script src="panel.js"></script>
 </body>

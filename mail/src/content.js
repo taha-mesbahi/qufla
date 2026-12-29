@@ -4,7 +4,8 @@
   if (globalThis.quflaMail) return;
   globalThis.quflaMail = true;
 
-  const SITE = "https://taha-mesbahi.github.io/qufla/", NOTE = `${SITE}#note=`;
+  // A locked note starts with the name of its format, whatever website the link leads to: a company may have its own.
+  const NOTE = "#note=", LOCKED = `${NOTE}YWdlLWVuY3J5cHRpb24ub3JnL3Yx`;
   const say = (name, ...slots) => chrome.i18n.getMessage(name, slots);
   const place = location.hostname;
   const service = /google/.test(place) ? "Gmail" : /outlook/.test(place) ? "Outlook" : /yahoo/.test(place) ? "Yahoo Mail" : place;
@@ -94,7 +95,7 @@
 
   const stars = new Map();
   let told = true, tip;
-  chrome.storage.local.get("told").then((kept) => { told = !!kept.told; });
+  chrome.runtime.sendMessage({ tip: "asked" }).then((seen) => { told = seen !== false; }, () => {});
 
   /** The part of a message that is really on the screen, inside every scrolling parent. */
   function seen(element) {
@@ -146,7 +147,7 @@
     tip.element.remove();
     tip = undefined;
     told = true;
-    chrome.storage.local.set({ told });
+    chrome.runtime.sendMessage({ tip: "seen" }).catch(() => {});
   }
 
   // ---- The panel: a frame of the extension over the page, or a small window
@@ -213,11 +214,11 @@
   }
   const settled = (time) => new Promise((resolve) => setTimeout(resolve, time));
 
-  /** `lines` are lists of texts and `{ text, link }`. Only links to the Qufla page are accepted. */
+  /** `lines` are lists of texts and `{ text, link }`, where `site` marks the address of the page itself. */
   async function put(message, lines, instead) {
     if (!message.isConnected) return false;
     // In the plain text mode of Gmail, a link would lose its address on the way.
-    if (message.closest('[role="dialog"], [role="main"]')?.querySelector('input[name="ishtml"][value="0"]')) lines = lines.map((line) => line.map((part) => (typeof part === "string" || part.link === SITE ? part : `${part.text}: ${part.link}`)));
+    if (message.closest('[role="dialog"], [role="main"]')?.querySelector('input[name="ishtml"][value="0"]')) lines = lines.map((line) => line.map((part) => (typeof part === "string" || part.site ? part : `${part.text}: ${part.link}`)));
     const build = () => {
       const all = document.createDocumentFragment();
       for (const line of lines) {
@@ -225,7 +226,7 @@
         if (say("@@bidi_dir") === "rtl") row.dir = "rtl";
         for (const part of line) {
           if (typeof part === "string") row.append(part);
-          else if (part.link.startsWith(SITE)) row.append(Object.assign(document.createElement("a"), { href: part.link, textContent: part.text }));
+          else if (part.link.startsWith("https://")) row.append(Object.assign(document.createElement("a"), { href: part.link, textContent: part.text }));
         }
         if (!line.length) row.append(document.createElement("br"));
         all.append(row);
@@ -235,7 +236,7 @@
     const plain = lines.map((line) => line.map((part) => (typeof part === "string" ? part : `${part.text}: ${part.link}`)).join("")).join("\n");
     const holder = document.createElement("div");
     holder.append(build());
-    const proof = lines.flat().find((part) => part.text && part.link !== SITE)?.link.slice(0, 200) ?? lines.flat()[0];
+    const proof = lines.flat().find((part) => part.text && !part.site)?.link.slice(0, 200) ?? lines.flat()[0];
     const there = () => message.textContent.includes(proof) || [...message.querySelectorAll("a[href]")].some((a) => a.href.startsWith(proof));
 
     message.focus();
@@ -299,8 +300,8 @@
       if (offered.has(link) || link.closest(EDITOR)) continue;
       let href = link.href;
       // Some mail services send every link through their own page first.
-      for (let i = 0; i < 2 && !href.includes(NOTE); i++) try { href = decodeURIComponent(href); } catch { break; }
-      const at = href.indexOf(NOTE);
+      for (let i = 0; i < 2 && !href.includes(LOCKED); i++) try { href = decodeURIComponent(href); } catch { break; }
+      const at = href.indexOf(LOCKED);
       if (at < 0) continue;
       offered.add(link);
       const note = NOTE + href.slice(at + NOTE.length).match(/^[\w-]*/)[0];

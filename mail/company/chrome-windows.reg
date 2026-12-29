@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; For Microsoft Edge, replace Google\Chrome with Microsoft\Edge.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\EXTENSION_ID\policy]
+"companyName"="Example SA"
+"companyLock"="https://taha-mesbahi.github.io/qufla/#age1pq1..."
+"readerUrl"="https://mail.example.com/"
+"passwordWords"=dword:00000006
+"rememberPeople"="protected"

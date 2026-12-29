@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "node check.mjs",
+    "downloads": "node downloads.mjs",
+    "reader": "node reader.mjs",
     "test": "node --test test.mjs"
   },
   "dependencies": {

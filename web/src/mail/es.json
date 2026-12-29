@@ -165,6 +165,10 @@
       {
         "q": "¿Se ha auditado la extensión?",
         "a": "Todavía no. Usa age, un formato abierto con una especificación pública, y su código es público. Pero ningún experto externo la ha revisado: tenlo en cuenta para todo lo que pueda ponerte en peligro."
+      },
+      {
+        "q": "¿Cumple Qufla con ISO 27001, SOC 2 o NIS 2?",
+        "a": "Ningún programa lo hace por sí solo: esos textos tratan de las organizaciones. Qufla no tiene ningún certificado. Es una medida que una empresa puede añadir a su expediente: cifrado antes del servicio de correo, una llave para la empresa y reglas fijadas por un administrador. La guía para empresas, en GitHub, explica los detalles y los límites."
       }
     ]
   },

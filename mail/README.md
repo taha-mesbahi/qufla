@@ -10,9 +10,10 @@ A free, open source browser extension that encrypts an email and its attachments
 
 The extension is not in the browser shops yet. Until then, you can load it by hand:
 
-1. Build it, or take a ready one: `npm ci && npm run build` in this folder gives `dist/chrome` and `dist/firefox`.
-2. **Chrome, Edge, Brave, Opera:** open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and choose `dist/chrome`.
-3. **Firefox 142 or later:** open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on* and choose `dist/firefox/manifest.json`. Firefox removes it when it closes.
+- **Chrome, Edge, Brave, Opera:** download [`qufla-mail-chrome.zip`](https://taha-mesbahi.github.io/qufla/download/qufla-mail-chrome.zip) and unpack it. Open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked* and choose the folder. Keep the folder: the browser reads it each time it starts.
+- **Firefox 142 or later:** download [`qufla-mail-firefox.zip`](https://taha-mesbahi.github.io/qufla/download/qufla-mail-firefox.zip). Open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on* and choose the zip. Firefox removes it when it closes.
+
+You can [check the download](../SECURITY.md#checking-what-you-download), or [build it yourself](#work-on-it).
 
 The first time, a guide of one minute locks a practice email and opens it again. Nothing is sent.
 
@@ -23,6 +24,12 @@ The first time, a guide of one minute locks a practice email and opens it again.
 3. Give the password by phone or in a chat, never in an email. If you tick *Remember it*, the next emails to that person need no new password.
 
 An email that you receive shows **Read here** next to a locked link. On any other mail website, use the button of Qufla in the toolbar, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd>. For Spark, Apple Mail or a phone, write on [the website](https://taha-mesbahi.github.io/qufla/encrypt-email/) and paste the link.
+
+**Remembered people** can have a password. Open the menu of Qufla, choose *Remembered people*, then *Protect*. The list locks itself after 15 minutes without use, and when the browser closes.
+
+## In a company
+
+An administrator can set five rules through the browser: a key that opens every message, a reading page on the address of the company, the length of passwords, and what may be remembered. The people who write and receive are told when the company can open a message. [The guide for companies](../docs/COMPANIES.md) has the setup, the limits, and a table for ISO 27001, SOC 2, NIS 2 and GDPR.
 
 ## What your mail service sees
 
@@ -44,7 +51,8 @@ An email that you receive shows **Read here** next to a locked link. On any othe
 
 - No outside expert has reviewed it.
 - It cannot take back a message that was opened, and it cannot recover a lost password.
-- Remembered passwords are stored in your browser profile without extra encryption. Someone who uses your computer session can read them, like your open mailbox.
+- Until you put a password on the list, someone who uses your computer session can read the remembered passwords, like your open mailbox.
+- It does not prove who wrote a message. It shows that someone knew the password.
 - A link and a password can look like phishing, and some companies block unknown links. Tell the person that a locked email is coming.
 - It has been tested in Chromium, on pages that copy the structure of Gmail and Yahoo Mail and on the real editor of Outlook ([RoosterJS](https://github.com/microsoft/roosterjs)). When a mail service changes its page, the star may move or disappear. If the message or the file cannot be put in your email, Qufla tells you and lets you copy or drag it.
 
@@ -63,8 +71,9 @@ An email that you receive shows **Read here** next to a locked link. On any othe
 ```console
 $ npm ci
 $ npm run build                      # dist/chrome, dist/firefox and a zip of each
+$ (cd ../web && npm ci && npm run reader)   # the reading page for companies, that one test needs
 $ npx playwright install chromium
 $ npm test                           # a real browser, on mail pages that spy on the extension
 ```
 
-The words are in `words/`, one file per language. The engine is shared with the website: `../web/src/lock.js`.
+The tests of the rules for companies write a file in `/etc/opt/chrome_for_testing`, and are skipped without the right to do it. The words are in `words/`, one file per language. The engine is shared with the website: `../web/src/lock.js`.

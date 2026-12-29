@@ -3,20 +3,22 @@ on: {push: {branches: [probe]}}
 permissions: {contents: read}
 jobs:
   look:
-    runs-on: ubuntu-22.04
+    strategy: {fail-fast: false, matrix: {os: [windows-latest, ubuntu-22.04, macos-latest]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - env: {GH_TOKEN: "${{ github.token }}"}
+        shell: bash
         run: |
-          gh release download v0.1.1 --repo taha-mesbahi/qufla --pattern '*.deb'
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb imagemagick x11-utils ./*.deb > /dev/null 2>&1
-          file=$PWD/note.txt.age; mkdir seen
-          try() {
-            echo "=== $NAME"
-            xvfb-run -a -s "-screen 0 800x800x24" bash -c '"$@" & for s in 4 8 15 30 45 60; do sleep $((s-${l:-0})); l=$s; import -window root "seen/$NAME.png"; m=$(identify -format "%[mean]" "seen/$NAME.png"); echo "after $s s: $m"; [ "$m" != 0 ] && break; done; [ "$m" = 0 ] && sudo apt-get install -y -qq gdb >/dev/null 2>&1 && sudo gdb -p $! -batch -ex bt 2>/dev/null | grep "^#" | cut -c1-140 | head -40; kill $!' try "$@" 2>&1 | grep -v "^$"
-          }
-          NAME=without try Qufla "$file"
-          sudo apt-get install -y -qq xdg-desktop-portal-gtk > /dev/null 2>&1
-          NAME=portal try Qufla "$file"
-          NAME=portal-ownbus try dbus-run-session -- Qufla "$file"
-          NAME=portal-display; export NAME; xvfb-run -a -s "-screen 0 800x800x24" bash -c 'systemctl --user import-environment DISPLAY XAUTHORITY; Qufla "$1" & sleep 8; import -window root seen/x.png; identify -format "with display: %[mean]\n" seen/x.png; kill $!' x "$file"
+          mkdir out && cd out && gh release download v0.1.1 --repo taha-mesbahi/qufla
+          mv *.dmg Qufla-mac.dmg; mv *setup.exe Qufla-windows.exe; mv *.deb Qufla-linux.deb; mv *.AppImage Qufla-linux.AppImage; cd ..
+          [ $RUNNER_OS != Linux ] || { sudo apt-get update -qq; sudo apt-get install -y -qq libwebkit2gtk-4.1-dev > /dev/null; }
+          bash .github/try.sh
+      - shell: bash
+        if: always()
+        run: |
+          for n in seen/*.png; do
+            if [ $RUNNER_OS = macOS ]; then sips -Z 900 -s format jpeg -s formatOptions 45 $n --out s.jpg >/dev/null; elif [ $RUNNER_OS = Linux ]; then convert $n -resize 400x400 -quality 50 s.jpg; else powershell -Command "Add-Type -AssemblyName System.Drawing; \$i=[Drawing.Image]::FromFile((Resolve-Path '$n')); \$b=New-Object Drawing.Bitmap \$i,(\$i.Width*3/4),(\$i.Height*3/4); \$b.Save(\"\$PWD\s.jpg\",[Drawing.Imaging.ImageFormat]::Jpeg)"; fi
+            echo "B64 $(basename $n) $(base64 < s.jpg | tr -d '\n\r')"
+          done

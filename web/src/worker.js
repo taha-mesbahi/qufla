@@ -1,11 +1,13 @@
 // The heavy work happens here, so that the page never freezes.
-import { asks, checkWords, lock, lockText, makePassword, open, parse } from "./lock.js";
+import { asks, checkWords, findNote, lock, lockNote, lockText, makePassword, open, parse } from "./lock.js";
 
 const jobs = {
   asks: ({ file }) => asks(file),
   lock: ({ file, whom }, tell) => lock(file, whom, tell),
   open: ({ file, password }, tell) => open(file, password, tell),
   password: () => makePassword(),
+  note: ({ text, password }) => lockNote(text, password),
+  find: ({ link }) => findNote(link),
   text: ({ text }) => lockText(text),
   async owner({ link }) {
     const owner = parse(link);

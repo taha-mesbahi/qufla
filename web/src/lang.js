@@ -1,5 +1,5 @@
 // Runs before anything is drawn. The first page of the site goes to the language of the device, once, and keeps what follows
-// "#", so that a lock link opens in the language of the person who receives it. A language chosen by hand wins.
+// "#", so that a lock link or a note opens in the language of the person who receives it. A language chosen by hand wins.
 (() => {
   const html = document.documentElement;
   html.classList.add("js");
@@ -9,7 +9,7 @@
     const link = event.target.closest?.("a[hreflang]");
     if (!link) return;
     try { localStorage.setItem("qufla-language", link.hreflang); } catch {}
-    if (document.body.dataset.mode === "lock") { event.preventDefault(); location.assign(link.href + location.hash); }
+    if (document.body.dataset.mode !== "home") { event.preventDefault(); location.assign(link.href + location.hash); }
   });
   if (!html.dataset.languages) return;
   const known = html.dataset.languages.split(" ");

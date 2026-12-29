@@ -1,5 +1,5 @@
 // The first page, for one language. Everything a visitor or a machine reads is here as plain HTML; scripts only move it.
-import { AUTHOR, CODE, RELEASE, SITE, esc, foot, head, home, play, shot, top } from "./parts.mjs";
+import { AUTHOR, CODE, FILES, RELEASE, SITE, esc, foot, head, home, play, shot, top } from "./parts.mjs";
 
 const PASSWORDS = ["marseille13", "Password2026!", "travel-humor-build-actress-patrol-peanut-bicycle-measure-thing-panda"];
 const SECONDS = [["qufla", "Qufla"], ["age", "age 1.4"], ["rage", "rage 0.13"], ["gpg", "GnuPG 2.4"], ["7-Zip", "7-Zip 23"]];
@@ -24,8 +24,8 @@ export default function page({ code, t, all, base, version, bench, example, date
       applicationCategory: "SecurityApplication", applicationSubCategory: "File encryption", operatingSystem: "macOS 14 or later, Windows, Linux", softwareVersion: version,
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, downloadUrl: RELEASE, releaseNotes: `${CODE}/releases`,
       license: "https://opensource.org/license/mit", image: `${SITE}icon.png`, sameAs: [CODE],
-      screenshot: ["drop-files-to-encrypt", "password-and-hint", "encrypting-files", "encrypted-file", "decrypt-with-password", "lock-link"].map((name) => `${SITE}shots/${name}.webp`),
-      featureList: [...t.how.steps.map((s) => s.h3), t.link.h2, t.touch.h2, t.wall.h2, ...t.security.facts.map((f) => f.h3)],
+      screenshot: ["drop-files-to-encrypt", "password-and-hint", "encrypting-files", "encrypted-file", "decrypt-with-password", "lock-link", "secret-note", "look-inside"].map((name) => `${SITE}shots/${name}.webp`),
+      featureList: [...t.how.steps.map((s) => s.h3), t.link.h2, t.note.h2, t.inside.h2, t.touch.h2, t.wall.h2, ...t.security.facts.map((f) => f.h3)],
       author: AUTHOR, inLanguage: code, dateModified: date,
     },
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: code, mainEntity: t.faq.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
@@ -46,6 +46,10 @@ ${top({ code, t, all, versions, base, tag })}
     <h2>${esc(t.lock.check)}</h2>
     <p>${esc(t.lock.call)}</p>
     <ol class="words" id="words" dir="ltr"></ol>
+  </div>
+  <div class="say note-only">
+    <h1>${esc(t.note.title)}</h1>
+    <p class="lead">${esc(t.note.p)}</p>
   </div>
   ${play(t, { broken: `\n    <p class="wrong" id="broken" hidden>${esc(t.lock.broken)}</p>` })}
 </section>
@@ -94,6 +98,11 @@ ${top({ code, t, all, versions, base, tag })}
     <ol><li>${esc(t.link.a)}</li><li>${esc(t.link.b)}</li><li>${esc(t.link.c)}</li></ol>
   </div>
   ${shot(base, "lock-link", t.link.alt)}
+</section>
+
+<section class="pair">
+  <article>${shot(base, "secret-note", t.note.alt)}<div><h2>${esc(t.note.h2)}</h2><p>${esc(t.note.p1)}</p><p>${esc(t.note.p2)}</p></div></article>
+  <article>${shot(base, "look-inside", t.inside.alt)}<div><h2>${esc(t.inside.h2)}</h2><p>${esc(t.inside.p1)}</p><p>${esc(t.inside.p2)}</p></div></article>
 </section>
 
 <section class="guess">
@@ -147,7 +156,7 @@ ${book ? `<section class="guides" id="guides">
 <section class="get" id="get">
   <svg class="mark" aria-hidden="true"><use href="#shut"/></svg>
   <h2>${esc(t.get.h2)}</h2>
-  <ul>${[["mac", "Mac"], ["windows", "Windows"], ["linux", "Linux"]].map(([id, name]) => `<li><a href="${RELEASE}" data-os="${id}"><b>${name}</b><span>${esc(t.get[id])}</span></a></li>`).join("")}</ul>
+  <ul>${[["mac", "Mac"], ["windows", "Windows"], ["linux", "Linux"], ["deb", "Debian, Ubuntu"]].map(([id, name]) => `<li><a href="${RELEASE}/download/${FILES[id]}" data-os="${id}"><b>${name}</b><span>${esc(t.get[id])}</span></a></li>`).join("")}</ul>
   <p>${esc(t.get.cli)}</p>
   <pre dir="ltr">cargo install --git ${CODE} qufla</pre>
 </section>

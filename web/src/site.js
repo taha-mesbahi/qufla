@@ -5,7 +5,7 @@
 
   // ---- What scrolls
 
-  const rise = $$(".text, .live, .ways li, .steps + *, .trip, .link > img, .guess li, .picture, .race, .security dl > div, .honest, .faq details, .guides li, .get > *:not(.mark), .scroll");
+  const rise = $$(".text, .live, .ways li, .steps + *, .trip, .link > img, .pair img, .pair article > div, .guess li, .picture, .race, .security dl > div, .honest, .faq details, .guides li, .get > *:not(.mark), .scroll");
   rise.forEach((item) => { if (!item.closest(".pin")) item.classList.add("rise"); });
   const once = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;

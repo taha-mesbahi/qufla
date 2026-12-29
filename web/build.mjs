@@ -70,7 +70,7 @@ writeFileSync("dist/llms.txt", llms(all[0].t, { version, bench, all, date, books
 // The map for search engines: every page, its translations, and the pictures it shows
 const image = (name) => `<image:image><image:loc>${SITE}shots/${name}.webp</image:loc></image:image>`;
 const groups = [
-  { versions: all.map(({ code }) => [code, home(code)]), shots: ["drop-files-to-encrypt", "password-and-hint", "encrypting-files", "encrypted-file", "decrypt-with-password", "lock-link"] },
+  { versions: all.map(({ code }) => [code, home(code)]), shots: ["drop-files-to-encrypt", "password-and-hint", "encrypting-files", "encrypted-file", "decrypt-with-password", "lock-link", "secret-note", "look-inside"] },
   ...books.en.guides.map((g, i) => ({ versions: Object.entries(books).map(([code, book]) => [code, where(code, book.guides[i])]), shots: g.shot ? [g.shot] : [] })),
 ];
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

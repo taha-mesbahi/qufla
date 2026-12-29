@@ -142,6 +142,14 @@
     "a": "Nobody can recover it, and that is what makes the lock worth something. The hint you saved stays on your computer, in the system’s own password store."
    },
    {
+    "q": "Where is a secret note stored?",
+    "a": "Nowhere. The whole note, locked, is inside the link, after the # sign. Browsers never send that part to a server. Whoever has both the link and the password can read it, so send them in two different ways."
+   },
+   {
+    "q": "Can I read a locked file without leaving a copy on my disk?",
+    "a": "Yes, in the app, with Look inside. Texts, pictures and lists of files are shown from memory only. Your system may still move memory to its own swap file, so keep the disk encryption of your computer turned on."
+   },
+   {
     "q": "Does a lock link contain my files?",
     "a": "No. It contains your lock, which can only close. The other person locks the file on their own device, then sends it to you by email, chat or any other way."
    },
@@ -151,7 +159,7 @@
    },
    {
     "q": "Has Qufla been audited?",
-    "a": "Not yet. Version 0.1 passes the 147 official tests of the age format, but no outside expert has reviewed the code. Take that into account for anything that could hurt you."
+    "a": "Not yet. Version 0.2 passes the 147 official tests of the age format, but no outside expert has reviewed the code. Take that into account for anything that could hurt you."
    },
    {
     "q": "How is it different from Encrypto or a zip with a password?",
@@ -167,8 +175,9 @@
   "h2": "Download Qufla and lock your first file",
   "mac": "macOS 14 or later, Apple and Intel",
   "windows": "Installer, 64-bit",
-  "linux": "Debian package and AppImage",
-  "cli": "Or in a terminal, with Rust:"
+  "linux": "AppImage, for any distribution",
+  "cli": "Or in a terminal, with Rust:",
+  "deb": "Package, 64-bit"
  },
  "lock": {
   "title": "Someone gave you their lock",
@@ -349,5 +358,30 @@
    ]
   ],
   "note": "Checked in December 2026, from each project’s own documents and from our tests. Qufla is not connected with any of them. If something is wrong here, tell me."
+ },
+ "note": {
+  "write": "Write a secret note",
+  "place": "The alarm code is…",
+  "lock": "Lock it",
+  "done": "Your note is locked inside this link",
+  "keep": "Send the link, then the password another way. Nobody can recover it.",
+  "copyLink": "Copy the link",
+  "ask": "This note is locked. What is the password?",
+  "seen": "The note is only on this page. Close it when you have finished.",
+  "title": "Someone sent you a secret note",
+  "p": "The note is inside the link itself, locked. Type the password they gave you, and your browser opens it. No server ever sees it.",
+  "key": "This note was locked for one person. To read it, they paste this link in the Qufla app, under Write a secret note.",
+  "broken": "This link is not complete. Ask for it again, and copy all of it.",
+  "long": "This note is too long for a link. Put it in a file, and lock the file.",
+  "h2": "Send a code or a password as a link",
+  "p1": "Write a short note, and Qufla locks it inside a link. The other person opens the link, types the password and reads. They install nothing.",
+  "p2": "The locked note sits after the # sign, a part that browsers never send to a server. Nothing is stored anywhere, so there is nothing to delete later.",
+  "alt": "The Qufla window after locking a secret note, with a button to copy the link"
+ },
+ "inside": {
+  "h2": "Look inside without leaving a copy",
+  "p1": "Read a text, see a photo or go through a locked folder. Everything is shown from memory: nothing is written to your disk, and it closes after one idle minute.",
+  "p2": "Need one file from a large folder? Take it out alone, and the rest stays locked.",
+  "alt": "The Qufla window shows the list of files inside a locked folder"
  }
 }

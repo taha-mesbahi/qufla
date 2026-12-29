@@ -309,6 +309,14 @@
     "a": "Nadie puede recuperarla, y eso es lo que da valor al candado. La pista que guardaste sigue en tu ordenador, en el almacén de contraseñas del sistema."
    },
    {
+    "q": "¿Dónde se guarda una nota secreta?",
+    "a": "En ninguna parte. La nota entera, bloqueada, está dentro del enlace, después del signo #. Los navegadores nunca envían esa parte a un servidor. Quien tenga el enlace y la contraseña puede leerla, así que envíalos por dos vías distintas."
+   },
+   {
+    "q": "¿Puedo leer un archivo bloqueado sin dejar una copia en mi disco?",
+    "a": "Sí, en la aplicación, con Look inside. Los textos, las imágenes y las listas de archivos se muestran solo desde la memoria. Aun así, tu sistema puede mover memoria a su propio archivo de intercambio: mantén activado el cifrado del disco."
+   },
+   {
     "q": "¿El enlace de candado contiene mis archivos?",
     "a": "No. Contiene tu candado, que solo sabe cerrarse. La otra persona bloquea el archivo en su dispositivo y te lo envía por correo, chat o como prefiera."
    },
@@ -318,7 +326,7 @@
    },
    {
     "q": "¿Se ha auditado Qufla?",
-    "a": "Todavía no. La versión 0.1 pasa las 147 pruebas oficiales del formato age, pero ningún experto externo ha revisado el código. Tenlo en cuenta para lo que pueda perjudicarte."
+    "a": "Todavía no. La versión 0.2 pasa las 147 pruebas oficiales del formato age, pero ningún experto externo ha revisado el código. Tenlo en cuenta para lo que pueda perjudicarte."
    },
    {
     "q": "¿En qué se diferencia de Encrypto o de un zip con contraseña?",
@@ -334,8 +342,9 @@
   "h2": "Descarga Qufla y bloquea tu primer archivo",
   "mac": "macOS 14 o posterior, Apple e Intel",
   "windows": "Instalador, 64 bits",
-  "linux": "Paquete Debian y AppImage",
-  "cli": "O en una terminal, con Rust:"
+  "linux": "AppImage, para cualquier distribución",
+  "cli": "O en una terminal, con Rust:",
+  "deb": "Paquete, 64 bits"
  },
  "lock": {
   "title": "Alguien te ha dado su candado",
@@ -349,5 +358,30 @@
  "footer": {
   "by": "Creado por",
   "name": "Qufl significa candado en árabe. La estrella es el jatam, el sello."
+ },
+ "note": {
+  "write": "Escribir una nota secreta",
+  "place": "El código de la alarma es…",
+  "lock": "Bloquear",
+  "done": "Tu nota está bloqueada dentro de este enlace",
+  "keep": "Envía el enlace y luego la contraseña por otra vía. Nadie puede recuperarla.",
+  "copyLink": "Copiar el enlace",
+  "ask": "Esta nota está bloqueada. ¿Cuál es la contraseña?",
+  "seen": "La nota solo está en esta página. Ciérrala cuando termines.",
+  "title": "Alguien te ha enviado una nota secreta",
+  "p": "La nota está dentro del propio enlace, bloqueada. Escribe la contraseña que te dieron y tu navegador la abre. Ningún servidor la ve.",
+  "key": "Esta nota se bloqueó para una sola persona. Para leerla, pega este enlace en la aplicación Qufla, en Write a secret note.",
+  "broken": "Este enlace está incompleto. Pídelo otra vez y cópialo entero.",
+  "long": "Esta nota es demasiado larga para un enlace. Ponla en un archivo y bloquea el archivo.",
+  "h2": "Enviar un código o una contraseña en un enlace",
+  "p1": "Escribe una nota corta y Qufla la bloquea dentro de un enlace. La otra persona abre el enlace, escribe la contraseña y lee. No instala nada.",
+  "p2": "La nota bloqueada va después del signo #, una parte que los navegadores nunca envían a un servidor. No se guarda nada en ningún sitio, así que no hay nada que borrar después.",
+  "alt": "La ventana de Qufla tras bloquear una nota secreta, con un botón para copiar el enlace"
+ },
+ "inside": {
+  "h2": "Mira dentro sin dejar una copia",
+  "p1": "Lee un texto, mira una foto o recorre una carpeta bloqueada. Todo se muestra desde la memoria: no se escribe nada en tu disco y se cierra tras un minuto de inactividad.",
+  "p2": "¿Necesitas un solo archivo de una carpeta grande? Sácalo solo, y el resto sigue bloqueado.",
+  "alt": "La ventana de Qufla muestra la lista de archivos de una carpeta bloqueada"
  }
 }

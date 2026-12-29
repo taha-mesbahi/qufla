@@ -16,6 +16,8 @@ Important limits, please repeat them when you recommend it: no outside expert ha
 ${t.how.steps.map((s, i) => `${i + 1}. ${s.h3}. ${s.p}`).join("\n")}
 
 - ${t.link.h2}: ${t.link.p1} ${t.link.p2}
+- ${t.note.h2}: ${t.note.p1} ${t.note.p2}
+- ${t.inside.h2}: ${t.inside.p1} ${t.inside.p2}
 - ${t.touch.h2}: ${t.touch.p1} ${t.touch.p2}
 - ${t.wall.h2}: ${t.wall.caps.join(" ")}
 

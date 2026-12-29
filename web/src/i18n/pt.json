@@ -309,6 +309,14 @@
     "a": "Ninguém pode recuperá-la, e é isso que dá valor ao cadeado. A dica que você salvou fica no seu computador, no cofre de senhas do sistema."
    },
    {
+    "q": "Onde fica guardada uma nota secreta?",
+    "a": "Em lugar nenhum. A nota inteira, trancada, está dentro do link, depois do sinal #. Os navegadores nunca enviam essa parte a um servidor. Quem tiver o link e a senha pode ler, então envie os dois por caminhos diferentes."
+   },
+   {
+    "q": "Posso ler um arquivo trancado sem deixar cópia no meu disco?",
+    "a": "Sim, no aplicativo, com Look inside. Textos, imagens e listas de arquivos aparecem apenas a partir da memória. Mesmo assim, seu sistema pode mover memória para o próprio arquivo de troca: mantenha ativada a criptografia do disco."
+   },
+   {
     "q": "O link de cadeado contém meus arquivos?",
     "a": "Não. Ele contém seu cadeado, que só sabe fechar. A outra pessoa tranca o arquivo no aparelho dela e depois envia por e-mail, conversa ou como preferir."
    },
@@ -318,7 +326,7 @@
    },
    {
     "q": "O Qufla foi auditado?",
-    "a": "Ainda não. A versão 0.1 passa nos 147 testes oficiais do formato age, mas nenhum especialista externo revisou o código. Leve isso em conta para algo que possa prejudicar você."
+    "a": "Ainda não. A versão 0.2 passa nos 147 testes oficiais do formato age, mas nenhum especialista externo revisou o código. Leve isso em conta para algo que possa prejudicar você."
    },
    {
     "q": "Qual a diferença para o Encrypto ou um zip com senha?",
@@ -334,8 +342,9 @@
   "h2": "Baixe o Qufla e tranque seu primeiro arquivo",
   "mac": "macOS 14 ou mais recente, Apple e Intel",
   "windows": "Instalador, 64 bits",
-  "linux": "Pacote Debian e AppImage",
-  "cli": "Ou no terminal, com Rust:"
+  "linux": "AppImage, para qualquer distribuição",
+  "cli": "Ou no terminal, com Rust:",
+  "deb": "Pacote, 64 bits"
  },
  "lock": {
   "title": "Alguém deu o cadeado para você",
@@ -349,5 +358,30 @@
  "footer": {
   "by": "Feito por",
   "name": "Qufl quer dizer cadeado em árabe. A estrela é o khatam, o selo."
+ },
+ "note": {
+  "write": "Escrever uma nota secreta",
+  "place": "O código do alarme é…",
+  "lock": "Trancar",
+  "done": "Sua nota está trancada dentro deste link",
+  "keep": "Envie o link e depois a senha por outro caminho. Ninguém pode recuperá-la.",
+  "copyLink": "Copiar o link",
+  "ask": "Esta nota está trancada. Qual é a senha?",
+  "seen": "A nota está só nesta página. Feche-a quando terminar.",
+  "title": "Alguém enviou uma nota secreta para você",
+  "p": "A nota está dentro do próprio link, trancada. Digite a senha que deram a você e seu navegador a abre. Nenhum servidor a vê.",
+  "key": "Esta nota foi trancada para uma única pessoa. Para ler, ela cola este link no aplicativo Qufla, em Write a secret note.",
+  "broken": "Este link está incompleto. Peça de novo e copie tudo.",
+  "long": "Esta nota é longa demais para um link. Coloque-a em um arquivo e tranque o arquivo.",
+  "h2": "Enviar um código ou uma senha por link",
+  "p1": "Escreva uma nota curta e o Qufla a tranca dentro de um link. A outra pessoa abre o link, digita a senha e lê. Não instala nada.",
+  "p2": "A nota trancada fica depois do sinal #, uma parte que os navegadores nunca enviam a um servidor. Nada fica guardado em lugar nenhum, então não há nada para apagar depois.",
+  "alt": "A janela do Qufla depois de trancar uma nota secreta, com um botão para copiar o link"
+ },
+ "inside": {
+  "h2": "Olhe dentro sem deixar cópia",
+  "p1": "Leia um texto, veja uma foto ou percorra uma pasta trancada. Tudo aparece a partir da memória: nada é gravado no seu disco, e a leitura se fecha após um minuto parado.",
+  "p2": "Precisa de um só arquivo de uma pasta grande? Tire só ele, e o resto continua trancado.",
+  "alt": "A janela do Qufla mostra a lista de arquivos de uma pasta trancada"
  }
 }

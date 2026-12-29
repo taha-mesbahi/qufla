@@ -309,6 +309,14 @@
     "a": "Niemand kann es wiederherstellen, und genau das macht das Schloss etwas wert. Dein gespeicherter Hinweis bleibt auf deinem Computer, im Passwortspeicher des Systems."
    },
    {
+    "q": "Wo wird eine geheime Notiz gespeichert?",
+    "a": "Nirgends. Die ganze Notiz steckt abgeschlossen im Link, hinter dem Zeichen #. Diesen Teil schicken Browser nie an einen Server. Wer den Link und das Passwort hat, kann sie lesen. Schick beides deshalb auf zwei verschiedenen Wegen."
+   },
+   {
+    "q": "Kann ich eine abgeschlossene Datei lesen, ohne eine Kopie auf der Festplatte zu hinterlassen?",
+    "a": "Ja, in der App mit Look inside. Texte, Bilder und Dateilisten kommen nur aus dem Arbeitsspeicher. Dein System kann Speicher trotzdem in seine eigene Auslagerungsdatei verschieben. Lass deshalb die Festplattenverschlüsselung eingeschaltet."
+   },
+   {
     "q": "Enthält ein Schloss-Link meine Dateien?",
     "a": "Nein. Er enthält dein Schloss, das sich nur schließen lässt. Die andere Person schließt die Datei auf ihrem Gerät ab und schickt sie dir dann per Mail, Chat oder anders."
    },
@@ -318,7 +326,7 @@
    },
    {
     "q": "Wurde Qufla geprüft?",
-    "a": "Noch nicht. Version 0.1 besteht die 147 offiziellen Tests des age-Formats, aber keine externe Fachperson hat den Code geprüft. Bedenke das bei allem, was dir schaden könnte."
+    "a": "Noch nicht. Version 0.2 besteht die 147 offiziellen Tests des age-Formats, aber keine externe Fachperson hat den Code geprüft. Bedenke das bei allem, was dir schaden könnte."
    },
    {
     "q": "Was ist anders als bei Encrypto oder einem Zip mit Passwort?",
@@ -334,8 +342,9 @@
   "h2": "Lade Qufla und schließ deine erste Datei ab",
   "mac": "macOS 14 oder neuer, Apple und Intel",
   "windows": "Installer, 64 Bit",
-  "linux": "Debian-Paket und AppImage",
-  "cli": "Oder im Terminal, mit Rust:"
+  "linux": "AppImage, für jede Distribution",
+  "cli": "Oder im Terminal, mit Rust:",
+  "deb": "Paket, 64 Bit"
  },
  "lock": {
   "title": "Jemand hat dir ein Schloss gegeben",
@@ -349,5 +358,30 @@
  "footer": {
   "by": "Gemacht von",
   "name": "Qufl heißt auf Arabisch Schloss. Der Stern ist der Chatam, das Siegel."
+ },
+ "note": {
+  "write": "Geheime Notiz schreiben",
+  "place": "Der Alarmcode lautet …",
+  "lock": "Abschließen",
+  "done": "Deine Notiz steckt abgeschlossen in diesem Link",
+  "keep": "Schick den Link und danach das Passwort auf einem anderen Weg. Niemand kann es wiederherstellen.",
+  "copyLink": "Link kopieren",
+  "ask": "Diese Notiz ist abgeschlossen. Wie lautet das Passwort?",
+  "seen": "Die Notiz steht nur auf dieser Seite. Schließ sie, wenn du fertig bist.",
+  "title": "Jemand hat dir eine geheime Notiz geschickt",
+  "p": "Die Notiz steckt abgeschlossen im Link selbst. Gib das Passwort ein, das du bekommen hast, und dein Browser öffnet sie. Kein Server sieht sie.",
+  "key": "Diese Notiz ist für eine einzelne Person abgeschlossen. Zum Lesen fügt sie diesen Link in der Qufla-App unter Write a secret note ein.",
+  "broken": "Dieser Link ist unvollständig. Frag noch einmal danach und kopiere ihn ganz.",
+  "long": "Diese Notiz ist zu lang für einen Link. Leg sie in eine Datei und schließ die Datei ab.",
+  "h2": "Einen Code oder ein Passwort als Link schicken",
+  "p1": "Schreib eine kurze Notiz, und Qufla schließt sie in einen Link ein. Die andere Person öffnet den Link, gibt das Passwort ein und liest. Sie installiert nichts.",
+  "p2": "Die abgeschlossene Notiz steht hinter dem Zeichen #. Diesen Teil schicken Browser nie an einen Server. Nichts wird irgendwo gespeichert, also muss später nichts gelöscht werden.",
+  "alt": "Das Fenster von Qufla nach dem Abschließen einer geheimen Notiz, mit einem Knopf zum Kopieren des Links"
+ },
+ "inside": {
+  "h2": "Hineinschauen, ohne eine Kopie zu hinterlassen",
+  "p1": "Lies einen Text, sieh ein Foto an oder geh durch einen abgeschlossenen Ordner. Alles kommt aus dem Arbeitsspeicher: Nichts wird auf deine Festplatte geschrieben, und nach einer Minute ohne Bewegung schließt es sich.",
+  "p2": "Du brauchst nur eine Datei aus einem großen Ordner? Nimm sie einzeln heraus, der Rest bleibt abgeschlossen.",
+  "alt": "Das Fenster von Qufla zeigt die Liste der Dateien in einem abgeschlossenen Ordner"
  }
 }

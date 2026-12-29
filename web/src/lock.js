@@ -71,6 +71,30 @@ export async function open(file, password, tell = () => {}) {
   return blob(await decrypter.decrypt(counted(file.stream(), file.size, tell)), "application/octet-stream");
 }
 
+const SITE = "https://taha-mesbahi.github.io/qufla/", NOTE = "#note=";
+/** Some chat apps cut longer links. The same limit as in src/locked.rs. */
+const LONGEST = 4000;
+
+/** Locks a short text into a link that holds all of it. Returns nothing if the link would be too long. */
+export async function lockNote(text, password) {
+  const encrypter = new Encrypter();
+  encrypter.setPassphrase(password);
+  encrypter.setScryptWorkFactor(WORK);
+  const bytes = await encrypter.encrypt(text);
+  const link = SITE + NOTE + btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  return link.length > LONGEST ? undefined : link;
+}
+
+/** The locked note inside a link, as a file. Returns nothing if there is none, or if the link was cut. */
+export async function findNote(link) {
+  const found = link.split(NOTE)[1]?.match(/^[\w-]+/)?.[0];
+  if (!found) return;
+  try {
+    const file = new Blob([Uint8Array.from(atob(found.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0))]);
+    return (await asks(file)) && file;
+  } catch {}
+}
+
 let sample;
 /** Really locks a short text, for a key that is forgotten at once, and returns it as text. */
 export async function lockText(text) {

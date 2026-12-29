@@ -309,6 +309,14 @@
     "a": "Personne ne peut le retrouver, et c’est ce qui donne sa valeur au verrou. L’indice que tu as enregistré reste sur ton ordinateur, dans le trousseau du système."
    },
    {
+    "q": "Où est stockée une note secrète ?",
+    "a": "Nulle part. La note entière, verrouillée, est dans le lien, après le signe #. Les navigateurs n’envoient jamais cette partie à un serveur. Celui qui a le lien et le mot de passe peut la lire, donc envoie-les par deux chemins différents."
+   },
+   {
+    "q": "Puis-je lire un fichier verrouillé sans laisser de copie sur mon disque ?",
+    "a": "Oui, dans l’application, avec « Look inside ». Les textes, les images et les listes de fichiers s’affichent depuis la mémoire seulement. Ton système peut quand même déplacer de la mémoire vers son propre fichier d’échange : garde le chiffrement du disque activé."
+   },
+   {
     "q": "Le lien de cadenas contient-il mes fichiers ?",
     "a": "Non. Il contient ton cadenas, qui ne sait que se fermer. L’autre personne verrouille le fichier sur son appareil, puis te l’envoie par mail, messagerie ou autrement."
    },
@@ -318,7 +326,7 @@
    },
    {
     "q": "Qufla a-t-il été audité ?",
-    "a": "Pas encore. La version 0.1 passe les 147 tests officiels du format age, mais aucun expert extérieur n’a examiné le code. Tiens-en compte pour ce qui pourrait te nuire."
+    "a": "Pas encore. La version 0.2 passe les 147 tests officiels du format age, mais aucun expert extérieur n’a examiné le code. Tiens-en compte pour ce qui pourrait te nuire."
    },
    {
     "q": "Quelle différence avec Encrypto ou un zip à mot de passe ?",
@@ -334,8 +342,9 @@
   "h2": "Télécharge Qufla et verrouille ton premier fichier",
   "mac": "macOS 14 ou plus récent, Apple et Intel",
   "windows": "Installateur, 64 bits",
-  "linux": "Paquet Debian et AppImage",
-  "cli": "Ou dans un terminal, avec Rust :"
+  "linux": "AppImage, pour toutes les distributions",
+  "cli": "Ou dans un terminal, avec Rust :",
+  "deb": "Paquet, 64 bits"
  },
  "lock": {
   "title": "Quelqu’un t’a donné son cadenas",
@@ -349,5 +358,30 @@
  "footer": {
   "by": "Créé par",
   "name": "Qufl veut dire cadenas en arabe. L’étoile est le khatam, le sceau."
+ },
+ "note": {
+  "write": "Écrire une note secrète",
+  "place": "Le code de l’alarme est…",
+  "lock": "Verrouiller",
+  "done": "Ta note est verrouillée dans ce lien",
+  "keep": "Envoie le lien, puis le mot de passe autrement. Personne ne peut le retrouver.",
+  "copyLink": "Copier le lien",
+  "ask": "Cette note est verrouillée. Quel est le mot de passe ?",
+  "seen": "La note n’existe que sur cette page. Ferme-la quand tu as fini.",
+  "title": "Quelqu’un t’a envoyé une note secrète",
+  "p": "La note est dans le lien lui-même, verrouillée. Tape le mot de passe qu’on t’a donné, et ton navigateur l’ouvre. Aucun serveur ne la voit.",
+  "key": "Cette note est verrouillée pour une seule personne. Pour la lire, elle colle ce lien dans l’application Qufla, à l’endroit « Write a secret note ».",
+  "broken": "Ce lien est incomplet. Redemande-le, et copie-le en entier.",
+  "long": "Cette note est trop longue pour un lien. Mets-la dans un fichier, et verrouille le fichier.",
+  "h2": "Envoyer un code ou un mot de passe par lien",
+  "p1": "Écris une courte note, et Qufla la verrouille dans un lien. L’autre personne ouvre le lien, tape le mot de passe et lit. Elle n’installe rien.",
+  "p2": "La note verrouillée se trouve après le signe #, une partie que les navigateurs n’envoient jamais à un serveur. Rien n’est stocké nulle part, donc il n’y a rien à effacer ensuite.",
+  "alt": "La fenêtre de Qufla après avoir verrouillé une note secrète, avec un bouton pour copier le lien"
+ },
+ "inside": {
+  "h2": "Regarder dedans sans laisser de copie",
+  "p1": "Lis un texte, regarde une photo ou parcours un dossier verrouillé. Tout s’affiche depuis la mémoire : rien n’est écrit sur ton disque, et la lecture se ferme après une minute d’inactivité.",
+  "p2": "Besoin d’un seul fichier dans un gros dossier ? Sors-le tout seul, le reste demeure verrouillé.",
+  "alt": "La fenêtre de Qufla montre la liste des fichiers d’un dossier verrouillé"
  }
 }

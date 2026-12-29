@@ -4,6 +4,8 @@ import { star } from "./star.mjs";
 export const SITE = "https://taha-mesbahi.github.io/qufla/";
 export const CODE = "https://github.com/taha-mesbahi/qufla";
 export const RELEASE = `${CODE}/releases/latest`;
+/** These names stay the same in every version, so that a link always gives the latest one. */
+export const FILES = { mac: "Qufla-mac.dmg", windows: "Qufla-windows.exe", linux: "Qufla-linux.AppImage", deb: "Qufla-linux.deb" };
 export const AUTHOR = { "@type": "Person", name: "Taha Mesbahi", url: "https://github.com/taha-mesbahi", sameAs: ["https://github.com/taha-mesbahi"] };
 export const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 export const home = (code) => (code === "en" ? "" : `${code}/`);
@@ -74,20 +76,23 @@ export function top({ code, t, all, versions, base, tag, here = "" }) {
 export const play = (t, { broken = "", drop = t.hero.drop, stays = t.hero.stays, only = "" } = {}) => `<div class="play" id="play"${only && ` data-only="${esc(only)}"`}>
     <label class="target" id="seal" for="file"><canvas aria-hidden="true"></canvas><svg class="still" aria-hidden="true"><use href="#ajar"/></svg><output id="percent"></output></label>
     <input type="file" id="file" aria-describedby="hint">
-    <div class="ask" id="ask"><p id="hint"><span class="home-only">${esc(drop)}</span></p><label class="button soft" for="file">${esc(t.hero.choose)}</label><p class="quiet">${esc(stays)}</p></div>
+    <div class="ask" id="ask"><p id="hint"><span class="home-only">${esc(drop)}</span></p><p class="acts"><label class="button soft" for="file">${esc(t.hero.choose)}</label>${only ? "" : `<button class="button soft home-only" id="write">${esc(t.note.write)}</button>`}</p><p class="quiet">${esc(stays)}</p></div>
     <div class="panel" id="panel" hidden aria-live="polite">
       <p id="state"></p>
+      <form id="writing" hidden><textarea id="said" rows="4" maxlength="2600" spellcheck="false" aria-label="${esc(t.note.write)}" placeholder="${esc(t.note.place)}"></textarea><button class="button">${esc(t.note.lock)}</button></form>
+      <p id="read" hidden></p>
+      <button class="button big" id="copy-link" hidden>${esc(t.note.copyLink)}</button>
       <div class="secret" id="secret" hidden><code id="made" dir="ltr"></code><button class="button" id="copy">${esc(t.tool.copy)}</button></div>
       <p class="quiet" id="keep" hidden>${esc(t.tool.keep)}</p>
       <form id="opening" hidden><label for="typed">${esc(t.tool.password)}</label><input id="typed" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"><button class="button">${esc(t.tool.open)}</button></form>
-      <p class="acts"><a class="button" id="save" hidden></a><button class="button soft" id="again" hidden>${esc(t.tool.again)}</button></p>
+      <p class="acts"><a class="button" id="save" hidden></a><button class="button" id="copy-read" hidden>${esc(t.tool.copy)}</button><button class="button soft" id="again" hidden>${esc(t.tool.again)}</button></p>
     </div>
     <p class="wrong" id="wrong" role="alert"></p>${broken}
   </div>`;
 
 /** The end of every page. */
 export function foot({ t, all, base, tag, scripts, book }) {
-  const say = { ...t.tool, ready: t.lock.ready, ctaFor: t.hero.ctaFor };
+  const say = { ...t.tool, ready: t.lock.ready, ctaFor: t.hero.ctaFor, note: t.note };
   return `<footer>
   <p>${esc(t.footer.by)} <a href="https://github.com/taha-mesbahi" rel="author">Taha Mesbahi</a></p>
   <p>${esc(t.footer.name)}</p>

@@ -25,8 +25,8 @@ for (const [url, html] of Object.entries(pages)) {
     if (!pages[to]) bad(`names a ${code} translation that does not exist: ${to}`);
     else if (!pages[to].includes(`href="${url}"`)) bad(`is not named back by ${to}`);
   }
-  // In lock-link mode the first page swaps its heading, so it has a second, hidden one.
-  if (all(html, /(<h1)/g).length !== (html.includes("lock-only") ? 2 : 1)) bad("does not have one main heading");
+  // The first page swaps its heading for a lock link and for a note, so it has two hidden ones.
+  if (all(html, /(<h1)/g).length !== (html.includes("lock-only") ? 3 : 1)) bad("does not have one main heading");
   const levels = all(html.replace(/<div class="say lock-only">[\s\S]*?<\/ol>/, ""), /<h([1-6])/g).map(([n]) => +n);
   levels.forEach((n, i) => { if (i && n > levels[i - 1] + 1) bad(`jumps from heading ${levels[i - 1]} to ${n}`); });
   for (const [json] of all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);

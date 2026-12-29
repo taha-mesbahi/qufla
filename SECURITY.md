@@ -12,6 +12,12 @@ Someone who has a locked file, all of its copies, and as much time as they want,
 - **They cannot change it unnoticed.** Pieces of 64 KiB are numbered and the last one is marked, so changing, moving, removing or adding one is noticed.
 - **Opening is all or nothing.** The result is written under a hidden temporary name, readable by you only, and takes its real name once every piece has been checked. If anything is wrong, it is deleted. An existing file is never replaced.
 
+## Looking inside, and notes
+
+- **Look inside** opens the pieces of a file one by one, in memory. The last piece is checked first, so a file that was cut short is refused before anything is shown, and each piece is checked before it is used. Nothing is written to the disk by Qufla. The window closes what it shows after one idle minute.
+- **A note link** is a complete age file, written as base64url after `#note=`. Browsers do not send what follows `#` to a server. The link is as safe as its password: anyone who gets the link can try passwords on it for as long as they like, so Qufla refuses easy ones and the website always makes a strong one. A link cannot be taken back once it is sent.
+- **Screenshots.** While a note or a locked file is on the screen, Qufla asks the system to leave its window out of screenshots and shared screens. Windows does. Recent versions of macOS mostly ignore it, and Linux has no such rule, so the app only says so on Windows.
+
 ## The second factor on a Mac
 
 The password that locks the file is what you typed, a space, then ten random words (110 bits). The words are sealed with HPKE to a P-256 key made inside the Secure Enclave, with the rule `userPresence`: Touch ID, or the password of your Mac. The sealed words are kept in the Keychain. The enclave never gives its key out, so a copy of the Keychain is not enough on another machine.
@@ -27,10 +33,11 @@ Your own key is sealed the same way.
 - **Who locked the file.** A lock says who can open, not who closed. Anyone who has your lock can send you a file.
 - **A lock that was swapped on the way.** That is what the six check words are for (66 bits). Compare them by voice.
 - **The website.** It locks and opens files, and makes and receives passwords, inside your browser. Nothing is uploaded, and its rules forbid it to contact another site. But your browser runs what GitHub serves: if GitHub or this account were taken over, the page could be changed. The app does not have this weakness, so prefer it for what matters most.
+- **The swap file of your system.** What is in memory, even when you only look inside, may be moved to the disk by the system itself. FileVault, BitLocker or LUKS protect that.
 - **Traces in memory.** Keys and passwords are erased from memory where the libraries allow it. The interface is a web view and `ring` does not erase its keys, so some copies may stay until the app closes. Memory dumps after a crash are turned off.
 - **Deleted temporary files.** On failure, or when you close Qufla during a job, what was already decrypted is deleted, not overwritten. On an SSD, overwriting would prove nothing. Encrypt your disk.
-- **A job that is cut short by force.** If the power goes out or the system kills Qufla, the hidden file `.qufla-….part` stays next to the original. When it was opening a file, that part can be read. Delete it.
+- **A job that is cut short by force.** If the power goes out or the system kills Qufla, the hidden file `.qufla-….part` stays next to the original. When it was opening a file, that part can be read. Qufla deletes it the next time it starts. To find it, it keeps the address of its unfinished files, and nothing else, in its own folder during each job.
 
 ## State
 
-Version 0.1. No outside expert has reviewed it. The Secure Enclave part compiles but has not been tried on a real Mac yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.
+Version 0.2. No outside expert has reviewed it. The Secure Enclave part compiles but has not been tried on a real Mac yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/locked.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.

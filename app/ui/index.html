@@ -25,7 +25,18 @@
         <button class="main" id="files">Choose files</button>
         <button class="soft" id="folder">Choose a folder</button>
       </div>
+      <button class="link" id="write">Write a secret note</button>
       <p class="foot">Your files never leave this <span data-computer></span>.</p>
+    </section>
+
+    <section id="note">
+      <h2 class="center">Secret note</h2>
+      <p class="center">Write it here, and send it as a link. It is never saved unlocked. To read a note you received, paste it here.</p>
+      <form>
+        <textarea id="note-text" rows="12" aria-label="Your note" placeholder="The alarm code is…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+        <p class="trouble" role="alert"></p>
+        <button class="main wide">Next</button>
+      </form>
     </section>
 
     <section id="lock">
@@ -94,8 +105,26 @@
         </div>
         <p class="plain" id="ready"></p>
         <p class="trouble" role="alert"></p>
-        <button class="main wide">Open</button>
+        <button class="main wide" id="open-it">Open</button>
+        <button type="button" class="soft wide" id="look">Look inside without saving</button>
       </form>
+    </section>
+
+    <section id="view">
+      <h2 class="center" data-name></h2>
+      <p class="center" id="view-note"></p>
+      <div id="view-body" tabindex="-1">
+        <pre id="view-text"></pre>
+        <img id="view-picture" alt="The picture inside">
+        <ul id="view-list"></ul>
+        <p id="view-other" class="center">Qufla cannot show this kind of file. Save it to open it with its own program.</p>
+      </div>
+      <p class="trouble" role="alert"></p>
+      <div class="row">
+        <button class="soft" id="view-copy">Copy</button>
+        <button class="soft" id="view-edit">Edit</button>
+        <button class="soft" id="view-save">Save this file only</button>
+      </div>
     </section>
 
     <section id="work" class="center">
@@ -111,9 +140,11 @@
       <p class="note" id="done-note"></p>
       <div class="stack">
         <button class="main wide" id="reveal"></button>
+        <button class="main wide" id="copy-note">Copy the link</button>
         <div class="row" id="send">
           <button class="soft" id="copy-password">Copy the password</button>
           <button class="soft" id="copy-message">Copy a message</button>
+          <button class="soft" id="save-note">Save as a file</button>
         </div>
         <button class="link" id="again">Lock or open something else</button>
       </div>
@@ -154,6 +185,7 @@
       <dl>
         <dt>The name</dt><dd><i>Qufl</i> is Arabic for lock. The star is the <i>khatam</i>, the seal.</dd>
         <dt>The format</dt><dd>Locked files use the open age format, so they also open without Qufla. <button class="link" data-visit="format">age-encryption.org</button></dd>
+        <dt>The protection</dt><dd>Locks use ML-KEM-768 with X25519, made to hold against quantum computers too. Contents use ChaCha20-Poly1305.</dd>
         <dt>The code</dt><dd>Free and open, under the MIT and Apache 2.0 licences. No outside expert has reviewed it yet. <button class="link" data-visit="code">Read the code</button></dd>
         <dt>Privacy</dt><dd>No account, no tracking, no internet connection. Passwords, hints and your key stay in the <span data-vault></span>.</dd>
       </dl>

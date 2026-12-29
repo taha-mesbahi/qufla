@@ -21,15 +21,15 @@ nav { margin-left: auto; display: flex; gap: 2px; }
 #seal { position: absolute; left: 50%; top: 76px; width: 300px; height: 300px; margin-left: -150px; transform-origin: 50% 0; transition: transform .42s cubic-bezier(.3, 1.35, .4, 1), opacity .2s; will-change: transform; }
 #seal canvas { position: absolute; left: -70px; top: -70px; width: 440px; height: 440px; pointer-events: none; }
 #percent { position: absolute; inset: 0; display: grid; place-items: center; font-size: 27px; font-weight: 500; font-variant-numeric: tabular-nums; }
-[data-screen=lock] #seal, [data-screen=factor] #seal, [data-screen=open] #seal, [data-screen=key] #seal { transform: translateY(-32px) scale(.36); }
-[data-screen=about] #seal { transform: scale(.2); opacity: 0; }
+[data-screen=note] #seal, [data-screen=lock] #seal, [data-screen=factor] #seal, [data-screen=open] #seal, [data-screen=key] #seal { transform: translateY(-32px) scale(.36); }
+[data-screen=about] #seal, [data-screen=view] #seal { transform: scale(.2); opacity: 0; }
 
 main { position: absolute; inset: 0; }
 section { position: absolute; inset: 152px 0 0; padding: 0 28px 24px; display: none; overflow-y: auto; }
 #home, #work, #done { top: 388px; }
 #stop { margin-top: 22px; min-width: 130px; }
-#about { top: 64px; }
-[data-screen=home] #home, [data-screen=lock] #lock, [data-screen=factor] #factor, [data-screen=open] #open, [data-screen=work] #work, [data-screen=done] #done, [data-screen=key] #key, [data-screen=about] #about { display: block; }
+#about, #view { top: 64px; }
+[data-screen=home] #home, [data-screen=note] #note, [data-screen=lock] #lock, [data-screen=factor] #factor, [data-screen=open] #open, [data-screen=work] #work, [data-screen=done] #done, [data-screen=key] #key, [data-screen=about] #about { display: block; }
 /* A screen arrives line by line, in a quarter of a second. */
 section > *, #lock form > * > *, #open form > *, #about dl > * { animation: in .26s cubic-bezier(.2, 1.1, .4, 1) backwards; }
 @keyframes in { from { opacity: 0; translate: 0 12px; } }
@@ -61,7 +61,8 @@ p { color: var(--soft); }
 .wide { width: 100%; }
 .link { padding: 2px 4px; color: var(--leaf); font-weight: 500; border-radius: 6px; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.foot { margin-top: 26px; font-size: 13px; }
+.foot { margin-top: 14px; font-size: 13px; }
+#write { margin-top: 16px; }
 
 form { margin-top: 18px; }
 .tabs { display: flex; padding: 4px; border-radius: 99px; background: var(--mist); margin-bottom: 16px; }
@@ -112,6 +113,24 @@ textarea:focus, input[maxlength]:focus { outline: 0; border-color: var(--green);
 .copy span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #backup-password span { white-space: normal; padding: 8px 0; user-select: text; -webkit-user-select: text; }
 .copy .main { height: 40px; }
+#look { margin-top: 10px; }
+/* What is read fills the window, and only its middle moves. */
+[data-screen=view] #view { display: flex; flex-direction: column; overflow: hidden; }
+#view > * { flex: none; }
+#view-note { font-size: 13px; line-height: 1.45; margin-top: 4px; }
+#view-body { flex: 1 1 0 !important; min-height: 0; margin-top: 14px; overflow: auto; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); outline-offset: -3px; }
+#view pre { padding: 16px 18px; font: inherit; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; cursor: text; }
+#view img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6px; cursor: zoom-in; }
+#view img.wide-picture { height: auto; cursor: zoom-out; }
+#view ul { list-style: none; margin: 0; padding: 6px; }
+#view li button { display: block; width: 100%; padding: 8px 12px; border-radius: 11px; text-align: left; overflow-wrap: anywhere; }
+#view li button:hover { background: var(--mint); }
+#view li b { display: block; font-weight: 500; line-height: 1.35; }
+#view li small, #view li p { color: var(--soft); font-size: 12.5px; }
+#view li p { padding: 8px 12px; }
+#view-other { padding: 60px 30px; }
+#view .trouble { margin: 8px 2px 0; min-height: 0; }
+#view .row { margin-top: 12px; }
 .stack { display: grid; gap: 10px; justify-items: center; margin-top: 16px; }
 .stack .row { width: 100%; margin: 0; }
 .stack .soft { padding: 0 8px; }

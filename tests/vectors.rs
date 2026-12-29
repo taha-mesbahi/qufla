@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::io::Read;
 use std::{env, fs, process};
 
-use qufla::{open, Error, Openers, Progress};
+use qufla::{open, Error, Locked, Openers, Progress};
 use ring::digest::{digest, SHA256};
 
 #[test]
@@ -47,6 +47,13 @@ fn official_age_test_suite() {
             (Err(Error::Header | Error::NotLocked), "armor failure") => true,
             _ => false,
         };
+        // Looking inside, in memory, must accept and refuse the same files.
+        let inside = Locked::file(&locked).and_then(|locked| {
+            let mut out = Vec::new();
+            locked.look(&openers)?.read_to_end(&mut out)?;
+            Ok(out)
+        });
+        let good = good && inside.ok() == result.is_ok().then(|| fs::read(&plain).unwrap());
         // Whatever is wrong with a file, nothing of it may reach the disk.
         if !good || (result.is_err() && plain.exists()) {
             wrong.push(format!("{name}: expected {expect}, got {:?}", result.map(|r| r.path)));

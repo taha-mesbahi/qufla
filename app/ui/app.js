@@ -13,7 +13,8 @@ const duration = (s) => (s < 0.01 ? "less than 0.01 s" : s < 10 ? `${s.toFixed(2
 
 function show(screen) {
   document.body.dataset.screen = screen;
-  $("#back").hidden = !["lock", "factor", "open", "key", "about"].includes(screen);
+  $("#back").hidden = !["note", "lock", "factor", "open", "view", "key", "about"].includes(screen);
+  invoke("cover", { on: screen === "note" || screen === "view" });
   $$("nav button").forEach((b) => (b.disabled = busy));
   $$(".trouble").forEach((p) => (p.textContent = ""));
   $("main").scrollTop = 0;
@@ -24,6 +25,7 @@ function trouble(message) {
   seal.refuse();
 }
 function home() {
+  leave();
   chosen = null;
   $$("textarea, input:not([type=radio], [type=checkbox])").forEach((field) => (field.value = ""));
   $$(".secret").forEach((field) => field.classList.remove("seen"));
@@ -49,11 +51,16 @@ listen("trouble", ({ payload }) => { if (!busy) trouble(payload); });
 listen("chosen", ({ payload }) => {
   if (busy) return;
   home();
-  chosen = payload;
+  arrived(payload);
+});
+function arrived(what) {
+  chosen = what;
   const screen = chosen.asks ? "open" : "lock";
   const count = chosen.files === 1 ? "" : `${chosen.files.toLocaleString("en")} files, `;
   $(`#${screen} [data-name]`).textContent = chosen.items > 1 ? `${chosen.items} items` : chosen.name;
-  $(`#${screen} [data-size]`).textContent = count + size(chosen.bytes);
+  $(`#${screen} [data-size]`).textContent = !chosen.note ? count + size(chosen.bytes) : chosen.asks ? "" : `${[...$("#note-text").value].length.toLocaleString("en")} characters`;
+  // A second factor would only keep out the person who receives the link.
+  $("#factor-row").hidden = !factor.available || chosen.note;
   show(screen);
   if (screen === "lock") {
     seal.look("ready");
@@ -63,19 +70,43 @@ listen("chosen", ({ payload }) => {
     return;
   }
   seal.look("shut");
+  // A note is read, and never saved: one button is enough.
+  $("#open-it").hidden = chosen.note;
+  $("#look").hidden = !chosen.look;
+  $("#look").textContent = chosen.note ? "Read" : "Look inside without saving";
+  $("#look").className = chosen.note ? "main wide" : "soft wide";
   const ask = chosen.asks === "password" && !chosen.saved;
   $("#ask").hidden = !ask;
   $("#the-hint").hidden = !chosen.hint;
   $("#the-hint span").textContent = chosen.hint || "";
   const touch = chosen.asks === "key" ? factor.available : chosen.factor;
   $("#ready").textContent = [
-    chosen.asks === "key" ? "This file was locked for you. It opens with your key, without a password." : ask ? "" : `The password is saved in the ${about.vault}.`,
+    chosen.asks === "key" ? `This ${chosen.note ? "note" : "file"} was locked for you. It opens with your key, without a password.` : ask ? "" : `The password is saved in the ${about.vault}.`,
     touch ? "Touch ID will ask that it is you." : "",
   ].join(" ").trim();
   if (ask) $("#secret").focus();
-});
+}
 $("#files").onclick = () => invoke("pick", { folder: false });
 $("#folder").onclick = () => invoke("pick", { folder: true });
+
+// ---- A note
+
+function note(text = "") {
+  home();
+  $("#note-text").value = text;
+  show("note");
+  seal.look("ready");
+  $("#note-text").focus();
+}
+$("#write").onclick = () => note();
+async function written() {
+  const text = $("#note-text").value;
+  if (!text.trim()) return trouble("Write something first, or paste a note that you received.");
+  try { arrived(await invoke("write", { text })); } catch (message) { trouble(message); }
+}
+$("#note form").onsubmit = (event) => { event.preventDefault(); written(); };
+// A locked note that is pasted opens at once.
+$("#note-text").addEventListener("paste", () => setTimeout(() => { if (/#note=|-----BEGIN AGE/.test($("#note-text").value)) written(); }));
 
 // ---- Choosing who can open
 
@@ -176,7 +207,7 @@ $("#link").oninput = async () => {
 
 // ---- Work
 
-async function run(command, args, opening) {
+async function run(command, args, opening, then = finished) {
   if (busy) return;
   const from = document.body.dataset.screen;
   busy = true;
@@ -200,27 +231,52 @@ async function run(command, args, opening) {
   try {
     const done = await invoke(command, args);
     clearInterval(watch);
-    last = { ...args, name: done.name };
     await seal.end();
-    $("#done h1").textContent = opening ? "Open" : "Locked";
-    $("[data-made]").textContent = done.name;
-    // Below that size, the time is only the second that a password takes on purpose.
-    $("#measure").textContent = done.bytes < 5e7 ? size(done.bytes) : `${size(done.bytes)} in ${duration(done.seconds)}`;
-    $("#done-note").textContent = done.note || (opening ? "The locked file is still there too." : args.factor ? "It opens only on this Mac, or with your recovery words. The original is still in its folder, unlocked." : "The original is still in its folder, unlocked.");
-    $("#done-note").classList.toggle("bad", !!done.note);
-    $("#send").hidden = opening || !args.password || args.factor;
     busy = false;
-    $$("textarea, #hint").forEach((field) => (field.value = ""));
-    show("done");
+    then(done, args, opening);
   } catch (message) {
     clearInterval(watch);
     busy = false;
     show(from);
     seal.look(opening ? "shut" : "ready");
     if (message === "Wrong password." && !chosen.factor) message += " If it was locked with Touch ID on a Mac, type the password, a space, then the ten recovery words.";
-    if (!message.startsWith("Stopped")) trouble(message);
+    if (message.startsWith("Stopped")) return;
+    trouble(message);
+    if (from === "open") $("#secret").select();
   }
 }
+function finished(done, args, opening) {
+  last = { ...args, name: done.name, link: done.link };
+  const isNote = chosen.note;
+  // A note that one keeps is a file. A link is for sending.
+  const mine = isNote && !args.password && !args.link;
+  $("#done h1").textContent = opening ? "Open" : "Locked";
+  $("[data-made]").textContent = done.name;
+  // Below that size, the time is only the second that a password takes on purpose.
+  $("#measure").textContent = isNote ? "" : done.bytes < 5e7 ? size(done.bytes) : `${size(done.bytes)} in ${duration(done.seconds)}`;
+  $("#done-note").textContent = done.note || (isNote ? told(done, args) : opening ? "The locked file is still there too." : args.factor ? "It opens only on this Mac, or with your recovery words. The original is still in its folder, unlocked." : "The original is still in its folder, unlocked.");
+  $("#done-note").classList.toggle("bad", !!done.note);
+  const shared = !opening && args.password && !args.factor;
+  $("#reveal").hidden = isNote;
+  $("#copy-note").hidden = !done.link || mine;
+  $("#copy-password").hidden = !shared;
+  $("#copy-message").hidden = !shared || isNote;
+  $("#save-note").hidden = !isNote;
+  $("#save-note").className = done.link && !mine ? "soft" : "main";
+  $("#send").hidden = !shared && !isNote;
+  $$("textarea, #hint").forEach((field) => (field.value = ""));
+  show("done");
+}
+function told(done, args) {
+  if (!done.link && (args.password || args.link)) return "It is too long for a link. Save it as a file, then send the file.";
+  if (args.password) return "The link holds the whole note, locked. It opens in any browser with the password.";
+  return args.link ? "The link holds the whole note, locked. The other person pastes it in Qufla to read it." : "Save it where you like. Only your key opens it.";
+}
+$("#look").onclick = () => {
+  const password = $("#ask").hidden ? null : $("#secret").value;
+  if (password === "") return trouble("Type the password.");
+  run("look", { password }, true, view);
+};
 $("#stop").onclick = () => { $("#stop").disabled = true; invoke("stop"); };
 
 $("#lock form").onsubmit = async (event) => {
@@ -242,14 +298,89 @@ $("#lock form").onsubmit = async (event) => {
 };
 $("#open form").onsubmit = (event) => {
   event.preventDefault();
+  if (chosen.note) return $("#look").click();
   const password = $("#ask").hidden ? null : $("#secret").value;
   if (password === "") return trouble("Type the password.");
   run("unlock", { password }, true);
 };
 // Return sends the form. A password never holds a line break.
-$$("textarea").forEach((field) => field.addEventListener("keydown", (event) => {
+$$("textarea:not(#note-text)").forEach((field) => field.addEventListener("keydown", (event) => {
   if (event.key === "Enter") { event.preventDefault(); field.form.requestSubmit(); }
 }));
+
+// ---- Reading without saving. What is shown lives in memory, here and in the app, until this screen closes.
+
+let folder = null, item = null, picture = null;
+async function view(what) {
+  $$("textarea").forEach((field) => (field.value = ""));
+  if (what.kind === "folder") folder = what;
+  $("#view [data-name]").textContent = what.name;
+  $("#view-note").textContent = `Only in memory${about.system === "windows" ? ", and hidden from screenshots" : ""}. It closes after one idle minute.`;
+  clear();
+  for (const kind of ["text", "picture", "list", "other"]) $(`#view-${kind}`).hidden = kind !== (what.kind === "folder" ? "list" : what.kind);
+  $("#view-copy").hidden = $("#view-edit").hidden = what.kind !== "text";
+  $("#view-edit").hidden ||= item !== null;
+  $("#view-save").hidden = item === null;
+  if (what.kind === "text") $("#view-text").textContent = what.text;
+  if (what.kind === "folder") list(what.items);
+  if (what.kind === "picture") {
+    picture = URL.createObjectURL(new Blob([await invoke("picture")], { type: what.text }));
+    $("#view-picture").src = picture;
+  }
+  show("view");
+  $("#view-body").scrollTop = item === null && what.kind === "folder" ? place : 0;
+  $("#view-body").focus({ preventScroll: true });
+}
+let place = 0;
+function list(items) {
+  const most = 2000, end = Object.assign(document.createElement("li"), { hidden: items.length <= most });
+  end.append(Object.assign(document.createElement("p"), { textContent: `And ${(items.length - most).toLocaleString("en")} more. Open the folder to see them all.` }));
+  $("#view-list").replaceChildren(...items.slice(0, most).map(([path, bytes], n) => {
+    const cut = path.lastIndexOf("/"), row = document.createElement("li"), button = document.createElement("button");
+    button.append(Object.assign(document.createElement("b"), { textContent: path.slice(cut + 1) }), Object.assign(document.createElement("small"), { textContent: `${cut > 0 ? `${path.slice(0, cut)}, ` : ""}${size(bytes)}` }));
+    button.onclick = async () => {
+      place = $("#view-body").scrollTop;
+      try { const what = await invoke("look_at", { n }); item = n; view(what); } catch (message) { trouble(message); }
+    };
+    row.append(button);
+    return row;
+  }), end);
+}
+function clear() {
+  $("#view-text").textContent = "";
+  $("#view-list").replaceChildren();
+  $("#view-picture").removeAttribute("src");
+  $("#view-picture").className = "";
+  if (picture) URL.revokeObjectURL(picture);
+  picture = null;
+}
+function leave() {
+  if (document.body.dataset.screen !== "view" && !folder) return;
+  clear();
+  folder = item = null;
+  place = 0;
+  invoke("close_view");
+}
+listen("closed", () => {
+  if (document.body.dataset.screen !== "view") return;
+  home();
+  $("#home p").textContent = "Closed after one idle minute.";
+});
+let heard = 0;
+for (const type of ["pointermove", "keydown", "wheel", "scroll"]) addEventListener(type, () => {
+  if (document.body.dataset.screen !== "view" || performance.now() - heard < 3000) return;
+  heard = performance.now();
+  invoke("moved");
+}, { capture: true, passive: true });
+$("#view-copy").onclick = (event) => copied(event.target, getSelection().toString() || $("#view-text").textContent, true);
+$("#view-edit").onclick = () => note($("#view-text").textContent);
+$("#view-save").onclick = () => run("take_out", { n: item }, true, (done) => {
+  const others = folder.items.length - 1;
+  finished(done, {}, true);
+  $("#done-note").textContent = others > 1 ? `The other ${others.toLocaleString("en")} files stay locked.` : "The locked folder is still there too.";
+});
+// A tall picture is read at its full width.
+$("#view-picture").onclick = (event) => event.target.classList.toggle("wide-picture");
 
 // ---- Done
 
@@ -262,6 +393,15 @@ async function copied(button, text, secret) {
 $("#reveal").onclick = () => invoke("reveal").catch(trouble);
 $("#copy-password").onclick = (event) => copied(event.target, last.password, true);
 $("#copy-message").onclick = (event) => copied(event.target, `“${last.name}” is locked with a password.${last.hint ? ` Hint: ${last.hint}` : ""}\nOpen it with Qufla: ${SITE}`, false);
+$("#copy-note").onclick = (event) => copied(event.target, last.link, false);
+$("#save-note").onclick = async () => {
+  try {
+    if (!(await invoke("save_note"))) return;
+    $("#save-note").hidden = true;
+    $("#reveal").hidden = false;
+    $("#send").hidden = $("#copy-password").hidden;
+  } catch (message) { trouble(message); }
+};
 $("#again").onclick = () => { last = null; home(); };
 
 // ---- My key and About
@@ -298,7 +438,10 @@ $("#restore-form").onsubmit = async (event) => {
 $("[data-go=about]").onclick = () => { home(); show("about"); };
 $$("[data-visit]").forEach((b) => (b.onclick = () => invoke("visit", { page: b.dataset.visit }).catch(trouble)));
 function back() {
-  if (document.body.dataset.screen !== "factor") return home();
+  const screen = document.body.dataset.screen;
+  if (screen === "view" && item !== null) { item = null; return view(folder); }
+  if (screen === "lock" && chosen?.note) { show("note"); seal.look("ready"); return; }
+  if (screen !== "factor") return home();
   $("#factor-on").checked = false;
   $("#remember-row").hidden = false;
   show("lock");
@@ -316,5 +459,6 @@ addEventListener("contextmenu", (event) => { if (!event.target.closest("textarea
   $("#reveal").textContent = { macos: "Show in Finder", windows: "Show in Explorer" }[about.system] ?? "Show in its folder";
   await readFactor().catch(() => {});
   home();
+  if (about.cleaned) $("#home p").textContent = "The last job was cut short. What it left behind is deleted.";
   invoke("listening");
 })();

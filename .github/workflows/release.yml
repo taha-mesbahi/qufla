@@ -9,7 +9,23 @@ on:
 permissions:
   contents: read
 jobs:
+  # A version that is already published is not built again.
+  new:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(head -n 1 .github/RELEASE)
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$version" >/dev/null 2>&1; then echo "$version is already published."; else echo "version=$version" >> "$GITHUB_OUTPUT"; fi
+
   build:
+    needs: new
+    if: needs.new.outputs.version
     strategy:
       matrix:
         include:
@@ -38,8 +54,21 @@ jobs:
         run: |
           mkdir out
           # Only our own files: the AppImage folder also holds the tools that built it.
-          find target -path '*bundle*' \( -name 'Qufla*.dmg' -o -name 'Qufla*-setup.exe' -o -name 'Qufla*.deb' -o -name 'Qufla*.AppImage' \) -exec cp {} out/ \;
+          # The names stay the same in every version, so that a link always gives the latest one.
+          take() { find target -path '*bundle*' -name "$1" -exec cp {} "out/$2" \; ; }
+          take 'Qufla*.dmg' Qufla-mac.dmg
+          take 'Qufla*-setup.exe' Qufla-windows.exe
+          take 'Qufla*.deb' Qufla-linux.deb
+          take 'Qufla*.AppImage' Qufla-linux.AppImage
           ls -la out
+      - name: Install it, open a locked file with it, and take a picture
+        shell: bash
+        run: bash .github/try.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: seen-${{ matrix.os }}
+          path: seen/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.os }}
@@ -51,12 +80,19 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: out
+          pattern: "{macos,windows,ubuntu}-*"
           merge-multiple: true
+      # Lets anyone check that a file was built here, from this code: gh attestation verify FILE --repo taha-mesbahi/qufla
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/*
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -4,9 +4,9 @@ default-members = ["."]
 
 [package]
 name = "qufla"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
-rust-version = "1.87"
+rust-version = "1.89"
 license = "MIT OR Apache-2.0"
 description = "Lock files for anyone. Fast, post-quantum, and in the open age format."
 repository = "https://github.com/taha-mesbahi/qufla"
@@ -19,18 +19,18 @@ age = { version = "0.13", features = ["armor"] }
 age-core = "0.13"
 base64 = "0.22"
 ctrlc = { version = "3", features = ["termination"] }
+flate2 = "1" # chooses the unzipping library that is all safe Rust
 getrandom = "0.3"
 ring = "0.17"
 rpassword = "7"
 zeroize = "1"
 zxcvbn = "3"
-zip = { version = "9.0.5", default-features = false }
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 xattr = "1"
 
 [dev-dependencies]
-flate2 = "1"
 ring = "0.17"
 
 [profile.release]

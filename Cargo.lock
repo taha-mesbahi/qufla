@@ -3456,7 +3456,7 @@ dependencies = [
 
 [[package]]
 name = "qufla"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "age",
  "age-core",
@@ -3474,7 +3474,7 @@ dependencies = [
 
 [[package]]
 name = "qufla-app"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "arboard",
  "keyring",
@@ -6040,6 +6040,7 @@ checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
+ "flate2",
  "getrandom 0.4.4",
  "indexmap 2.15.0",
  "libc",

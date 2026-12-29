@@ -75,7 +75,7 @@ impl ReadAt for [u8] {
     }
 }
 
-fn write_all_at(file: &File, data: &[u8], at: u64) -> io::Result<()> {
+pub fn write_all_at(file: &File, data: &[u8], at: u64) -> io::Result<()> {
     #[cfg(unix)]
     return std::os::unix::fs::FileExt::write_all_at(file, data, at);
     #[cfg(windows)]

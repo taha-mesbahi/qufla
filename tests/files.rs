@@ -4,7 +4,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering::Relaxed;
 
-use qufla::{fingerprint, lock, needs_password, open, Error, ExposeSecret, For, Key, Openers, Progress};
+use std::io::{Read, Seek, SeekFrom};
+
+use qufla::{find_locked, lock, lock_text, note_link, open, Error, ExposeSecret, For, Key, Locked, Look, Openers, Progress};
 
 /// A folder that deletes itself.
 struct Dir(PathBuf);
@@ -108,7 +110,7 @@ fn passwords_and_keys_open_only_their_own_files() {
     let path = dir.file("a.txt", b"hello");
     let locked = go(&path, &For::Password("right".to_string().into())).unwrap();
     fs::remove_file(&path).unwrap();
-    assert!(needs_password(&locked).unwrap());
+    assert!(Locked::file(&locked).unwrap().needs_password());
     assert!(matches!(open(&locked, &Openers::password("wrong".to_string().into()), &Progress::default()), Err(Error::WrongPassword)));
     assert!(matches!(open(&locked, &mine(&Key::new()).1, &Progress::default()), Err(Error::WrongKey)));
     assert_eq!(dir.names(), ["a.txt.age"]);
@@ -117,7 +119,7 @@ fn passwords_and_keys_open_only_their_own_files() {
     let path = dir.file("b.txt", b"hello");
     let (one, two) = (Key::new(), Key::new());
     let locked = go(&path, &For::Locks(vec![one.lock(), two.lock()])).unwrap();
-    assert!(!needs_password(&locked).unwrap());
+    assert!(!Locked::file(&locked).unwrap().needs_password());
     for key in [&one, &two] {
         fs::remove_file(&path).unwrap();
         open(&locked, &mine(key).1, &Progress::default()).unwrap();
@@ -130,7 +132,7 @@ fn passwords_and_keys_open_only_their_own_files() {
 fn ordinary_files_are_not_taken_for_locked_ones() {
     let dir = Dir::new("plain");
     for (name, bytes) in [("empty", &b""[..]), ("one line", b"no line break"), ("zeros", &[0; 3_000_000]), ("text", b"a\nb\n"), ("almost", b"age-encryption.org/v2\n")] {
-        assert!(matches!(needs_password(&dir.file(name, bytes)), Err(Error::NotLocked)), "{name}");
+        assert!(matches!(Locked::file(&dir.file(name, bytes)), Err(Error::NotLocked)), "{name}");
     }
 }
 
@@ -145,14 +147,15 @@ fn a_key_comes_back_from_its_backup() {
 #[test]
 fn a_file_has_its_own_fingerprint() {
     let dir = Dir::new("print");
+    let fingerprint = |path: &Path| Locked::file(path).unwrap().fingerprint();
     let (whom, _) = mine(&Key::new());
     let a = go(&dir.file("a", b"same"), &whom).unwrap();
     let b = go(&dir.file("b", b"same"), &whom).unwrap();
-    assert_ne!(fingerprint(&a).unwrap(), fingerprint(&b).unwrap());
+    assert_ne!(fingerprint(&a), fingerprint(&b));
     let moved = dir.0.join("renamed.age");
-    let before = fingerprint(&a).unwrap();
+    let before = fingerprint(&a);
     fs::rename(&a, &moved).unwrap();
-    assert_eq!(before, fingerprint(&moved).unwrap());
+    assert_eq!(before, fingerprint(&moved));
 }
 
 #[test]
@@ -239,4 +242,111 @@ fn the_internet_mark_of_macos_survives() {
     xattr::set(&locked, "com.apple.quarantine", mark).unwrap();
     let opened = open(&locked, &openers, &Progress::default()).unwrap().path;
     assert!(xattr::get(opened, "com.apple.quarantine").unwrap().unwrap().starts_with(b"0081"));
+}
+
+#[test]
+fn looking_inside_gives_the_same_bytes_and_writes_nothing() {
+    let dir = Dir::new("look");
+    let (whom, openers) = mine(&Key::new());
+    let piece = 64 * 1024;
+    for size in [0, 1, piece - 1, piece, piece + 1, 5 * piece + 77] {
+        let bytes = noise(size, size as u64 + 1);
+        let path = dir.file("a.bin", &bytes);
+        let locked = go(&path, &whom).unwrap();
+        fs::remove_file(&path).unwrap();
+        let mut inside = Locked::file(&locked).unwrap().look(&openers).unwrap();
+        let mut all = Vec::new();
+        inside.read_to_end(&mut all).unwrap();
+        assert_eq!(all, bytes, "{size} bytes");
+        for at in noise(40, 4).chunks(4).map(|c| u32::from_le_bytes(c.try_into().unwrap()) as usize % (size + 1)) {
+            let mut some = [0; 1000];
+            inside.seek(SeekFrom::Start(at as u64)).unwrap();
+            let n = inside.read(&mut some).unwrap();
+            assert_eq!(some[..n], bytes[at..at + n]);
+            assert!(n > 0 || at == size);
+        }
+        assert_eq!(dir.names(), ["a.bin.age"]);
+        fs::remove_file(&locked).unwrap();
+    }
+}
+
+#[test]
+fn looking_inside_refuses_what_was_changed_or_cut() {
+    let dir = Dir::new("look-tamper");
+    let (whom, openers) = mine(&Key::new());
+    let bytes = "a contract for 100 euros. ".repeat(20_000);
+    let locked = go(&dir.file("a.txt", bytes.as_bytes()), &whom).unwrap();
+    let good = fs::read(&locked).unwrap();
+    let look = |bytes: &[u8]| Locked::bytes(bytes.to_vec()).and_then(|locked| locked.look(&openers)?.show("a.txt"));
+    assert!(matches!(look(&good), Ok(Look::Text(text)) if *text == bytes));
+    for seed in 0..300 {
+        let mut bad = good.clone();
+        let at = u64::from_le_bytes(noise(8, seed * 7 + 1).try_into().unwrap()) as usize % good.len();
+        bad[at] ^= 1 << (seed % 8);
+        assert!(look(&bad).is_err(), "byte {at} was changed and nobody noticed");
+    }
+    // Cutting exactly between two pieces is noticed before anything is shown.
+    let sealed = 64 * 1024 + 16;
+    let start = good.len() - (bytes.len() + bytes.len().div_ceil(64 * 1024) * 16);
+    for cut in [start, start + sealed, start + 3 * sealed, good.len() - 1] {
+        assert!(matches!(look(&good[..cut]), Err(Error::Tampered)));
+    }
+    assert!(matches!(Locked::bytes(good).unwrap().look(&mine(&Key::new()).1), Err(Error::WrongKey)));
+}
+
+#[test]
+fn a_locked_folder_shows_its_list_and_gives_one_file() {
+    let dir = Dir::new("look-folder");
+    let (whom, openers) = mine(&Key::new());
+    let papers = dir.0.join("papers");
+    fs::create_dir_all(papers.join("été")).unwrap();
+    fs::write(papers.join("été/note.txt"), "\u{feff}caf\u{e9}").unwrap();
+    fs::write(papers.join("photo"), [b"\x89PNG\r\n\x1a\n".to_vec(), noise(200_000, 3)].concat()).unwrap();
+    fs::write(papers.join("film.mov"), noise(3_000_000, 8)).unwrap();
+    let locked = go(&papers, &whom).unwrap();
+    let Look::Folder(mut folder) = Locked::file(&locked).unwrap().look(&openers).unwrap().show("papers.zip").unwrap() else { panic!("not a folder") };
+    let list: Vec<_> = folder.items.iter().map(|item| (item.name.as_str(), item.bytes)).collect();
+    assert_eq!(list, [("papers/film.mov", 3_000_000), ("papers/photo", 200_008), ("papers/été/note.txt", 8)]);
+    assert!(matches!(folder.show(0).unwrap(), Look::Other));
+    assert!(matches!(folder.show(1).unwrap(), Look::Picture("image/png", bytes) if bytes.len() == 200_008));
+    assert!(matches!(folder.show(2).unwrap(), Look::Text(text) if *text == "caf\u{e9}"));
+    assert!(folder.show(3).is_err());
+
+    let film = dir.0.join("film.mov");
+    folder.save(0, &film, &Progress::default()).unwrap();
+    assert_eq!(fs::read(&film).unwrap(), noise(3_000_000, 8));
+    assert!(matches!(folder.save(0, &film, &Progress::default()), Err(Error::Exists(_))));
+    let stopped = Progress::default();
+    stopped.stop.store(true, Relaxed);
+    assert!(matches!(folder.save(0, &dir.0.join("again"), &stopped), Err(Error::Stopped)));
+    assert_eq!(dir.names(), ["film.mov", "papers", "papers.zip.age"]);
+}
+
+#[test]
+fn notes_travel_in_a_link_or_in_a_message() {
+    let (whom, openers) = mine(&Key::new());
+    let read = |bytes: Vec<u8>, openers: &Openers| match Locked::bytes(bytes).unwrap().look(openers).unwrap().show("") {
+        Ok(Look::Text(text)) => text.to_string(),
+        _ => panic!("not a text"),
+    };
+    for text in ["", "The code is 4 2 7 1. \u{1f511}", &"long ".repeat(40_000)] {
+        assert_eq!(read(lock_text(text, &whom).unwrap(), &openers), text);
+    }
+    let password = || Openers::password("ten words".to_string().into());
+    let locked = lock_text("The code is 4271.", &For::Password("ten words".to_string().into())).unwrap();
+    let link = note_link(&locked).unwrap();
+    assert!(link.len() < 500, "{} characters", link.len());
+    assert_eq!(read(find_locked(&format!("Hello! {link}\nThe password comes by phone.")).unwrap(), &password()), "The code is 4271.");
+    assert!(note_link(&lock_text(&"x".repeat(4000), &whom).unwrap()).is_none());
+
+    // The text form of age, with the line breaks that a mail program puts where it likes.
+    let mut armor = Vec::new();
+    let mut writer = age::armor::ArmoredWriter::wrap_output(&mut armor, age::armor::Format::AsciiArmor).unwrap();
+    std::io::Write::write_all(&mut writer, &locked).unwrap();
+    writer.finish().unwrap();
+    let mail = format!("Hi,\n{}\nBye", String::from_utf8(armor).unwrap().replace('\n', " \r\n  "));
+    assert_eq!(read(find_locked(&mail).unwrap(), &password()), "The code is 4271.");
+    for nothing in ["", "hello", "#note=", "-----BEGIN AGE ENCRYPTED FILE-----", "https://taha-mesbahi.github.io/qufla/"] {
+        assert!(find_locked(nothing).is_none_or(|bytes| Locked::bytes(bytes).is_err()), "{nothing}");
+    }
 }

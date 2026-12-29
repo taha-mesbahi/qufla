@@ -1,16 +1,19 @@
 //! Locking and opening whole files and folders. A result appears under its final name only once it is complete and checked.
 
 use std::fs::{self, File, OpenOptions};
-use std::io::{self, Read, Write};
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+use std::sync::mpsc::{channel, sync_channel, Receiver, SyncSender};
+use std::sync::OnceLock;
 use std::thread;
 
 use age::Recipient;
-use zeroize::Zeroize;
+use zeroize::Zeroizing;
 
-use crate::header::{self, Header, MAX_HEADER};
-use crate::payload::{self, open_all, plain_len, seal_all, Key, ReadAt, NONCE, PIECE, TAG};
+use crate::header;
+use crate::locked::Locked;
+use crate::payload::{self, open_all, seal_all, write_all_at, Key, NONCE, PIECE, TAG};
 use crate::{Error, For, Openers, WORK};
 
 #[derive(Default)]
@@ -26,28 +29,68 @@ pub struct Opened {
     pub post_quantum: bool,
 }
 
+/// Where the unfinished files of this program are noted, one small file for each.
+static NOTES: OnceLock<PathBuf> = OnceLock::new();
+
+/// Deletes what an earlier job left behind because the power went out or the system killed it, then notes the new ones in `folder`.
+/// A file that another window is still writing is locked by the system, and stays. Returns how many were deleted.
+pub fn clean_up(folder: &Path) -> io::Result<usize> {
+    fs::create_dir_all(folder)?;
+    let mut deleted = 0;
+    for note in fs::read_dir(folder)?.flatten().map(|entry| entry.path()) {
+        let Ok(text) = fs::read_to_string(&note) else { continue };
+        let left = Path::new(&text);
+        if is_draft(left) && left.symlink_metadata().is_ok_and(|about| about.is_file()) {
+            // On Windows a file cannot be deleted while this holds it, so the lock is only a question.
+            if !OpenOptions::new().write(true).open(left).is_ok_and(|file| file.try_lock().is_ok()) || fs::remove_file(left).is_err() {
+                continue;
+            }
+            deleted += 1;
+        }
+        let _ = fs::remove_file(note);
+    }
+    let _ = NOTES.set(folder.to_path_buf());
+    Ok(deleted)
+}
+
+/// Only a name that Qufla gives can be deleted, whatever a note says.
+fn is_draft(path: &Path) -> bool {
+    let id = path.file_name().and_then(|name| name.to_str()).and_then(|name| name.strip_prefix(".qufla-")?.strip_suffix(".part"));
+    id.is_some_and(|id| id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit()))
+}
+
 /// A file that deletes itself unless it is kept.
-struct Draft {
-    file: File,
-    path: PathBuf,
+pub(crate) struct Draft {
+    pub file: File,
+    pub path: PathBuf,
+    note: Option<PathBuf>,
     kept: bool,
 }
 
 impl Draft {
-    fn beside(target: &Path) -> io::Result<Draft> {
+    pub fn beside(target: &Path) -> io::Result<Draft> {
         let mut id = [0; 8];
         header::random(&mut id);
         let name = format!(".qufla-{:016x}.part", u64::from_le_bytes(id));
-        let path = target.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).join(name);
+        let path = target.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).join(&name);
+        let note = NOTES.get().and_then(|folder| {
+            let note = folder.join(&name[1..name.len() - 5]);
+            let whole = std::path::absolute(&path).ok()?;
+            fs::write(&note, whole.to_str()?).ok()?;
+            Some(note)
+        });
         let mut options = OpenOptions::new();
         options.write(true).create_new(true);
         #[cfg(unix)]
         std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-        Ok(Draft { file: options.open(&path)?, path, kept: false })
+        let file = options.open(&path)?;
+        // Tells another window that this one is alive. Some network disks cannot, and work without.
+        let _ = file.try_lock();
+        Ok(Draft { file, path, note, kept: false })
     }
 
     /// Gives the file its final name. Never replaces a file that is already there.
-    fn keep(mut self, target: &Path) -> Result<(), Error> {
+    pub fn keep(mut self, target: &Path) -> Result<(), Error> {
         self.file.sync_all()?;
         // `rename` would silently replace a file created in the meantime, `hard_link` refuses.
         match fs::hard_link(&self.path, target) {
@@ -65,6 +108,9 @@ impl Drop for Draft {
         if !self.kept {
             let _ = fs::remove_file(&self.path);
         }
+        if let Some(note) = &self.note {
+            let _ = fs::remove_file(note);
+        }
     }
 }
 
@@ -72,7 +118,7 @@ fn exists(path: &Path) -> Error {
     Error::Exists(path.display().to_string())
 }
 
-fn free(path: PathBuf) -> Result<PathBuf, Error> {
+pub(crate) fn free(path: PathBuf) -> Result<PathBuf, Error> {
     match path.symlink_metadata() {
         Ok(_) => Err(exists(&path)),
         Err(_) => Ok(path),
@@ -85,7 +131,7 @@ fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
     path.with_file_name(name)
 }
 
-fn start(whom: &For) -> Result<(Vec<u8>, Key), Error> {
+pub(crate) fn start(whom: &For) -> Result<(Vec<u8>, Key), Error> {
     let file_key = header::new_file_key();
     let mut stanzas = Vec::new();
     let mut add = |recipient: &dyn Recipient| -> Result<(), Error> {
@@ -122,9 +168,8 @@ pub fn lock(paths: &[PathBuf], whom: &For, progress: &Progress) -> Result<PathBu
     (&draft.file).write_all(&head)?;
     if zipped {
         progress.total.store(measure(&paths)?.1, Relaxed);
-        let mut out = SealWriter::new(&draft.file, key, progress);
         // The stop can be noticed while files are read, or only at the end if they all fit in the buffer.
-        zip_all(&paths, &mut out).and_then(|()| Ok(out.finish()?)).map_err(|error| if progress.stop.load(Relaxed) { Error::Stopped } else { error })?;
+        seal_stream(&key, &draft.file, head.len() as u64, progress, |out| zip_all(&paths, out)).map_err(|error| if progress.stop.load(Relaxed) { Error::Stopped } else { error })?;
     } else {
         let from = File::open(path)?;
         let before = from.metadata()?;
@@ -145,25 +190,10 @@ pub fn lock(paths: &[PathBuf], whom: &For, progress: &Progress) -> Result<PathBu
 
 /// Opens a locked file next to it. If anything is wrong with the file, nothing is left on the disk.
 pub fn open(path: &Path, openers: &Openers, progress: &Progress) -> Result<Opened, Error> {
-    let file = File::open(path)?;
-    let mut first = beginning(&file)?;
-    let unarmored;
-    let (from, size): (&dyn ReadAt, u64) = if is_text(&first) {
-        unarmored = Bytes(unarmor(&fs::read(path)?).map_err(|_| Error::Header)?);
-        first = unarmored.0[..unarmored.0.len().min(MAX_HEADER)].to_vec();
-        (&unarmored, unarmored.0.len() as u64)
-    } else {
-        (&file, file.metadata()?.len())
-    };
-
-    let head = Header::read(&first)?;
-    let file_key = head.open(&openers.0)?;
-    let mut nonce = [0; NONCE];
-    from.read_exact_at(&mut nonce, head.len as u64).map_err(|_| Error::Header)?;
-    let begin = (head.len + NONCE) as u64;
-    let plain = plain_len(size - begin).ok_or(Error::Tampered)?;
+    let locked = Locked::file(path)?;
+    let (key, begin) = locked.key(openers)?;
+    let plain = locked.plain_len(begin)?;
     progress.total.store(plain, Relaxed);
-
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let target = free(match name.strip_suffix(".age") {
         Some(name) if !name.is_empty() => path.with_file_name(name),
@@ -171,80 +201,88 @@ pub fn open(path: &Path, openers: &Openers, progress: &Progress) -> Result<Opene
     })?;
     let draft = Draft::beside(&target)?;
     draft.file.set_len(plain)?;
-    open_all(&Key::new(&file_key, &nonce), from, begin, size - begin, &draft.file, progress)?;
+    open_all(&key, &locked.from, begin, locked.size - begin, &draft.file, progress)?;
     keep_quarantine(path, &draft.path)?;
     draft.keep(&target)?;
-    Ok(Opened { path: target, post_quantum: head.post_quantum() })
+    Ok(Opened { path: target, post_quantum: locked.post_quantum() })
 }
 
-struct Bytes(Vec<u8>);
-impl ReadAt for Bytes {
-    fn read_exact_at(&self, out: &mut [u8], at: u64) -> io::Result<()> {
-        self.0[..].read_exact_at(out, at)
-    }
-}
-
-/// Seals a stream whose length is not known in advance.
-struct SealWriter<'a> {
-    out: &'a File,
-    key: Key,
-    buffer: Vec<u8>,
-    filled: usize,
-    index: u64,
-    progress: &'a Progress,
-    /// After a failure, what still arrives is thrown away and `finish` fails.
-    failed: bool,
-}
-
-impl<'a> SealWriter<'a> {
-    fn new(out: &'a File, key: Key, progress: &'a Progress) -> Self {
-        let pieces = thread::available_parallelism().map_or(1, |n| n.get()) * 16;
-        SealWriter { out, key, buffer: vec![0; pieces * (PIECE + TAG)], filled: 0, index: 0, progress, failed: false }
-    }
-
-    fn capacity(&self) -> usize {
-        self.buffer.len() / (PIECE + TAG) * PIECE
-    }
-
-    /// Seals what is in the buffer. Each piece already sits where its sealed form goes.
-    fn flush_pieces(&mut self, last: bool) -> io::Result<()> {
-        self.failed |= self.progress.stop.load(Relaxed);
-        if self.failed {
-            return Err(io::Error::other("stopped"));
-        }
-        let count = self.filled.div_ceil(PIECE).max(last as usize);
-        let (key, filled, index) = (&self.key, self.filled, self.index);
-        let size = filled + count * TAG;
-        let share = count.div_ceil(thread::available_parallelism().map_or(1, |n| n.get())).max(1);
-        thread::scope(|scope| {
-            for (s, part) in self.buffer[..size].chunks_mut(share * (PIECE + TAG)).enumerate() {
-                scope.spawn(move || {
-                    for (p, piece) in part.chunks_mut(PIECE + TAG).enumerate() {
-                        let i = s * share + p;
-                        key.seal(index + i as u64, last && i + 1 == count, piece, piece.len() - TAG);
-                    }
+/// Seals a stream whose length is not known in advance. While one buffer is filled, the other is sealed on every core and written.
+fn seal_stream(key: &Key, to: &File, start: u64, progress: &Progress, fill: impl FnOnce(&mut Feeder) -> Result<(), Error>) -> Result<(), Error> {
+    let cores = thread::available_parallelism().map_or(1, |n| n.get());
+    let (full, to_seal) = sync_channel::<Batch>(1);
+    let (sealed, empty) = channel();
+    let buffer = || Zeroizing::new(vec![0; cores * 16 * (PIECE + TAG)]);
+    let _ = sealed.send(buffer());
+    thread::scope(|scope| {
+        let sealing = scope.spawn(move || -> io::Result<()> {
+            let (mut index, mut at) = (0, start);
+            for Batch { mut buffer, filled, last } in to_seal {
+                if progress.stop.load(Relaxed) {
+                    return Err(io::Error::other("stopped"));
+                }
+                let count = filled.div_ceil(PIECE).max(last as usize);
+                let size = filled + count * TAG;
+                let share = count.div_ceil(cores).max(1);
+                thread::scope(|scope| {
+                    let mut parts = buffer[..size].chunks_mut(share * (PIECE + TAG)).enumerate().map(|(s, part)| {
+                        move || {
+                            for (p, piece) in part.chunks_mut(PIECE + TAG).enumerate() {
+                                let i = s * share + p;
+                                key.seal(index + i as u64, last && i + 1 == count, piece, piece.len() - TAG);
+                            }
+                        }
+                    });
+                    let mine = parts.next();
+                    parts.for_each(|part| drop(scope.spawn(part)));
+                    mine.into_iter().for_each(|mut part| part());
                 });
+                write_all_at(to, &buffer[..size], at)?;
+                progress.done.fetch_add(filled as u64, Relaxed);
+                index += count as u64;
+                at += size as u64;
+                let _ = sealed.send(buffer);
             }
+            Ok(())
         });
-        self.out.write_all(&self.buffer[..size]).inspect_err(|_| self.failed = true)?;
-        self.progress.done.fetch_add(filled as u64, Relaxed);
-        self.index += count as u64;
+        let mut feeder = Feeder { buffer: buffer(), filled: 0, full, empty };
+        let fed = fill(&mut feeder).and_then(|()| Ok(feeder.pass(true)?));
+        drop(feeder);
+        // What went wrong while sealing explains why nothing more could be passed on.
+        sealing.join().expect("sealing does not panic")?;
+        fed
+    })
+}
+
+/// Each piece already sits where its sealed form goes.
+struct Batch {
+    buffer: Zeroizing<Vec<u8>>,
+    filled: usize,
+    last: bool,
+}
+
+struct Feeder {
+    buffer: Zeroizing<Vec<u8>>,
+    filled: usize,
+    full: SyncSender<Batch>,
+    empty: Receiver<Zeroizing<Vec<u8>>>,
+}
+
+impl Feeder {
+    fn pass(&mut self, last: bool) -> io::Result<()> {
+        let over = |_| io::ErrorKind::BrokenPipe;
+        let next = if last { Zeroizing::default() } else { self.empty.recv().map_err(|_| io::ErrorKind::BrokenPipe)? };
+        let buffer = std::mem::replace(&mut self.buffer, next);
+        self.full.send(Batch { buffer, filled: self.filled, last }).map_err(over)?;
         self.filled = 0;
         Ok(())
     }
-
-    fn finish(mut self) -> io::Result<()> {
-        self.flush_pieces(true)
-    }
 }
-impl Write for SealWriter<'_> {
+impl Write for Feeder {
     fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-        if self.failed {
-            return Ok(data.len());
-        }
         // A full buffer waits for more data, because the last piece needs its own mark.
-        if self.filled == self.capacity() && !data.is_empty() {
-            self.flush_pieces(false)?;
+        if self.filled == self.buffer.len() / (PIECE + TAG) * PIECE && !data.is_empty() {
+            self.pass(false)?;
         }
         let (piece, offset) = (self.filled / PIECE, self.filled % PIECE);
         let n = data.len().min(PIECE - offset);
@@ -255,11 +293,6 @@ impl Write for SealWriter<'_> {
     }
     fn flush(&mut self) -> io::Result<()> {
         Ok(())
-    }
-}
-impl Drop for SealWriter<'_> {
-    fn drop(&mut self) {
-        self.buffer.zeroize();
     }
 }
 
@@ -314,36 +347,9 @@ fn zip_all(paths: &[PathBuf], out: &mut impl Write) -> Result<(), Error> {
     Ok(())
 }
 
-fn beginning(file: &File) -> io::Result<Vec<u8>> {
-    let mut first = Vec::new();
-    Read::take(file, MAX_HEADER as u64).read_to_end(&mut first)?;
-    Ok(first)
-}
-
-/// True for an age file written as text, for example to paste it in an email.
-fn is_text(first: &[u8]) -> bool {
-    first.trim_ascii_start().starts_with(b"-----BEGIN AGE")
-}
-
-fn unarmor(text: &[u8]) -> io::Result<Vec<u8>> {
-    let mut bytes = Vec::new();
-    age::armor::ArmoredReader::new(text.trim_ascii_start()).read_to_end(&mut bytes)?;
-    Ok(bytes)
-}
-
-fn header_of(path: &Path) -> Result<(Header, Vec<u8>), Error> {
-    let mut first = beginning(&File::open(path)?)?;
-    if is_text(&first) {
-        first = unarmor(&fs::read(path)?).map_err(|_| Error::Header)?;
-    }
-    let head = Header::read(&first)?;
-    first.truncate(head.len);
-    Ok((head, first))
-}
-
 /// macOS marks what comes from the internet, and checks it before it runs. A file that was locked must not lose that mark.
 #[cfg(target_os = "macos")]
-fn keep_quarantine(from: &Path, to: &Path) -> io::Result<()> {
+pub(crate) fn keep_quarantine(from: &Path, to: &Path) -> io::Result<()> {
     const MARK: &str = "com.apple.quarantine";
     match xattr::get(from, MARK) {
         Ok(Some(mark)) => xattr::set(to, MARK, &mark),
@@ -351,17 +357,6 @@ fn keep_quarantine(from: &Path, to: &Path) -> io::Result<()> {
     }
 }
 #[cfg(not(target_os = "macos"))]
-fn keep_quarantine(_: &Path, _: &Path) -> io::Result<()> {
+pub(crate) fn keep_quarantine(_: &Path, _: &Path) -> io::Result<()> {
     Ok(())
-}
-
-/// A name for this exact locked file, taken from its start. It lets an app find what it saved about the file.
-pub fn fingerprint(path: &Path) -> Result<String, Error> {
-    let hash = ring::digest::digest(&ring::digest::SHA256, &header_of(path)?.1);
-    Ok(hash.as_ref()[..16].iter().map(|b| format!("{b:02x}")).collect())
-}
-
-/// True if the file asks for a password, false if it asks for a key.
-pub fn needs_password(path: &Path) -> Result<bool, Error> {
-    Ok(header_of(path)?.0.has_password())
 }

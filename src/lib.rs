@@ -2,6 +2,7 @@
 
 mod files;
 mod header;
+mod locked;
 pub mod payload;
 pub mod words;
 
@@ -10,7 +11,8 @@ use std::io;
 use std::str::FromStr;
 
 pub use age::secrecy::{ExposeSecret, SecretString};
-pub use files::{fingerprint, lock, measure, needs_password, open, Opened, Progress};
+pub use files::{clean_up, lock, measure, open, Opened, Progress};
+pub use locked::{can_show, find_locked, lock_text, note_link, Folder, Inside, Item, Locked, Look};
 
 /// Where a lock link points. The part after `#` never reaches the server.
 pub const SITE: &str = "https://taha-mesbahi.github.io/qufla/";

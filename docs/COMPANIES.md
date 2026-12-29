@@ -133,7 +133,7 @@ Nothing goes to the author of Qufla. The pages of the extension run with `connec
 | **CNIL** (France), [guide on exchanges with third parties](https://www.cnil.fr/fr/securite-securiser-les-echanges-avec-lexterieur) | Encrypt sensitive attachments, send the secret by another channel | Exactly this flow | Checking the address before you send |
 | **DORA**, article 9 | For finance: protection of data at rest, in use and in transit | Encryption of messages and files | Your policy and your register of suppliers |
 
-In France, Parliament adopted the law for NIS 2 on 15 December 2026. The decrees with the details are still to come, so follow the [ANSSI](https://cyber.gouv.fr/).
+In France, NIS 2 became [law no. 2026-1234 of 23 December 2026](https://politique.pappers.fr/document/loi-n-2026-1234-23-decembre-2026-relative-resilience-infrastructures-critiques-renforcement-cybersecurite-1-JORFTEXT000055332485). The decrees with the details are still to come, so follow the [ANSSI](https://cyber.gouv.fr/).
 
 **Where Qufla does not fit.** If a contract or a law asks for a module validated under FIPS 140-3, for a product qualified by the ANSSI, or for "Restricted" information, use something else. Qufla has none of these.
 

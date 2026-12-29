@@ -3,19 +3,27 @@ on: {push: {branches: [probe]}}
 permissions: {contents: read}
 jobs:
   look:
-    strategy: {fail-fast: false, matrix: {os: [ubuntu-22.04, ubuntu-24.04]}}
-    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {what: [old, new]}}
+    runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           gh release download v0.1.1 --repo taha-mesbahi/qufla --pattern '*.deb'
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb imagemagick x11-utils dbus-x11 ./*.deb > /dev/null 2>&1
-          dpkg -l | grep -E 'libwebkit2gtk-4.1-0|gnome-keyring|xdg-desktop-portal' | awk '{print $2,$3}'
+          app=Qufla
+          if [ ${{ matrix.what }} = new ]; then
+            sudo apt-get install -y -qq libwebkit2gtk-4.1-dev librsvg2-dev > /dev/null 2>&1
+            rustup toolchain install stable --profile minimal > /dev/null 2>&1; rustup default stable > /dev/null 2>&1
+            cargo build --release -p qufla-app --features tauri/custom-protocol 2>&1 | tail -2; app=$PWD/target/release/Qufla
+          fi
+          cp tests/vectors/scrypt /tmp/a.age 2>/dev/null || head -c 100 README.md > /tmp/a.age
+          printf 'age-encryption.org/v1\n-> scrypt rF0/NwblUHHTpgQgRpe5CQ 10\ngUjEymFKMVXQEKdMMHL24oYexjE3TIC0O0zGSqJ2aUY\n--- xx\nabc' > /tmp/b.age
           cat > go.sh <<'S'
-          Qufla & sleep 10; xwininfo -root -tree | head -20; import -window root "$1.png"; ps -eo pid,stat,wchan:20,args | grep -iE 'qufla|webkit' | grep -v grep | cut -c1-140; kill $!
+          n=$1; shift
+          "$@" & sleep 12; xwininfo -root -tree | grep -c Qufla; import -window root "$n.png"; ps -eo pid,stat,wchan:20,args | grep -iE 'qufla|webkit' | grep -v grep | cut -c1-140; kill $!
           S
-          one() { n=$1; shift; echo "=== $n"; env "$@" timeout 40 xvfb-run -a -s "-screen 0 800x800x24" bash go.sh $n 2>&1 | tail -30; identify -format '%[mean] %[width]\n' $n.png; convert $n.png -resize 200x200 -quality 50 $n.jpg; echo "B64 $n $(base64 -w0 $n.jpg)"; }
-          one plain A=1
-          one dmabuf WEBKIT_DISABLE_DMABUF_RENDERER=1
-          one compositing WEBKIT_DISABLE_COMPOSITING_MODE=1
-          one bus DBUS_SESSION_BUS_ADDRESS=disabled:
+          one() { n=$1; shift; echo "=== $n"; timeout 60 xvfb-run -a -s "-screen 0 800x800x24" bash go.sh $n "$@" 2>&1 | tail -30; identify -format '%[mean] %[width]\n' $n.png; convert $n.png -resize 300x300 -quality 50 $n.jpg; echo "B64 $n $(base64 -w0 $n.jpg)"; }
+          one empty $app
+          one file $app /tmp/b.age
+          one note $app $PWD/README.md

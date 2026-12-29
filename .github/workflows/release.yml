@@ -89,7 +89,8 @@ jobs:
         with:
           path: out
           merge-multiple: true
-      - run: mkdir seen && mv out/seen-*.png seen/
+      # The pictures stay with this run, for the person who checks the draft.
+      - run: rm out/seen-*.png
       # Lets anyone check that a file was built here, from this code: gh attestation verify FILE --repo taha-mesbahi/qufla
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -100,5 +101,4 @@ jobs:
           version=$(head -n 1 .github/RELEASE)
           tail -n +3 .github/RELEASE > notes.md
           (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-          # The pictures are there for the person who checks the draft. Remove them before you publish it.
-          gh release create "$version" out/* seen/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --notes-file notes.md
+          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "Qufla $version" --notes-file notes.md

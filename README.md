@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  Download for <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Mac</a></b>,
-  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Windows</a></b>,
-  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Linux</a></b> or
-  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest">Debian and Ubuntu</a></b>
+  Download for <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-mac.dmg">Mac</a></b>,
+  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-windows.exe">Windows</a></b>,
+  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-linux.AppImage">Linux</a></b> or
+  <b><a href="https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-linux.deb">Debian and Ubuntu</a></b>
 </p>
 
 <p align="center">
@@ -126,10 +126,10 @@ How it is checked:
 
 | System | File |
 |---|---|
-| macOS 14 or later, Apple and Intel | [Qufla-mac.dmg](https://github.com/taha-mesbahi/qufla/releases/latest) |
-| Windows 10 and 11, 64-bit | [Qufla-windows.exe](https://github.com/taha-mesbahi/qufla/releases/latest) |
-| Linux, any distribution, 64-bit | [Qufla-linux.AppImage](https://github.com/taha-mesbahi/qufla/releases/latest), then `chmod +x Qufla-linux.AppImage` |
-| Debian and Ubuntu, 64-bit | [Qufla-linux.deb](https://github.com/taha-mesbahi/qufla/releases/latest) |
+| macOS 14 or later, Apple and Intel | [Qufla-mac.dmg](https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-mac.dmg) |
+| Windows 10 and 11, 64-bit | [Qufla-windows.exe](https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-windows.exe) |
+| Linux, any distribution, 64-bit | [Qufla-linux.AppImage](https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-linux.AppImage), then `chmod +x Qufla-linux.AppImage` |
+| Debian and Ubuntu, 64-bit | [Qufla-linux.deb](https://github.com/taha-mesbahi/qufla/releases/latest/download/Qufla-linux.deb) |
 
 These files are built by GitHub from the code in this repository, not on my computer. To check that yours is one of them: `gh attestation verify Qufla-mac.dmg --repo taha-mesbahi/qufla`.
 

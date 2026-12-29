@@ -2,9 +2,10 @@
 # Tries what people will download: installs it, opens a locked file with it, checks that it stays up, and takes a picture of the screen.
 set -euo pipefail
 mkdir -p seen
-[ -f target/release/qufla ] || [ -f target/release/qufla.exe ] || cargo build --release
+# In its own folder: Windows takes qufla.exe, the command, and Qufla.exe, the app, for the same file.
+cargo build --release --target-dir target/command
 echo "The alarm code is 4271." > note.txt
-target/release/qufla lock note.txt
+target/command/release/qufla lock note.txt
 file=$PWD/note.txt.age
 
 case "$RUNNER_OS" in

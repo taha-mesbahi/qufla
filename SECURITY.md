@@ -32,11 +32,32 @@ Someone who has a locked file, all of its copies, and as much time as they want,
 
 ## The second factor on a Mac
 
-The password that locks the file is what you typed, a space, then ten random words (110 bits). The words are sealed with HPKE to a P-256 key made inside the Secure Enclave, with the rule `userPresence`: Touch ID, or the password of your Mac. The sealed words are kept in the Keychain. The enclave never gives its key out, so a copy of the Keychain is not enough on another machine.
+The password that locks the file is what you typed, a space, then ten random words (110 bits). The words are kept in the Keychain, inside two envelopes that only the Secure Enclave of this Mac can open, with the rule `userPresence`: Touch ID, or the password of your Mac.
+
+- **Inside:** HPKE with P-256, the only classic curve that the enclave knows.
+- **Outside, on macOS 26 or later:** ML-KEM-1024, made to resist quantum computers, then HKDF-SHA-384 and AES-256-GCM.
+
+Someone would have to break both. On macOS 14 and 15, Apple does not offer the second one, so P-256 stands alone. What an earlier version sealed gets its second envelope the next time you open it. The new form is opened once, for real, before it replaces the old one.
+
+The enclave never gives its keys out, so a copy of the Keychain is not enough on another machine.
 
 This is not a passkey, although it works on the same principle. Apple only allows passkeys for apps that are signed with a paid account and tied to a website.
 
 Your own key is sealed the same way.
+
+## When an algorithm gets old
+
+Curves of 256 bits are on their way out: NIST accepts no new use of them [after 2027](https://csrc.nist.gov/projects/crypto-transitions/timelines), and the French ANSSI has recommended [at least 384 bits](https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/) since December 2026. Here is every place where Qufla or its tools use one:
+
+| Where | What | If the curve falls |
+|---|---|---|
+| Locks for files, notes and emails | X25519 together with ML-KEM-768 | ML-KEM-768 still holds |
+| Second factor and your own key, macOS 26 or later | P-256 inside ML-KEM-1024 | ML-KEM-1024 still holds |
+| The same, macOS 14 and 15 | P-256 alone | Someone who also has a copy of your Keychain could open it. Update macOS. |
+| Old `age` keys that you bring yourself | X25519 alone, to open files only | Those files were never protected against quantum computers. Lock them again. |
+| Proof that a download comes from GitHub | P-256, chosen by GitHub and Sigstore | Compare `SHA256SUMS.txt` with your own build |
+
+Passwords use no curve at all. Each file names the algorithm that locked it, and so does each secret in the Keychain, so a new one can be added without losing what the old one protects.
 
 ## What Qufla does not protect
 
@@ -62,4 +83,4 @@ Only the latest version of the app and of the extension gets repairs. One person
 
 ## State
 
-Version 0.2. No outside expert has reviewed the app or the extension. The Secure Enclave part compiles but has not been tried on a real Mac yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/locked.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.
+Version 0.2.1. No outside expert has reviewed the app or the extension. The Secure Enclave part runs on each change, on a Mac with macOS 26 at GitHub and with keys that ask for nobody. Touch ID itself has not been tried by a person yet: keep a copy of anything you lock with it. The parts written here, and worth reading first, are `src/header.rs`, `src/payload.rs`, `src/locked.rs`, `src/files.rs`, `app/src/enclave.rs` and `app/swift/enclave.swift`.

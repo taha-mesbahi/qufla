@@ -55,7 +55,7 @@ ${t.ways.items.map((i) => `- ${i.h3}: ${i.p}`).join("\n")}
 - Contents: ChaCha20-Poly1305 in numbered pieces of 64 KiB.
 - Locked for a person: ML-KEM-768 with X25519 (post-quantum recipients of age, age1pq1...).
 - Locked with a password: scrypt, N = 2^18, r = 8, p = 1, about 256 MB of memory per try.
-- Second factor on a Mac: ten random words sealed with HPKE to a Secure Enclave key, released by Touch ID or the password of the Mac.
+- Second factor on a Mac: ten random words sealed to Secure Enclave keys, released by Touch ID or the password of the Mac. Two layers on macOS 26 or later: P-256 inside, ML-KEM-1024 outside. P-256 alone on macOS 14 and 15.
 - Hints, saved passwords and keys: in the Keychain, Credential Manager or system keyring, never in the locked file.
 - Checked with the 147 cases of the official age test suite and with 3,900 files with one changed bit, all refused.
 

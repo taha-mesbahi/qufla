@@ -98,7 +98,7 @@ There is no homemade encryption here. Locked files use [age](https://age-encrypt
 - **Locks:** X25519 and ML-KEM-768 together. Someone who records your files today cannot open them later with a quantum computer.
 - **Passwords:** scrypt. Easy ones are refused by looking for the patterns people really use, not by counting characters.
 - **Hints:** saved in your Mac's Keychain, never in the file. A hint that gives the password away is refused.
-- **Your key:** in the Keychain, sealed by the Secure Enclave, released by Touch ID.
+- **Your key:** in the Keychain, sealed by the Secure Enclave, released by Touch ID. On macOS 26 or later, that seal is post-quantum too.
 - **Looking inside:** from memory only. A file that was cut short is refused before anything is shown.
 - **A power cut:** what an interrupted job left on the disk is deleted at the next start.
 - **The app:** no account, no tracking, no internet connection. The interface never learns where your files are.

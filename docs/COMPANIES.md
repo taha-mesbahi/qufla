@@ -65,7 +65,7 @@ candy-unveil-spirit-need-identify-exchange
 The person who receives a locked email opens it on a web page. By default, it is the website of Qufla on GitHub Pages. You can put the same page on your own address:
 
 1. Download [`qufla-reader.zip`](https://taha-mesbahi.github.io/qufla/download/qufla-reader.zip) and unpack it on any web server. These are plain files: there is no program to run and no database.
-2. Copy the rules of [`nginx.conf`](../mail/company/nginx.conf).
+2. Copy the rules of [`nginx.conf`](../mail/company/nginx.conf). For the certificate, ask that no authority in the chain uses a P-256 key: Chrome plans to [refuse those chains from 15 March 2027](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o).
 3. Set `readerUrl` to that address.
 
 To show your name at the top, build it yourself: `cd web && npm ci && COMPANY="Example SA" npm run reader`.
@@ -162,7 +162,7 @@ This page is a help, not legal advice.
 | Who makes it? | Taha Mesbahi, an engineer in France, alone and for free. |
 | Licence | MIT or Apache 2.0. The code is on [GitHub](https://github.com/taha-mesbahi/qufla). |
 | Certificates or audits | None. No outside review yet. |
-| Algorithms | Contents: ChaCha20-Poly1305. Password: scrypt, N = 2^18, r = 8, p = 1. Locks: ML-KEM-768 with X25519. Format: [age](https://c2sp.org/age). |
+| Algorithms | Contents: ChaCha20-Poly1305. Password: scrypt, N = 2^18, r = 8, p = 1. Locks: ML-KEM-768 with X25519. Format: [age](https://c2sp.org/age). P-256 and Ed25519 protect no message: [where curves are still used](../SECURITY.md#when-an-algorithm-gets-old). |
 | Random numbers | `crypto.getRandomValues` of the browser. |
 | Where is our data hosted? | Nowhere at Qufla. See [Where the data goes](#where-the-data-goes). |
 | Personal data processed by the supplier | None. See the [privacy page](../mail/PRIVACY.md). |

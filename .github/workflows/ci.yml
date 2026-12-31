@@ -39,7 +39,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # An older Mac too: its tools and its system do not know the post-quantum keys.
+        os: [ubuntu-latest, macos-latest, macos-15, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,6 +49,12 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
       - run: cargo clippy --release -p qufla-app
       - run: cargo test --release -p qufla-app
+      - name: The Secure Enclave, with nobody in front of the Mac
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          sw_vers -productVersion && xcrun swiftc --version 2>&1 | head -1
+          cargo test --release -p qufla-app --features enclave-test -- --nocapture both_envelopes | grep -E 'Secure Enclave|NOT CHECKED|envelope|panicked|test result'
 
   mail:
     runs-on: ubuntu-latest

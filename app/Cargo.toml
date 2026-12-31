@@ -14,6 +14,8 @@ path = "src/main.rs"
 [features]
 # Lets the interface of the second factor be tested without the chip. It protects nothing and does not compile on macOS.
 fake-enclave = []
+# Adds a test of the Secure Enclave that needs nobody in front of the Mac.
+enclave-test = []
 
 [build-dependencies]
 tauri-build = "2"

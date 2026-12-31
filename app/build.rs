@@ -22,6 +22,7 @@ fn enclave() {
     let done = Command::new("xcrun")
         .args(["swiftc", "-O", "-parse-as-library", "-emit-library", "-static", "-module-name", "QuflaEnclave", "-target"])
         .arg(format!("{arch}-apple-macos14.0"))
+        .args(env::var_os("CARGO_FEATURE_ENCLAVE_TEST").map(|_| "-DSELFTEST"))
         .args(["-sdk", &sdk, "-o"])
         .arg(Path::new(&out).join("libqufla_enclave.a"))
         .arg("swift/enclave.swift")
